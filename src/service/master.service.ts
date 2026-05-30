@@ -11,10 +11,10 @@ export class MasterService {
   
   login(obj:user){
     console.log("OBJ>>>",obj)
-    return this.http.post("https://opasbizz.in/api/auth/login",obj)
+    return this.http.post("https://opasinfra.com/backend/auth/login",obj)
   }
   getData(){
-        return this.http.get("https://opasbizz.in/api/opas/get")
+        return this.http.get("https://opasinfra.com/backend/opas/get")
   }
   
   

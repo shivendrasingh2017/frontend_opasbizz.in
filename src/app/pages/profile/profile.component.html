@@ -1,4 +1,7 @@
-<div class="parent">
+<div *ngIf="isLoading" class="page-loader">
+  <app-loader></app-loader>
+</div>
+<div class="parent" *ngIf="!isLoading">
   <div class="profile-container">
     <div class="profile-header">
       <div class="profile-image-container">
@@ -14,7 +17,7 @@
       </div>
     </div>
 
-    <form [formGroup]="profileForm" (ngSubmit)="onSubmit()" class="profile-form">
+    <form [formGroup]="profileForm" (ngSubmit)="submitForm()" class="profile-form">
       <!-- Full Name -->
       <mat-form-field appearance="outline">
         <mat-label>Full Name</mat-label>

@@ -18,6 +18,7 @@ export class ResetPasswordComponent implements OnInit {
   passwordForm: FormGroup;
   show1: string = "password";
   show2: string = "password";
+  isLoading = false;
 
   constructor(
     private route: ActivatedRoute,
@@ -56,15 +57,18 @@ export class ResetPasswordComponent implements OnInit {
       alert("Passwords do not match!");
       return;
     }
+    this.isLoading = true;
 
-    this.http.post(`https://opasbizz.in/api/auth/changePassword/${this.token}`, { newPassword })
+    this.http.post(`https://opasinfra.com/backend/auth/changePassword/${this.token}`, { newPassword })
       .subscribe({
         next: (response) => {
           console.log('Password reset successful', response);
+          this.isLoading = false;
           this.router.navigate(['/']);
         },
         error: (error) => {
           console.error('Error:', error);
+          this.isLoading = false;
         }
       });
   }

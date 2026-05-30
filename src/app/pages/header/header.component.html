@@ -262,9 +262,10 @@
           </ul>
         </li>
 
-        <li><a routerLink="/certificate">CERTIFICATE</a></li>
+        <!-- <li><a routerLink="/certificate">CERTIFICATE</a></li> -->
         <li><a routerLink="/blog">BLOG</a></li>
         <li><a routerLink="/contact">CONTACT</a></li>
+        <li><a routerLink="/career">CAREERS</a></li>
       </ul>
     </div>
 
@@ -273,7 +274,7 @@
     <div *ngIf="isLoggedIn ===true && userName; else loginSignupSection" class="user-details">
 
       <img style="cursor: pointer;"
-        [src]="userData?.profileImage ? 'https://opasbizz.in/api' + userData.profileImage : '/userLogo.png'"
+        [src]="userData?.profileImage ? 'https://opasinfra.com/backend' + userData.profileImage : '/userLogo.png'"
         alt="User Image" class="user-image">
       <div class="user-info">
         <span class="user-name">{{userName}}</span>

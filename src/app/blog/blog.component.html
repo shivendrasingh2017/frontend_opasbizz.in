@@ -1,167 +1,132 @@
-<!-- <div class="desc">
-  <h1>hover over a card</h1>
-</div> -->
-
-<div class="cards-container">
-  <div class="container">
-    <a>
-      <div class="card">
-        <div class="content">
-          <h3 class="title">Black Sea grain deal update</h3>
-          <div class="tags">
-            <p>10/04/2025</p>
-
-          </div>
-          <div class="text">
-            <p>
-              Humans are inherently visual creatures—nearly 90% of the information transmitted to our brains is visual.
-              Images help us process information faster, evoke emotions, and improve retention. Whether it’s a striking
-              photograph, an infographic, or a meme, visuals break through the noise of text-heavy content and make
-              messages more digestible.
-
-              The linked image, though abstract, could represent creativity, connectivity, or even the chaos of the
-              digital age. Its interpretation depends on the viewer, showcasing how visuals can be open to personal
-              meaning while still conveying a powerful message.
-            </p>
-          </div>
-          <!-- <mat-icon>expand_less</mat-icon> -->
-        </div>
-      </div>
-     <figure>
-        <img class="img_class" src="/blog_img/blog_21.avif" loading="lazy" decoding="async" width="600" height="400"
-          alt="Blog Image" />
-      </figure>
-    </a>
+﻿<div class="blog-theme">
+  <div class="marquee-track">
+    <div class="marquee-inner">
+      <span class="marquee-item">Opas Bizz Pvt Ltd</span>
+      <span class="marquee-item">Global + Domestic Trade</span>
+      <span class="marquee-item">Wheat, Rice, Maize</span>
+      <span class="marquee-item">Spices, Turmeric & Jaggery</span>
+      <span class="marquee-item">6+ Years Experience</span>
+      <span class="marquee-item">International Markets</span>
+      <span class="marquee-item">Agri Trading Insights</span>
+    </div>
   </div>
 
-  <div class="container">
-    <a>
-      <div class="card">
-        <div class="content">
-          <h3 class="title">Global grain trade trends</h3>
-          <div class="tags">
-            <p>10/04/2025</p>
+  <section class="hero">
+    <div class="hero-bg-circle c1"></div>
+    <div class="hero-bg-circle c2"></div>
+    <div class="hero-inner">
+      <div class="hero-content">
+        <div class="hero-eyebrow">Agricultural Trade Intelligence</div>
+        <h1 class="hero-title">
+          <span>Opas Bizz Pvt Ltd</span><br />
+          Market stories for the future of grain trade.
+        </h1>
+        <p class="hero-sub">
+          Opas Bizz Pvt Ltd is a trusted trading partner in global and Indian agriculture. Discover deep-dive blogs on wheat,
+          rice, maize, sugar, jaggery, spices, turmeric and modern commodity strategy.
+        </p>
+        <button class="hero-cta" type="button" (click)="scrollToVideos()">Explore latest insights</button>
+      </div>
 
-          </div>
-          <div class="text">
-            <p>
-              The global grain trade is a $200+ billion industry, with demand driven by population growth, dietary
-              shifts, and biofuel production. For businesses looking to enter this lucrative market, understanding
-              export-import regulations, sourcing strategies, logistics, and risk management is crucial.
+      <div class="hero-carousel-wrap">
+        <div class="hero-video-wrap">
+          <div id="hero-player" class="hero-player-frame"></div>
+        </div>
+        <div class="carousel-controls">
+          <button class="carousel-btn prev" (click)="previousVideo()" type="button">
+            <span>❮</span>
+          </button>
+          <button class="carousel-btn next" (click)="nextVideo()" type="button">
+            <span>❯</span>
+          </button>
+        </div>
+        <div class="video-title-carousel">{{ heroVideos[currentVideoIndex].title }}</div>
+      </div>
+    </div>
+  </section>
 
-              This guide provides a step-by-step roadmap for entering the grain trade, whether you're a farmer, trader,
-              or agribusiness. By the end, you’ll know how to source, ship, and sell grains internationally while
-              minimizing risks.
-            </p>
+  <section class="blog-grid">
+    <div class="section-label">Insight Stories</div>
+    <header class="section-heading">
+      <h2>Agri trading blogs that matter to global buyers and suppliers.</h2>
+      <p>Browse analysis of grain deals, risk management, market entry, and climate resilience for modern agricultural trade.</p>
+    </header>
+
+    <div class="blog-cards">
+      <article class="blog-card" *ngFor="let post of blogs; let i = index" [style.animationDelay]="(i * 0.06) + 's'">
+        <img [src]="post.image" [alt]="post.title" loading="lazy" />
+        <div class="card-content">
+          <div class="card-meta">
+            <span>{{ post.date }}</span>
+            <span>{{ post.tags.join(' • ') }}</span>
           </div>
-          <!-- <mat-icon>expand_less</mat-icon> -->
+          <h3>{{ post.title }}</h3>
+          <p>{{ post.summary }}</p>
+          <div class="card-footer">
+            <span>Opas Bizz Insight</span>
+            <button type="button" (click)="openBlogModal(post)">Read more</button>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="culture-section">
+    <div class="culture-inner">
+      <div class="section-label">Why Opas Bizz</div>
+      <h2 class="culture-title">A trade theme built for modern agri business.</h2>
+      <p class="culture-copy">Opas Bizz combines commodity market intelligence, fast export import execution, and quality sourcing for wheat, rice, maize, sugar, jaggery, spices and turmeric.</p>
+      <div class="perks-grid">
+        <div class="perk-card" *ngFor="let feature of features">
+          <div class="perk-icon-large">{{ feature.icon }}</div>
+          <div>
+            <div class="perk-title">{{ feature.title }}</div>
+            <div class="perk-desc">{{ feature.description }}</div>
+          </div>
         </div>
       </div>
-      <figure>
-        <img class="img_class" src="/blog_img/blog_22.avif" loading="lazy" decoding="async" width="600" height="400"
-          alt="Blog Image" />
-      </figure>
-    </a>
-  </div>
-  <div class="container">
-    <a>
-      <div class="card">
-        <div class="content">
-          <h3 class="title">Global grain market entry</h3>
-          <div class="tags">
-            <p>10/04/2025</p>
+    </div>
+  </section>
 
+  <section class="videos-section" id="videos">
+    <div class="videos-inner">
+      <div class="section-label">Video Content</div>
+      <h2 class="videos-title">Explore Opas Bizz on YouTube</h2>
+      <p class="videos-sub">Watch our latest insights on agricultural trading, market trends, and business strategies.</p>
+      <div class="videos-grid">
+        <div class="video-card" *ngFor="let video of videos; let i = index">
+          <div class="video-container" [class.playing]="currentPlayingVideoIndex === i">
+            <div class="video-placeholder" *ngIf="currentPlayingVideoIndex !== i" (click)="playVideo(i)">
+              <img [src]="'https://img.youtube.com/vi/' + video.id + '/hqdefault.jpg'" [alt]="video.title" class="video-thumbnail" />
+              <button class="play-button-overlay" type="button">
+                <span class="play-icon">▶</span>
+              </button>
+            </div>
+            <div *ngIf="currentPlayingVideoIndex === i" id="video-player-{{ i }}" class="video-player-container"></div>
           </div>
-          <div class="text">
-            <p>
-              The global grain trade represents one of the most vital and dynamic sectors in agricultural commerce, with
-              an estimated market value exceeding $200 billion annually. As populations grow and dietary patterns
-              evolve, the demand for staple grains like wheat, corn, rice, and soybeans continues to rise. For
-              businesses looking to capitalize on this opportunity, entering the global grain market requires a
-              strategic approach that encompasses market research, regulatory compliance, supply chain logistics, and
-              risk management.
-
-              This guide provides a step-by-step roadmap for companies and entrepreneurs aiming to establish a foothold
-              in the international grain trade.
-            </p>
-          </div>
-          <!-- <mat-icon>expand_less</mat-icon> -->
+          <p class="video-title">{{ video.title }}</p>
         </div>
       </div>
-      <figure>
-        <img class="img_class" src="/blog_img/blog23.avif" loading="lazy" decoding="async" width="600" height="400"
-          alt="Blog Image" />
-      </figure>
-     
-    </a>
-  </div>
-  <div class="container">
-    <a>
-      <div class="card">
-        <div class="content">
-          <h3 class="title">Climate change and grain trade</h3>
-          <div class="tags">
-            <p>10/04/2025</p>
+    </div>
+  </section>
 
-          </div>
-          <div class="text">
-            <p>
-              Climate change is reshaping global agriculture, with profound implications for grain production, trade,
-              and food security. Rising temperatures, erratic rainfall, and extreme weather events—such as droughts,
-              floods, and heatwaves—are disrupting traditional growing cycles, reducing yields, and altering trade
-              flows.
-
-              The grain trade, a $200+ billion industry, is particularly vulnerable. Major exporters like the U.S.,
-              Brazil, Russia, and Argentina face climate-induced challenges, while import-dependent regions (Africa, the
-              Middle East, and Asia) grapple with supply shortages and price volatility.
-            </p>
-          </div>
-          <!-- <mat-icon>expand_less</mat-icon> -->
+  <div class="modal-overlay" *ngIf="showModal" (click)="closeModal()"></div>
+  <div class="blog-modal" *ngIf="showModal">
+    <div class="modal-content">
+      <button class="modal-close" (click)="closeModal()">✕</button>
+      <img [src]="selectedBlog?.image" [alt]="selectedBlog?.title" class="modal-image" />
+      <div class="modal-body">
+        <div class="modal-meta">
+          <span>{{ selectedBlog?.date }}</span>
+          <span>{{ selectedBlog?.tags.join(' • ') }}</span>
         </div>
+        <h2>{{ selectedBlog?.title }}</h2>
+        <p>{{ selectedBlog?.summary }}</p>
+        <p class="modal-extended">
+          This comprehensive article explores the intricacies of global grain trading, covering market dynamics, supply chain optimization, risk management strategies, and emerging opportunities for traders and agribusinesses. Our team at Opas Bizz provides expert insights based on 6+ years of experience in both international and domestic markets.
+        </p>
+        <button class="modal-cta" (click)="closeModal()">Close</button>
       </div>
-      <figure>
-        <img class="img_class" src="/blog_img/blog24.avif" loading="lazy" decoding="async" width="600" height="400"
-          alt="Blog Image" />
-      </figure>
-
-    </a>
-  </div>
-</div>
-
-<!-- logo carousel -->
-
-<div class="partners-section"> <!-- Add this wrapper -->
-  <div class="containerLogo">
-    <div class="row justify-content-center align-items-center">
-
-      <div class="col-lg-12 col-12">
-        <h4 class="partners-section-title bg-white shadow-lg">Collaboration Partners</h4>
-      </div>
-
-      <!-- Main container for logos with custom spacing -->
-
-
-      <div class="col-lg-2 col-md-4 col-6">
-        <img src="/images/company_partner9.png" class="partners-image img-fluid">
-      </div>
-
-      <div class="col-lg-2 col-md-4 col-6">
-        <img src="/images/company_partner2.png" class="partners-image img-fluid">
-      </div>
-
-      <div class="col-lg-2 col-md-4 col-6">
-        <img src="/images/company_partners3.png" class="partners-image img-fluid">
-      </div>
-
-      <div class="col-lg-2 col-md-4 col-6">
-        <img src="/images/company_partner4.png" class="partners-image img-fluid">
-      </div>
-
-
-
-
-
     </div>
   </div>
 </div>
-<!-- end logo carousel -->

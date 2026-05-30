@@ -55,7 +55,7 @@ export class EnquiryComponent implements OnInit {
     this.errorMessage = '';
     
     // this.http.get<Enquiry[]>("http://localhost:8000/userInquiry/inquiryGet")
-    this.http.get<Enquiry[]>("https://opasbizz.in/api/userInquiry/inquiryGet")
+    this.http.get<Enquiry[]>("https://opasinfra.com/backend/userInquiry/inquiryGet")
       .pipe(
         catchError(error => {
           this.errorMessage = 'Failed to load enquiries. Please try again later.';
@@ -87,7 +87,7 @@ export class EnquiryComponent implements OnInit {
       status:newStatus
     }
 console.log("FOR UPDATE >>>>>>",obj)
-    this.http.post("https://opasbizz.in/api/userInquiry/inquiryUpdate",obj).subscribe((res:any)=>{
+    this.http.post("https://opasinfra.com/backend/userInquiry/inquiryUpdate",obj).subscribe((res:any)=>{
       console.log(obj,"after UPADTE DATA>>>>",res)
     })
     // this.http.post("http://localhost:8000/userInquiry/inquiryUpadte",obj).subscribe((res:any)=>{

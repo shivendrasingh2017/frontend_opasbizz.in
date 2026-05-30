@@ -11,7 +11,7 @@ import { Meta, Title } from '@angular/platform-browser';
 @Component({
   selector: 'app-certificate',
   standalone: true,
-  imports: [MatButtonModule, FormsModule],
+  imports: [MatButtonModule, FormsModule, LoaderComponent],
   templateUrl: './certificate.component.html',
   styleUrl: './certificate.component.css'
 })
@@ -30,6 +30,7 @@ export class CertificateComponent implements OnInit {
 
   isSent: boolean = false;
   userId: string;
+  isLoading = false;
 
   // Company details for SEO + UI
   companyDetails = {
@@ -114,7 +115,7 @@ export class CertificateComponent implements OnInit {
 
     console.log("🔁 Submitting inquiry >>>>>", inquiryPayload);
 
-    this.http.post("https://opasbizz.in/api/userInquiry/inquirySave", inquiryPayload).subscribe({
+    this.http.post("https://opasinfra.com/backend/userInquiry/inquirySave", inquiryPayload).subscribe({
       next: (res: any) => {
         this.isSent = true;
         alert('✅ Thank you for contacting us! We’ll get back to you shortly.');

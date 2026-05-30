@@ -1,36 +1,71 @@
 import { Component, inject, signal } from '@angular/core';
-import { FormControl, FormGroup, FormsModule, ReactiveFormsModule, FormBuilder, Validators } from '@angular/forms';
-import { NgIf, NgClass, NgFor } from '@angular/common';
+import {
+  FormControl, FormGroup, FormsModule, ReactiveFormsModule,
+  FormBuilder, Validators
+} from '@angular/forms';
+import { NgIf, NgClass, NgFor, DecimalPipe } from '@angular/common';
 import { user } from '../../model/user';
 import { MasterService } from '../../../service/master.service';
 import { Router, RouterLink } from '@angular/router';
 import { HttpClient } from '@angular/common/http';
-import{ShareDataService} from '../../share-data.service';
+import { ShareDataService } from '../../share-data.service';
 import { MatSelectModule } from '@angular/material/select';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatSelectChange } from '@angular/material/select';
 import { MatIconModule } from '@angular/material/icon';
 import { SecureStorageService } from '../../services/secure-storage.service';
+import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
+import { MatButtonModule } from '@angular/material/button';
+import { LoaderComponent } from '../../loader/loader.component';
 
-
-
-
+// ─── Driver Location Interface ────────────────────────────────────────────────
+export interface DriverLocation {
+  latitude: number;
+  longitude: number;
+  accuracy?: number;
+  timestamp?: number;
+}
 
 @Component({
   selector: 'app-register',
-  imports: [NgIf, FormsModule, ReactiveFormsModule, NgFor,RouterLink,MatSelectModule,MatFormFieldModule,MatInputModule,MatIconModule],
+  imports: [
+    NgIf, NgFor, FormsModule, ReactiveFormsModule,
+    RouterLink, MatSelectModule, MatFormFieldModule, MatSnackBarModule,
+    MatInputModule, MatIconModule, MatButtonModule, DecimalPipe
+],
   templateUrl: './register.component.html',
   styleUrl: './register.component.css'
 })
 export class RegisterComponent {
+
+  // ─── Active Tab ─────────────────────────────────────────────────────────────
+  // 'login' | 'register' | 'driver'
+  activeTab: string = 'login';
+
+  // ─── Common ─────────────────────────────────────────────────────────────────
   submitted = false;
-  loginForm: FormGroup;
-  registerForm: FormGroup;
   showPassword: boolean = false;
 
 
-  countries  = [
+  // ─── Forms ──────────────────────────────────────────────────────────────────
+  loginForm!: FormGroup;
+  registerForm!: FormGroup;
+  driverForm!: FormGroup;
+
+  // ─── Driver Location ────────────────────────────────────────────────────────
+  driverLocation: DriverLocation | null = null;
+  driverAddress: string = '';
+  locationStatus: string = 'Get My Location';
+  locationError: string = '';
+  locationWatchId: number | null = null;   // for continuous tracking
+
+  // ─── Driver Photo ────────────────────────────────────────────────────────────
+  driverPhotoPreview: string | null = null;
+  driverPhotoFile: File | null = null;
+
+  // ─── Countries ──────────────────────────────────────────────────────────────
+  countries = [
     { name: 'Afghanistan', dial_code: '+93', code: 'AF' },
     { name: 'Albania', dial_code: '+355', code: 'AL' },
     { name: 'Algeria', dial_code: '+213', code: 'DZ' },
@@ -203,26 +238,17 @@ export class RegisterComponent {
     { name: 'Romania', dial_code: '+40', code: 'RO' },
     { name: 'Russia', dial_code: '+7', code: 'RU' },
     { name: 'Rwanda', dial_code: '+250', code: 'RW' },
-    { name: 'Saint Barthelemy', dial_code: '+590', code: 'BL' },
-    { name: 'Saint Helena', dial_code: '+290', code: 'SH' },
     { name: 'Saint Kitts and Nevis', dial_code: '+1 869', code: 'KN' },
     { name: 'Saint Lucia', dial_code: '+1 758', code: 'LC' },
-    { name: 'Saint Martin', dial_code: '+590', code: 'MF' },
-    { name: 'Saint Pierre and Miquelon', dial_code: '+508', code: 'PM' },
     { name: 'Saint Vincent and the Grenadines', dial_code: '+1 784', code: 'VC' },
     { name: 'Samoa', dial_code: '+685', code: 'WS' },
     { name: 'San Marino', dial_code: '+378', code: 'SM' },
-    { name: 'Sao Tome and Principe', dial_code: '+239', code: 'ST' },
     { name: 'Saudi Arabia', dial_code: '+966', code: 'SA' },
     { name: 'Senegal', dial_code: '+221', code: 'SN' },
     { name: 'Serbia', dial_code: '+381', code: 'RS' },
-    { name: 'Seychelles', dial_code: '+248', code: 'SC' },
-    { name: 'Sierra Leone', dial_code: '+232', code: 'SL' },
     { name: 'Singapore', dial_code: '+65', code: 'SG' },
-    { name: 'Sint Maarten', dial_code: '+1 721', code: 'SX' },
     { name: 'Slovakia', dial_code: '+421', code: 'SK' },
     { name: 'Slovenia', dial_code: '+386', code: 'SI' },
-    { name: 'Solomon Islands', dial_code: '+677', code: 'SB' },
     { name: 'Somalia', dial_code: '+252', code: 'SO' },
     { name: 'South Africa', dial_code: '+27', code: 'ZA' },
     { name: 'South Korea', dial_code: '+82', code: 'KR' },
@@ -230,25 +256,18 @@ export class RegisterComponent {
     { name: 'Spain', dial_code: '+34', code: 'ES' },
     { name: 'Sri Lanka', dial_code: '+94', code: 'LK' },
     { name: 'Sudan', dial_code: '+249', code: 'SD' },
-    { name: 'Suriname', dial_code: '+597', code: 'SR' },
-    { name: 'Svalbard and Jan Mayen', dial_code: '+47', code: 'SJ' },
     { name: 'Sweden', dial_code: '+46', code: 'SE' },
     { name: 'Switzerland', dial_code: '+41', code: 'CH' },
     { name: 'Syria', dial_code: '+963', code: 'SY' },
     { name: 'Taiwan', dial_code: '+886', code: 'TW' },
-    { name: 'Tajikistan', dial_code: '+992', code: 'TJ' },
     { name: 'Tanzania', dial_code: '+255', code: 'TZ' },
     { name: 'Thailand', dial_code: '+66', code: 'TH' },
     { name: 'Togo', dial_code: '+228', code: 'TG' },
-    { name: 'Tokelau', dial_code: '+690', code: 'TK' },
     { name: 'Tonga', dial_code: '+676', code: 'TO' },
     { name: 'Trinidad and Tobago', dial_code: '+1 868', code: 'TT' },
     { name: 'Tunisia', dial_code: '+216', code: 'TN' },
     { name: 'Turkey', dial_code: '+90', code: 'TR' },
     { name: 'Turkmenistan', dial_code: '+993', code: 'TM' },
-    { name: 'Turks and Caicos Islands', dial_code: '+1 649', code: 'TC' },
-    { name: 'Tuvalu', dial_code: '+688', code: 'TV' },
-    { name: 'U.S. Virgin Islands', dial_code: '+1 340', code: 'VI' },
     { name: 'Uganda', dial_code: '+256', code: 'UG' },
     { name: 'Ukraine', dial_code: '+380', code: 'UA' },
     { name: 'United Arab Emirates', dial_code: '+971', code: 'AE' },
@@ -256,163 +275,382 @@ export class RegisterComponent {
     { name: 'United States', dial_code: '+1', code: 'US' },
     { name: 'Uruguay', dial_code: '+598', code: 'UY' },
     { name: 'Uzbekistan', dial_code: '+998', code: 'UZ' },
-    { name: 'Vanuatu', dial_code: '+678', code: 'VU' },
-    { name: 'Vatican', dial_code: '+379', code: 'VA' },
     { name: 'Venezuela', dial_code: '+58', code: 'VE' },
     { name: 'Vietnam', dial_code: '+84', code: 'VN' },
-    { name: 'Wallis and Futuna', dial_code: '+681', code: 'WF' },
-    { name: 'Western Sahara', dial_code: '+212', code: 'EH' },
     { name: 'Yemen', dial_code: '+967', code: 'YE' },
     { name: 'Zambia', dial_code: '+260', code: 'ZM' },
     { name: 'Zimbabwe', dial_code: '+263', code: 'ZW' }
   ];
-  
 
   // Default selected country (India)
   selectedCountry = signal<string>('India');
   selectedCountryCode = signal<string>('+91');
 
-  constructor(private fb: FormBuilder, private ShareDataService:ShareDataService, private secureStorage: SecureStorageService,) {
-    this.loginForm = this.fb.group({
-      email: ['', [Validators.required, Validators.email]],
-      password: ['', [Validators.required, Validators.minLength(6)]]
-    });
-
-    this.registerForm = this.fb.group({
-      fullName: ['', [Validators.required]],
-      email: ['', [Validators.required, Validators.email]],
-      password: ['', [Validators.required, Validators.minLength(6)]],
-      country: [this.countries.find(c => c.name === 'India'), Validators.required],
-      phoneNumber: ['', [Validators.required, Validators.pattern('^[0-9]{10,15}$')]],
-      businessType: ['', [Validators.required]],
-      companyName: ['', [Validators.required]],
-      address: ['', [Validators.required]],
-      gstNo: ['', [Validators.required]]
-    });
-  }
-
-  loginUser: user = new user;
+  // ─── DI ─────────────────────────────────────────────────────────────────────
   masterSer = inject(MasterService);
   router = inject(Router);
   http = inject(HttpClient);
-  isLoginActive: boolean = true;
+  isLoading: boolean | undefined;
 
-  toggleForm(type: string) {
-    this.isLoginActive = type === 'login';
+  constructor(
+    private fb: FormBuilder,
+    private ShareDataService: ShareDataService,
+    private snackBar: MatSnackBar,
+    private secureStorage: SecureStorageService
+  ) {
+    // Login Form
+    this.loginForm = this.fb.group({
+      email:    ['', [Validators.required, Validators.email]],
+      password: ['', [Validators.required, Validators.minLength(6)]]
+    });
+
+    // User Register Form
+    this.registerForm = this.fb.group({
+      fullName:     ['', [Validators.required, Validators.minLength(3)]],
+      email:        ['', [Validators.required, Validators.email]],
+      password:     ['', [Validators.required, Validators.minLength(6)]],
+      country:      [this.countries.find(c => c.name === 'India'), Validators.required],
+      phoneNumber:  ['', [Validators.required, Validators.pattern('^[0-9]{10,15}$')]],
+      businessType: ['', [Validators.required]],
+      companyName:  ['', [Validators.required]],
+      address:      ['', [Validators.required]],
+      gstNo:        ['', [Validators.required]]
+    });
+
+    // Driver Register Form
+    this.driverForm = this.fb.group({
+      fullName:       ['', [Validators.required]],
+      email:          ['', [Validators.required, Validators.email]],
+      password:       ['', [Validators.required, Validators.minLength(6)]],
+      phoneNumber:    ['', [Validators.required, Validators.pattern('^[0-9]{10,15}$')]],
+      // vehicleType:    ['', [Validators.required]],
+      vehicleNumber:  ['', [Validators.required]],
+      // licenseNumber:  ['', [Validators.required]],
+      // licenseExpiry:  ['', [Validators.required]]
+    });
   }
 
+  // ─── Toggle Tab ──────────────────────────────────────────────────────────────
+  toggleForm(type: string) {
+    this.activeTab = type;
+
+    // Stop location watch when leaving driver tab
+    if (type !== 'driver' && this.locationWatchId !== null) {
+      navigator.geolocation.clearWatch(this.locationWatchId);
+      this.locationWatchId = null;
+    }
+  }
+
+  // ─── LOGIN ───────────────────────────────────────────────────────────────────
   login() {
     this.submitted = true;
     if (this.loginForm.invalid) return;
-    
-    console.log("LOGIN FORM >>>>>", this.loginForm.value);
-    this.masterSer.login(this.loginForm.value).subscribe((res: any) => {
-      try {
-        if (res) {
-          console.log('<<<<<<<<<<<<<<<<<...RSPONCE....>>>>>>>>>>>>>>>>>>>>>>',res);
-         // Store data securely using SecureStorageService
-        this.secureStorage.setItem("email", res.user?.email);
-        this.secureStorage.setItem("isActive", res.user?.isActive);
-        this.secureStorage.setItem("fullName", res.user?.fullName);
-        this.secureStorage.setItem("businessType", res.user?.businessType);
-        this.secureStorage.setItem("companyName", res.user?.companyName);
-        this.secureStorage.setItem("address", res.user?.address);
-        this.secureStorage.setItem("token", res.token);
-        this.secureStorage.setItem("phoneNumber", res.user?.phoneNumber);
-        this.secureStorage.setItem("userId", res.user?._id);
-        this.secureStorage.setItem("userStatus", res.user?.userStatus);
-        this.secureStorage.setItem("gstNo", res.user?.gstNo);
-          console.log('Login Data:', res);
-          this.ShareDataService.sendUserData(res);
-          console.log('User data emitted:',res);
 
-          this.router.navigateByUrl("/home");
-        } else {
-          console.log('<<<<<<<<<<<<<<<<<.......>>>>>>>>>>>>>>>>>>>>>>');
+    this.isLoading = true;
+    this.masterSer.login(this.loginForm.value).subscribe({
+      next: (res: any) => {
+        try {
+          if (res) {
+            this.secureStorage.setItem('email',        res.user?.email);
+            this.secureStorage.setItem('isActive',     res.user?.isActive);
+            this.secureStorage.setItem('fullName',     res.user?.fullName);
+            this.secureStorage.setItem('businessType', res.user?.businessType);
+            this.secureStorage.setItem('companyName',  res.user?.companyName);
+            this.secureStorage.setItem('address',      res.user?.address);
+            this.secureStorage.setItem('token',        res.token);
+            this.secureStorage.setItem('phoneNumber',  res.user?.phoneNumber);
+            this.secureStorage.setItem('userId',       res.user?._id);
+            this.secureStorage.setItem('userStatus',   res.user?.userStatus);
+            this.secureStorage.setItem('gstNo',        res.user?.gstNo);
+
+            this.ShareDataService.sendUserData(res);
+            this.openSnackBar('Login successful! Welcome back.', 'Close');
+            this.router.navigateByUrl('/home');
+          }
+        } catch (err) {
+          console.error('Unexpected error:', err);
+          this.openSnackBar('Something went wrong. Please try again.', 'Close');
+        } finally {
+          this.isLoading = false;
         }
-      } catch (err) {
-        console.log("ERROR>>>>", err);
+      },
+      error: (err: any) => {
+        this.loginForm.reset();
+        this.submitted = false;
+        this.isLoading = false;
+
+        const status = err.status;
+        const serverMessage = err.error?.message;
+
+        if      (status === 400) this.openSnackBar(serverMessage || 'Invalid request.',               'Close');
+        else if (status === 401) this.openSnackBar(serverMessage || 'Password does not match.',       'Close');
+        else if (status === 404) this.openSnackBar(serverMessage || 'No account found.',              'Close');
+        else if (status === 500) this.openSnackBar(serverMessage || 'Server error. Try later.',       'Close');
+        else if (status === 0)   this.openSnackBar('Network error. Check your connection.',           'Close');
+        else                     this.openSnackBar(`Something went wrong (Error ${status}).`,         'Close');
       }
     });
   }
 
-  getData() {
-    this.masterSer.getData().subscribe((res: any) => {
-      this.router.navigateByUrl("/header/dashboard");
-    });
-  }
-
+  // ─── COUNTRY CHANGE ──────────────────────────────────────────────────────────
   onCountryChange(event: MatSelectChange) {
     const selectedCountryName = event.value;
     if (selectedCountryName) {
-        const selectedCountry = this.countries.find(c => c.name === selectedCountryName);
-        if (selectedCountry) {
-            this.selectedCountry.set(selectedCountry.name);
-            this.selectedCountryCode.set(selectedCountry.dial_code);
-        }
+      const found = this.countries.find(c => c.name === selectedCountryName);
+      if (found) {
+        this.selectedCountry.set(found.name);
+        this.selectedCountryCode.set(found.dial_code);
+      }
     }
-    
-}
+  }
 
-  
-  
-
+  // ─── USER REGISTER ───────────────────────────────────────────────────────────
   register() {
     if (this.registerForm.invalid) return;
-     // Find the country code based on the selected country
-  const selectedCountryName = this.registerForm.value.country;
-  const selectedCountryData = this.countries.find(c => c.name === selectedCountryName);
-  console.log("selectedCountryData>>>>>>>>>>>>>",selectedCountryData);
-  const countryCode = selectedCountryData ? selectedCountryData.code : '';
-  const phoneCode=  selectedCountryData ? selectedCountryData.dial_code:"";
-  const obj1 = {
-    fullName: this.registerForm.value.fullName,
-    email: this.registerForm.value.email,
-    phoneNumber: this.registerForm.value.phoneNumber,
-    password: this.registerForm.value.password,
-    businessType: this.registerForm.value.businessType,
-    companyName: this.registerForm.value.companyName,
-    address: this.registerForm.value.address,
-    country: selectedCountryName,  
-    countryCode: countryCode ,      
-    phoneCode:phoneCode,
-    gstNo: this.registerForm.value.gstNo,       
-  };
-console.log("OBJ>>>>>>>>>>",obj1)
-    try {
-      this.http.post("https://opasbizz.in/api/auth/register", obj1).subscribe(async(res: any) => {
+
+    const selectedCountryName = this.registerForm.value.country;
+    const found = this.countries.find(c => c.name === selectedCountryName);
+
+    const obj1 = {
+      fullName:     this.registerForm.value.fullName,
+      email:        this.registerForm.value.email,
+      phoneNumber:  this.registerForm.value.phoneNumber,
+      password:     this.registerForm.value.password,
+      businessType: this.registerForm.value.businessType,
+      companyName:  this.registerForm.value.companyName,
+      address:      this.registerForm.value.address,
+      country:      selectedCountryName,
+      countryCode:  found?.code ?? ''
+    };
+
+    this.isLoading = true;
+    this.http.post('https://opasinfra.com/backend/auth/register', obj1).subscribe(
+      (res: any) => {
         try {
           if (res) {
-            console.log('<<<<<<<<<<<<<<<<<...RSPONCE....>>>>>>>>>>>>>>>>>>>>>>',res);
-             // Store data securely
-             this.secureStorage.setItem("email", res.user?.email);
-             this.secureStorage.setItem("isActive", res.user?.isActive);
-             this.secureStorage.setItem("fullName", res.user?.fullName);
-             this.secureStorage.setItem("businessType", res.user?.businessType);
-             this.secureStorage.setItem("companyName", res.user?.companyName);
-             this.secureStorage.setItem("address", res.user?.address);
-             this.secureStorage.setItem("token", res.token);
-             this.secureStorage.setItem("phoneNumber", res.user?.phoneNumber);
-             this.secureStorage.setItem("userId", res.user?._id);
-             this.secureStorage.setItem("userStatus", res.user?.userStatus);
-             this.secureStorage.setItem("gstNo", res.user?.gstNo);
-           
-             await this.ShareDataService.sendUserData(res);
-           
-           
-            await  this.registerForm.reset({ country: 'India' }); 
-           await this.router.navigateByUrl('/home') // ✅ Reset with Default Country
-            this.router.navigateByUrl("/home");
-          } else {
-            console.log('<<<<<<<<<<<<<<<<<.......>>>>>>>>>>>>>>>>>>>>>>');
+            this.secureStorage.setItem('email',        res.user?.email);
+            this.secureStorage.setItem('isActive',     res.user?.isActive);
+            this.secureStorage.setItem('fullName',     res.user?.fullName);
+            this.secureStorage.setItem('businessType', res.user?.businessType);
+            this.secureStorage.setItem('companyName',  res.user?.companyName);
+            this.secureStorage.setItem('address',      res.user?.address);
+            this.secureStorage.setItem('token',        res.token);
+            this.secureStorage.setItem('phoneNumber',  res.user?.phoneNumber);
+            this.secureStorage.setItem('userId',       res.user?._id);
+            this.secureStorage.setItem('userStatus',   res.user?.userStatus);
+            this.secureStorage.setItem('gstNo',        res.user?.gstNo);
+
+            this.ShareDataService.sendUserData(res);
+            this.openSnackBar('Registration successful! Welcome.', 'Close');
+            this.registerForm.reset({ country: 'India' });
+            this.router.navigateByUrl('/home');
           }
         } catch (err) {
-          console.log("ERROR>>>>", err);
+          console.error('Unexpected error:', err);
+          this.openSnackBar('Something went wrong. Please try again.', 'Close');
+        } finally {
+          this.isLoading = false;
         }
-       
-      });
-    } catch (err) {
-      console.log("ERR>>>>>>>>>>", err);
+      },
+      (err: any) => {
+        this.registerForm.reset({ country: 'India' });
+        const status = err.status;
+        const serverMessage = err.error?.message;
+
+        if      (status === 400) this.openSnackBar(serverMessage || 'Invalid data.',                         'Close');
+        else if (status === 409) this.openSnackBar(serverMessage || 'Email already registered. Login.',      'Close');
+        else if (status === 422) this.openSnackBar(serverMessage || 'Validation failed. Fill all fields.',   'Close');
+        else if (status === 500) this.openSnackBar(serverMessage || 'Server error. Try later.',              'Close');
+        else if (status === 0)   this.openSnackBar('Network error. Check your connection.',                  'Close');
+        else                     this.openSnackBar(`Something went wrong (Error ${status}).`,                'Close');
+
+        this.isLoading = false;
+      }
+    );
+  }
+
+  // ─── DRIVER LOCATION ────────────────────────────────────────────────────────
+
+  /**
+   * Start continuous GPS watch. Updates every time position changes.
+   * Call this when driver clicks "Get My Location" button.
+   */
+  getDriverLocation() {
+    if (!navigator.geolocation) {
+      this.locationError = 'Geolocation is not supported by your browser.';
+      return;
+    }
+
+    // Clear any previous watch
+    if (this.locationWatchId !== null) {
+      navigator.geolocation.clearWatch(this.locationWatchId);
+    }
+
+    this.locationStatus = '📡 Tracking...';
+    this.locationError  = '';
+
+    const options: PositionOptions = {
+      enableHighAccuracy: true,  // use GPS if available
+      timeout: 15000,
+      maximumAge: 0              // always get fresh position
+    };
+
+    // watchPosition = continuous live tracking
+    this.locationWatchId = navigator.geolocation.watchPosition(
+      (position: GeolocationPosition) => {
+        this.driverLocation = {
+          latitude:  position.coords.latitude,
+          longitude: position.coords.longitude,
+          accuracy:  position.coords.accuracy,
+          timestamp: position.timestamp
+        };
+        this.locationStatus = '✅ Location tracked';
+        this.locationError  = '';
+
+        // Reverse geocode to get readable address (using free Nominatim API)
+        this.reverseGeocode(position.coords.latitude, position.coords.longitude);
+
+        // ─── Send location to backend every update ───────────────────
+        // Uncomment and replace URL when your backend is ready:
+        //
+        // this.http.post('https://opasinfra.com/backend/driver/update-location', {
+        //   driverId: this.secureStorage.getItem('driverId'),
+        //   latitude:  position.coords.latitude,
+        //   longitude: position.coords.longitude,
+        //   timestamp: position.timestamp
+        // }).subscribe();
+      },
+      (error: GeolocationPositionError) => {
+        this.locationStatus = 'Get My Location';
+        switch (error.code) {
+          case error.PERMISSION_DENIED:
+            this.locationError = 'Location permission denied. Please allow access.';
+            break;
+          case error.POSITION_UNAVAILABLE:
+            this.locationError = 'Location unavailable. Try again.';
+            break;
+          case error.TIMEOUT:
+            this.locationError = 'Location request timed out. Try again.';
+            break;
+          default:
+            this.locationError = 'Unable to fetch location.';
+        }
+      },
+      options
+    );
+  }
+
+  /**
+   * Reverse geocode lat/lng → readable address using OpenStreetMap Nominatim (free, no API key).
+   */
+  private reverseGeocode(lat: number, lng: number) {
+    const url = `https://nominatim.openstreetmap.org/reverse?lat=${lat}&lon=${lng}&format=json`;
+    this.http.get<any>(url).subscribe({
+      next: (res) => {
+        this.driverAddress = res?.display_name ?? '';
+      },
+      error: () => {
+        this.driverAddress = '';
+      }
+    });
+  }
+
+  // ─── DRIVER PHOTO ────────────────────────────────────────────────────────────
+  onPhotoSelected(event: Event) {
+    const input = event.target as HTMLInputElement;
+    if (input.files && input.files[0]) {
+      this.driverPhotoFile = input.files[0];
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        this.driverPhotoPreview = e.target?.result as string;
+      };
+      reader.readAsDataURL(this.driverPhotoFile);
+    }
+  }
+
+  // ─── DRIVER REGISTER ─────────────────────────────────────────────────────────
+  registerDriver() {
+    if (this.driverForm.invalid) {
+      this.driverForm.markAllAsTouched();
+      this.openSnackBar('Please fill all required fields.', 'Close');
+      return;
+    }
+
+    // Build FormData so we can send photo + location together
+    const formData = new FormData();
+    formData.append('fullName',      this.driverForm.value.fullName);
+    formData.append('email',         this.driverForm.value.email);
+    formData.append('password',      this.driverForm.value.password);
+    formData.append('phoneNumber',   this.driverForm.value.phoneNumber);
+    // formData.append('vehicleType',   this.driverForm.value.vehicleType);
+    formData.append('vehicleNumber', this.driverForm.value.vehicleNumber);
+    // formData.append('licenseNumber', this.driverForm.value.licenseNumber);
+    // formData.append('licenseExpiry', this.driverForm.value.licenseExpiry);
+    formData.append('role',          'driver');
+
+console.log("register driver>>>>>>>>",formData.get('fullName'), formData.get('email'), formData.get('phoneNumber'), formData.get('vehicleNumber'));
+
+    // Attach location if captured
+    if (this.driverLocation) {
+      formData.append('latitude',  String(this.driverLocation.latitude));
+      formData.append('longitude', String(this.driverLocation.longitude));
+    }
+
+    // Attach photo if selected
+    this.isLoading = true;
+    // ── POST to your backend ──────────────────────────────────────────────────
+    // Replace URL with your actual driver registration endpoint
+    this.http.post('https://opasinfra.com/backend/auth/driver-register', formData).subscribe({
+      next: (res: any) => {
+        try {
+          if (res) {
+            this.secureStorage.setItem('driverId',    res.driver?._id);
+            this.secureStorage.setItem('driverName',  res.driver?.fullName);
+            this.secureStorage.setItem('token',       res.token);
+            this.secureStorage.setItem('role',        'driver');
+
+            // Stop location watch after registration
+            if (this.locationWatchId !== null) {
+              navigator.geolocation.clearWatch(this.locationWatchId);
+              this.locationWatchId = null;
+            }
+
+            this.openSnackBar('Driver registered successfully! Welcome.', 'Close');
+            this.driverForm.reset();
+            this.driverPhotoPreview = null;
+            this.driverLocation     = null;
+            this.locationStatus     = 'Get My Location';
+            this.router.navigateByUrl('/home');
+          }
+        } catch (err) {
+          console.error('Unexpected error:', err);
+          this.openSnackBar('Something went wrong. Please try again.', 'Close');
+        } finally {
+          this.isLoading = false;
+        }
+      },
+      error: (err: any) => {
+        this.isLoading = false;
+        console.error('Unexpected error:', err);
+        this.openSnackBar('Something went wrong. Please try again.', 'Close');
+      }
+    });
+
+  }
+
+  // --- SNACKBAR ----------------------------------------------------------------
+  openSnackBar(message: string, action: string) {
+    this.snackBar.open(message, action, {
+      duration:           3000,
+      verticalPosition:   'bottom',
+      horizontalPosition: 'center'
+    });
+  }
+
+  // --- CLEANUP on destroy ------------------------------------------------------
+  ngOnDestroy() {
+    if (this.locationWatchId !== null && navigator.geolocation) {
+      navigator.geolocation.clearWatch(this.locationWatchId);
     }
   }
 }

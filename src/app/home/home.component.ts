@@ -7,11 +7,13 @@ import { MatButtonModule } from '@angular/material/button';
 import { Router } from '@angular/router';
 import { SecureStorageService } from '../services/secure-storage.service';
 import { LoaderComponent } from "../loader/loader.component";
+import { ClientsCarouselComponent } from '../clients-carousel/clients-carousel.component';
+
 
 
 @Component({
   selector: 'app-home',
- imports: [MatButtonModule, ReactiveFormsModule, NgFor, FormsModule, NgIf, LoaderComponent, NgOptimizedImage],
+ imports: [ClientsCarouselComponent, MatButtonModule, ReactiveFormsModule, NgFor, FormsModule, NgIf, LoaderComponent, NgOptimizedImage],
   templateUrl: './home.component.html',
   styleUrl: './home.component.css'
 })
@@ -268,7 +270,7 @@ onFileSelected(event: any) {
 
 getAllImage(): Promise<void> {
   return new Promise((resolve, reject) => {
-    this.http.get("https://opasbizz.in/api/opas/getImage").subscribe({
+    this.http.get("https://opasinfra.com/backend/opas/getImage").subscribe({
       next: (res: any) => {
         this.images = res.data.map((item: any) => ({
           ...item,
@@ -289,7 +291,7 @@ onImageLoad1(event: Event) {
   const img = event.target as HTMLImageElement;
   const productName = img.nextElementSibling?.textContent?.trim();
   const index = this.images.findIndex((item: { image: string }) =>
-    'https://opasbizz.in/api/uploads/' + item.image === img.src
+    'https://opasinfra.com/backend/uploads/' + item.image === img.src
   );
   if (index !== -1) {
     this.images[index].loaded = true;
@@ -317,7 +319,7 @@ getUserstatus(): Promise<void> {
     }
 
     const params = new HttpParams().set('userId', this.userId);
-    this.http.get('https://opasbizz.in/api/auth/getUser', { params }).subscribe({
+    this.http.get('https://opasinfra.com/backend/auth/getUser', { params }).subscribe({
       next: (res: any) => {
         this.userDataStatus = res?.user?.userStatus || null;
         this.hideButton = this.userDataStatus !== "admin";
@@ -362,7 +364,7 @@ isFormValid(): boolean {
 
     console.log("🔁 Submitting inquiry >>>>>", inquiryPayload);
 
-    this.http.post("https://opasbizz.in/api/userInquiry/inquirySave", inquiryPayload).subscribe({
+    this.http.post("https://opasinfra.com/backend/userInquiry/inquirySave", inquiryPayload).subscribe({
       next: (res: any) => {
         this.isSent = true;
         alert('✅ Thank you for contacting us! We’ll get back to you shortly.');
@@ -393,7 +395,7 @@ onSubmit() {
     formData.append('image', this.fileToUpload, this.fileToUpload.name);
   }
 
-  this.http.post('https://opasbizz.in/api/opas/upload', formData).subscribe({
+  this.http.post('https://opasinfra.com/backend/opas/upload', formData).subscribe({
     next: async () => {
       this.uploadSuccess = true;
       this.uploadError = false;
@@ -410,7 +412,7 @@ onSubmit() {
 
 deleteData(item: any) {
   const id = item;
-  this.http.delete("https://opasbizz.in/api/opas/delete/" + id).subscribe({
+  this.http.delete("https://opasinfra.com/backend/opas/delete/" + id).subscribe({
     next: async () => await this.getAllImage()
   });
 }
@@ -430,7 +432,7 @@ onEditSubmit() {
     formData.append('image', this.fileToUpload, this.fileToUpload.name);
   }
 
-  this.http.patch(`https://opasbizz.in/api/opas/updateImage/${this.selectedItem._id}`, formData).subscribe({
+  this.http.patch(`https://opasinfra.com/backend/opas/updateImage/${this.selectedItem._id}`, formData).subscribe({
     next: async () => {
       await this.getAllImage();
       this.closeEditModal();

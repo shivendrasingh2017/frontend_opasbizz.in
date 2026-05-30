@@ -13,11 +13,13 @@ export const routes: Routes = [
   { path: 'profile', loadComponent: () => import('./pages/profile/profile.component').then(m => m.ProfileComponent) },
   { path: 'enquiry', loadComponent: () => import('./pages/enquiry/enquiry.component').then(m => m.EnquiryComponent) },
 
-  { path: 'about', loadComponent: () => import('./about/about.component').then(m => m.AboutComponent) },
+  { path: 'about', loadComponent: () => import('./about-us/about-us.component').then(m => m.AboutUsComponent) },
+  // { path: 'about', loadComponent: () => import('./about/about.component').then(m => m.AboutComponent) },
   { path: 'product/:item', loadComponent: () => import('./products/products.component').then(m => m.ProductsComponent) },
-  { path: 'certificate', loadComponent: () => import('./certificate/certificate.component').then(m => m.CertificateComponent) },
+  // { path: 'certificate', loadComponent: () => import('./certificate/certificate.component').then(m => m.CertificateComponent) },
   { path: 'blog', loadComponent: () => import('./blog/blog.component').then(m => m.BlogComponent) },
   { path: 'contact', loadComponent: () => import('./contact/contact.component').then(m => m.ContactComponent) },
+  { path: 'career', loadComponent: () => import('./pages/career/career.component').then(m => m.CareerComponent) },
 
   { path: 'user', loadComponent: () => import('./pages/user/user.component').then(m => m.UserComponent) },
   { path: 'resetPassword/:token', loadComponent: () => import('./reset-password/reset-password.component').then(m => m.ResetPasswordComponent) },

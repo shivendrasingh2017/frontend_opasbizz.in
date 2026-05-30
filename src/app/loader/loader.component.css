@@ -1,20 +1,33 @@
-.loader {
-    width: fit-content;
-    font-size: 40px;
-    line-height: 1.5;
-    font-family: system-ui,sans-serif;
-    font-weight: bold;
-    text-transform: uppercase;
-    color: #0000;
-    -webkit-text-stroke: 1px #000;
-    background:
-      radial-gradient(1.13em at 50% 1.6em,#000 99%,#0000 101%) calc(50% - 1.6em) 0/3.2em 100% text,
-      radial-gradient(1.13em at 50% -0.8em,#0000 99%,#000 101%) 50% .8em/3.2em 100% repeat-x  text;
-    animation: l9 2s linear infinite;
+.loader-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 22px;
 }
-.loader:before {
-    content: "Opas Bizz...";
+.loader-dots {
+  display: flex;
+  gap: 10px;
 }
-@keyframes l9 {
-    to {background-position: calc(50% + 1.6em) 0,calc(50% + 3.2em) .8em}
+.dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  opacity: 0.9;
+  animation: loader-bounce 0.8s ease-in-out infinite;
+}
+.dot1 { background: #ff4757; animation-delay: 0s; }
+.dot2 { background: #ffb142; animation-delay: 0.12s; }
+.dot3 { background: #2ed573; animation-delay: 0.24s; }
+.dot4 { background: #1e90ff; animation-delay: 0.36s; }
+.loader-text {
+  color: #2f3542;
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+@keyframes loader-bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
 }

@@ -10,7 +10,7 @@ import { ShareDataService } from '../../share-data.service'
 import { MatSnackBar } from '@angular/material/snack-bar'
 import { MatSelectModule } from '@angular/material/select';
 import { SecureStorageService } from '../../services/secure-storage.service';
-
+import { LoaderComponent } from '../../loader/loader.component';
 
 @Component({
   selector: 'app-profile',
@@ -19,7 +19,8 @@ import { SecureStorageService } from '../../services/secure-storage.service';
     MatIconModule,
     MatButtonModule,
     MatFormFieldModule,
-    MatInputModule,MatSelectModule],
+    MatInputModule, MatSelectModule,
+    LoaderComponent],
   templateUrl: './profile.component.html',
   styleUrl: './profile.component.css'
 })
@@ -267,16 +268,18 @@ export class ProfileComponent {
   userId: any = "";
   changePasswordForm: FormGroup
   profileImageFile: any;
-  saveButton=true
+  saveButton = true
+  isLoading: boolean = false;
 
 
 
 
 
-  constructor(private fb: FormBuilder, private snackBar: MatSnackBar, private ShareDataService: ShareDataService,private secureStorage: SecureStorageService,) {
+  constructor(private fb: FormBuilder, private snackBar: MatSnackBar, private ShareDataService: ShareDataService, private secureStorage: SecureStorageService,) {
     // this.userId = localStorage.getItem("userId")?.replace(/"/g, '') || '';
     this.userId = this.secureStorage.getItem("userId")?.replace(/"/g, '') || '';
-    
+    this.isLoading = false;
+
 
     this.changePasswordForm = this.fb.group({
       oldPassword: ['', [Validators.required, Validators.minLength(8)]],
@@ -305,18 +308,19 @@ export class ProfileComponent {
   ngOnInit() {
     this.getUser()
   }
-  profileSaveButton(){
-   
-    this.saveButton=false
+  profileSaveButton() {
+
+    this.saveButton = false
   }
-  profileSaveButtonDisable(){
-    this.saveButton=true
+  profileSaveButtonDisable() {
+    this.saveButton = true
   }
 
   getUser() {
     try {
+      this.isLoading = true;
       let params = new HttpParams().set('userId', this.userId);
-      this.http.get('https://opasbizz.in/api/auth/getUser', { params }).subscribe(
+      this.http.get('https://opasinfra.com/backend/auth/getUser', { params }).subscribe(
         (res: any) => {
           console.log('API Response:', res);
 
@@ -334,7 +338,7 @@ export class ProfileComponent {
             // Set profile image if it exists in the response
             if (res.user.profileImage) {
 
-              this.profileImage = `https://opasbizz.in/api${res.user.profileImage}`;
+              this.profileImage = `https://opasinfra.com/backend${res.user.profileImage}`;
               console.log("GET USER IMAGE >>>>>>>>", this.profileImage)
             } else {
               this.profileImage = 'userLogo.png'; // Default image
@@ -345,9 +349,11 @@ export class ProfileComponent {
             this.profileForm.updateValueAndValidity();
 
           }
+          this.isLoading = false;
         },
         (error) => {
           console.error('Error fetching user:', error);
+          this.isLoading = false;
         }
       );
 
@@ -357,136 +363,135 @@ export class ProfileComponent {
 
   }
 
- 
 
-  // Handle file selection
-  onFileSelected(event: any) {
-    const file = event.target.files[0];
-    if (file) {
-      this.profileImageFile = file; // Store the File object for upload
 
-      this.profileImage = URL.createObjectURL(file); // Creates a blob URL
-      this.profileSaveButton()
-    }
-    console.log('profileImage is still invalid', this.profileImage);
-    console.log('profileImageFile is still invalid', this.profileImageFile);
+// Handle file selection
+onFileSelected = (event: Event) => {
+  const input = event.target as HTMLInputElement;
+  const file = input.files?.[0];
+  if (file) {
+    this.profileImageFile = file; // Store the File object for upload
+    this.profileImage = URL.createObjectURL(file); // Creates a blob URL
+    this.profileSaveButton();
   }
+  console.log('profileImage:', this.profileImage);
+  console.log('profileImageFile:', this.profileImageFile);
+};
 
-  ngOnDestroy() {
-    if (this.profileImage) {
-      URL.revokeObjectURL(this.profileImage); // Free memory
-    }
+ngOnDestroy() {
+  if ((this as any).profileImage) {
+    URL.revokeObjectURL((this as any).profileImage); // Free memory
   }
-  // Trigger file input click when the edit button is clicked
-  triggerFileInput(): void {
-    const fileInput = document.getElementById('fileInput') as HTMLInputElement;
-    fileInput.click();
+}
+
+triggerFileInput() {
+  const input = document.getElementById('fileInput') as HTMLInputElement;
+  if (input) {
+    input.click();
   }
-
-  onSubmit() {
-    if (this.profileForm.invalid) {
-      // console.log('Form is invalid before marking fields', this.profileForm.value);
-
-      // Mark all fields as touched to trigger validation errors
-      Object.keys(this.profileForm.controls).forEach(field => {
-        const control = this.profileForm.get(field);
-        control?.markAsTouched();
-        control?.updateValueAndValidity();
-      });
-
-      console.log('Form is still invalid', this.profileForm);
-      return;
-    }
-
-
-    // Create FormData object
-    const formData = new FormData();
-
-    // Append all form fields
-    Object.keys(this.profileForm.value).forEach(key => {
-      formData.append(key, this.profileForm.value[key]);
-    });
-
-    // Append the file if it exists
-    if (this.profileImageFile) {
-      formData.append('profileImage', this.profileImageFile);
-    }
-console.log("EDIT PROFILR DETAILS>>>>>>>>>",this.profileForm)
-
-    this.http.patch(`https://opasbizz.in/api/auth/updateUser/${this.userId}`, formData).subscribe(
-      (res: any) => {
-        console.log('User data updated successfully', res);
-        localStorage.setItem("email", JSON.stringify(res.user?.email));
-        localStorage.setItem("fullName", JSON.stringify(res.user?.fullName));
-        localStorage.setItem("businessType", JSON.stringify(res.user?.businessType));
-        localStorage.setItem("companyName", JSON.stringify(res.user?.companyName));
-        localStorage.setItem("address", JSON.stringify(res.user?.address));
-        localStorage.setItem("phoneNumber", JSON.stringify(res.user?.phoneNumber));
-        localStorage.setItem("gstNo", JSON.stringify(res.user?.gstNo));
-        localStorage.setItem("profileImage", res.user?.profileImage);
-        console.log('Login Data:', res);
-        this.ShareDataService.sendUserData(res);
-        console.log('User data emitted:', res);
-       this.profileSaveButtonDisable()
-        this.openSnackBar('Profile updated successfully!', "OK");
-      },
-      (error) => {
-        console.error('Error updating user:', error);
-        alert('Failed to update profile.');
-      }
-    );
-  }
+}
 
 
   // Helper method to get form controls for easy access in the template
   get f() {
-    return this.profileForm.controls;
-  }
+  return this.profileForm.controls;
+}
   // Helper method to get form controls for easy access in the template
   get ff() {
-    return this.changePasswordForm.controls;
-  }
+  return this.changePasswordForm.controls;
+}
 
-  async changePassword() {
-    if (this.changePasswordForm.valid) {
-
-
-      if (this.changePasswordForm.value.newPassword === this.changePasswordForm.value.confirmPassword) {
-        console.log(this.changePasswordForm.value.confirmPassword, "MATCH PASSWORD>>>>>>>>", this.changePasswordForm.value.newPassword)
-        const obj = {
-          oldPassword: this.changePasswordForm.value.oldPassword,
-          newPassword: this.changePasswordForm.value.newPassword,
-          userId: this.userId
-        }
-
-        await this.http.post("https://opasbizz.in/api/auth/changeUserPassword", obj).subscribe(
-          (res: any) => {
-            console.log("PASSWORD is match >>>>>>>>", res)
-            this.openSnackBar(`Error! ${res.message}`, 'Close');
-            this.changePasswordForm.reset()
-          })
-
-      } else {
-        // console.log("CHANGE PASSWORD>>>>>>>>", this.changePasswordForm.valid)
-        this.openSnackBar('Error! New password and confirm password do not match.', 'Close');
-      }
-    }else{
-      this.openSnackBar('Error! Passwords are required.', 'Close');
+  submitForm() {
+    if (this.profileForm.invalid) {
+      this.openSnackBar('Please fill all required profile fields.', 'Close');
+      return;
     }
 
+    this.saveButton = true;
+    this.isLoading = true;
 
+    const formData = new FormData();
+    formData.append('userId', this.userId);
+    formData.append('fullName', this.profileForm.value.fullName);
+    formData.append('email', this.profileForm.value.email);
+    formData.append('phoneCode', this.profileForm.value.phoneCode);
+    formData.append('phoneNumber', this.profileForm.value.phoneNumber);
+    formData.append('businessType', this.profileForm.value.businessType);
+    formData.append('gstNo', this.profileForm.value.gstNo);
+    formData.append('companyName', this.profileForm.value.companyName);
+    formData.append('address', this.profileForm.value.address);
 
+    if (this.profileImageFile) {
+      formData.append('profileImage', this.profileImageFile);
+    }
 
-  }
-  // Method to show the snackbar
-  openSnackBar(message: string, action: string) {
-    this.snackBar.open(message, action, {
-      duration: 2000,
-      verticalPosition: 'bottom',
-      horizontalPosition: 'center',
-      panelClass: ['custom-snackbar'] // Add custom class
+    this.http.post('https://opasinfra.com/backend/auth/updateUser', formData).subscribe({
+      next: (res: any) => {
+        this.openSnackBar('Profile updated successfully.', 'Close');
+        this.profileSaveButtonDisable();
+        this.isLoading = false;
+
+        if (res?.user?.profileImage) {
+          this.profileImage = `https://opasinfra.com/backend${res.user.profileImage}`;
+        }
+      },
+      error: (err: any) => {
+        console.error('Profile update failed:', err);
+        this.openSnackBar('Failed to save profile.', 'Close');
+        this.isLoading = false;
+        this.saveButton = false;
+      }
     });
   }
+
+  public changePassword() {
+  if (this.changePasswordForm.valid) {
+
+
+    if (this.changePasswordForm.value.newPassword === this.changePasswordForm.value.confirmPassword) {
+      console.log(this.changePasswordForm.value.confirmPassword, "MATCH PASSWORD>>>>>>>>", this.changePasswordForm.value.newPassword)
+      const obj = {
+        oldPassword: this.changePasswordForm.value.oldPassword,
+        newPassword: this.changePasswordForm.value.newPassword,
+        userId: this.userId
+      }
+
+      this.isLoading = true;
+      (this as any).http.post("https://opasinfra.com/backend/auth/changeUserPassword", obj).subscribe({
+        next: (res: any) => {
+          
+            (this as any).openSnackBar(`Error! ${res.message}`, 'Close');
+          (this as any).changePasswordForm.reset()
+            (this as any).isLoading = false;
+        },
+        error: (error: any) => {
+          console.error('Error changing password:', error);
+          (this as any).openSnackBar('Error! Failed to change password.', 'Close');
+          (this as any).isLoading = false;
+        }
+      });
+
+    } else {
+      // console.log("CHANGE PASSWORD>>>>>>>>", this.changePasswordForm.valid)
+      this.openSnackBar('Error! New password and confirm password do not match.', 'Close');
+    }
+  } else {
+    this.openSnackBar('Error! Passwords are required.', 'Close');
+  }
+
+
+
+
+}
+// Method to show the snackbar
+openSnackBar(message: string, action: string) {
+  this.snackBar.open(message, action, {
+    duration: 2000,
+    verticalPosition: 'bottom',
+    horizontalPosition: 'center',
+    panelClass: ['custom-snackbar'] // Add custom class
+  });
+}
 
 
 }

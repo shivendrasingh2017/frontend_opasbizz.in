@@ -1,262 +1,348 @@
-
-<div class="banner-carousel">
-  <div class="banners">
-    <img
-      *ngFor="let img of bannerImages; let i = index"
-      [src]="img"
-      [class.active]="currentBannerIndex === i"
-      [attr.loading]="i === 0 ? 'eager' : 'lazy'"
-      decoding="async"
-      
-      alt="Banner Image"
-      class="banner-img"
-    />
-  </div>
-
-  <div style="background-color: #34A853; width: 100%; height: 30px;"></div>
-</div>
-
-
-
-
-<div class="contact-container">
-  <!-- First Container with Two Cards -->
-  <div class="card-container" [class.swapped]="swapped">
-    <!-- Contact Info Card -->
-    <div class="card text-card" [@slideInRight]>
-      <div class="card-header">
-        <h2>Opas Bizz Pvt. Ltd.</h2>
-        <div class="wave-container">
-          <div class="wave wave-1"></div>
-          <div class="wave wave-2"></div>
-          <div class="wave wave-3"></div>
-        </div>
-      </div>
-      <div class="card-content">
-        <div class="contact-info">
-         
-
-          <div class="contact-section">
-            <h3><i class="material-icons">location_on</i>Registered Office</h3>
-            <p>Office No. 114, First Floor, Royal Arcade, Commercial Plot No. C5/101/6 G.i.d.c, Vapi, Valsad, Pardi,
-              Gujarat, India, 396195.</p>
-             <!-- <h3><i class="material-icons">badge</i>Registered Office (GST NO.)</h3>
-            <p>    23AADCO2930P1ZB</p> -->
-            <h3><i class="material-icons">location_on</i>Corporate Office</h3>
-            <p>2, 2 A, Ashirwad Tower, G-2 Gulmohar Colony, B Site, Bala Ji Supermarket, Main Road, Bhopal, Madhya
-              Pradesh, India, 462039.</p>
-              <h3><i class="material-icons">badge</i>Corporate Office (GST NO.)</h3>
-              <p>23AADCO2930P1ZB</p>
-
-            <h3><i class="material-icons">location_on</i>Branch Office</h3>
-            <p>Office no. F09, 1st floor, Anjuman House, 23, C Block, Sector 63, Noida, Uttar Pradesh, 201301.
-            </p>
-            <h3><i class="material-icons">badge</i> Branch Office (GST NO.)</h3>
-            <p>09AADCO2930P1Z1</p>
-          </div>
-
-
-
-          
-          
-        </div>
-      </div>
-    </div>
-
-    <!-- Contact Form Card -->
-    <div class="card image-card" [@slideInLeft]>
-      <div class="card-header">
-        <h2>Contact Us</h2>
-        <div class="wave-container">
-          <div class="wave wave-1"></div>
-          <div class="wave wave-2"></div>
-          <div class="wave wave-3"></div>
-        </div>
-      </div>
-      <div class="card-content">
-        <div class="contact-info">
-          <div class="contact-section">
-            <h3><i class="material-icons">email</i> Email</h3>
-            <p>
-              <a href="mailto:info@opasbizz.com" style="color: black;" class="email-link">info&#64;opasbizz.com</a>
-            </p>
-            <!-- <p>info&#64;opasbizz.com</p> -->
-          </div>
-          <div class="contact-section">
-            <h3><i class="material-icons">phone</i> Phone No.</h3>
-            <p>+91-9111001049</p>
-          </div>
-          <div class="contact-section">
-            <h3><i class="material-icons">call</i> Call Us</h3>
-            <p>+0120-4512832<br>+0120-4512833</p>
-          </div>
-
-         
-
-          <div class="contact-section">
-            <h3><i class="material-icons">public</i> Web Address</h3>
-            <a style="color: rgb(8, 8, 8); " href="https://www.opasbizzpvtltd.in"
-              target="_blank">www.opasbizzpvtltd.in</a>
-            <br /> <a style="color: rgb(10, 10, 10); " href="https://opasbizz.com" target="_blank">www.opasbizz.com</a>
-            <!-- <a style="color: brown; " href="https://www.opasbizzpvtltd.in" target="_blank">www.opasbizzpvtltd.in</a> -->
-          </div>
-
-          <div class="contact-section">
-            <h3><i class="material-icons">link</i> Web Page</h3>
-            <a style="color: black;" href="https://www.exportersindia.com/opas-bizz/" target="_blank">Exporters India
-              Profile</a><br>
-            <a style="color: black;" href="https://www.indianyellowpages.com/bhopal/opas-bizz-pvt-ltd-12598976/"
-              target="_blank">Indian Yellow
-              Pages</a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Contact Form Card -->
-
-</div>
-<!-- Contact page -->
-<section class="obz-contact-wrapper" id="contact-us">
-  <div class="obz-contact-box">
-    <!-- Office Info & Map -->
-    <div class="obz-contact-info">
-      <h2>Visit Our Office</h2>
-      <p>📞 <strong>+1204512832</strong></p>
-      <p>📞 <strong>+1204512833</strong></p>
-      <p>📧 info&#64;opasbizz.in</p>
-      <p>
-        Office No. F09, 1st Floor, Anjuman House,<br />
-        23, C Block, Sector 63,<br />
-        Noida, Uttar Pradesh, 201301
-      </p>
-      <iframe class="obz-map" src="https://www.google.com/maps?q=28.616419549723012,77.38158578176393&z=15&output=embed"
-        allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-    </div>
-
-    <!-- Contact Form -->
-    <div class="obz-contact-form">
-      <form (ngSubmit)="submitForm()" #f="ngForm">
-        <input type="text" name="name" [(ngModel)]="name" placeholder="Full Name*" required />
-        <input type="email" name="email" [(ngModel)]="email" placeholder="Email*" required />
-        <input type="text" name="product" [(ngModel)]="product" placeholder="Product Name*" required />
-
-        <div class="obz-phone-group">
-          <select name="countryCode" [(ngModel)]="countryCode" required>
-            <option value="+91">India (+91)</option>
-            <option value="+1">USA (+1)</option>
-            <option value="+44">UK (+44)</option>
-            <option value="+971">UAE (+971)</option>
-            <option value="+61">Australia (+61)</option>
-            <option value="+1">Canada (+1)</option>
-            <option value="+49">Germany (+49)</option>
-            <option value="+33">France (+33)</option>
-            <option value="+81">Japan (+81)</option>
-            <option value="+86">China (+86)</option>
-            <option value="+7">Russia (+7)</option>
-            <option value="+55">Brazil (+55)</option>
-            <option value="+27">South Africa (+27)</option>
-            <option value="+52">Mexico (+52)</option>
-            <option value="+39">Italy (+39)</option>
-            <option value="+34">Spain (+34)</option>
-            <option value="+31">Netherlands (+31)</option>
-            <option value="+65">Singapore (+65)</option>
-            <option value="+60">Malaysia (+60)</option>
-            <option value="+92">Pakistan (+92)</option>
-            <option value="+880">Bangladesh (+880)</option>
-            <option value="+966">Saudi Arabia (+966)</option>
-            <option value="+62">Indonesia (+62)</option>
-            <option value="+66">Thailand (+66)</option>
-            <option value="+20">Egypt (+20)</option>
-            <option value="+234">Nigeria (+234)</option>
-            <option value="+84">Vietnam (+84)</option>
-            <option value="+90">Turkey (+90)</option>
-            <option value="+82">South Korea (+82)</option>
-            <option value="+54">Argentina (+54)</option>
-
-          </select>
-          <input type="tel" name="mobile" [(ngModel)]="mobile" placeholder="Mobile Number*" required
-            pattern="[0-9]{10}" />
-        </div>
-
-        <textarea name="message" [(ngModel)]="message" rows="4" placeholder="Your Message (optional)"></textarea>
-        <button type="submit">SEND MESSAGE ➜</button>
-      </form>
+<!-- ================================================================
+     HERO BANNER SECTION
+     ================================================================ -->
+<section class="hero-banner" role="banner" aria-label="Contact Banner Section">
+  <div
+    class="hero-slide"
+    *ngFor="let image of slideImages; let i = index"
+    [class.active]="i === currentSlideIndex"
+  >
+    <picture>
+      <source [attr.srcset]="image" type="image/avif" />
+      <img
+        [src]="image"
+        [alt]="slideTitles[i]"
+        width="1600"
+        height="400"
+        [attr.loading]="i === 0 ? 'eager' : 'lazy'"
+        decoding="async"
+        class="slide-img"
+        (load)="onImageLoad($event)"
+      />
+    </picture>
+    <!-- <div class="overlay"></div> -->
+    <div class="content-wrapper" style="color: azure;">
+      <h1 style="color: azure;">Contact Us</h1>
+      <ul class="breadcrumb">
+        <li><a href="/">Home</a></li>
+        <li>Contact</li>
+      </ul>
     </div>
   </div>
 </section>
-<!-- contect page END -->
 
-<!-- Map Card with Your Company Location -->
-<div class="map-container-wrapper">
-  <div class="card map-card" [@slideInUp]>
-    <div class="card-header">
-      <h2 style="color: black;">Visit Opasbizz Pvt Ltd</h2>
-      <div class="wave-container">
-        <!-- <div class="wave wave-1"></div>
-             <div class="wave wave-2"></div>
-             <div class="wave wave-3"></div> -->
+<!-- ================================================================
+     LOADING OVERLAY
+     ================================================================ -->
+<div class="loading-overlay" *ngIf="isLoading">
+  <div class="loader-wrapper">
+    <app-loader></app-loader>
+  </div>
+</div>
+
+<!-- ================================================================
+     MAIN CONTACT SECTION
+     ================================================================ -->
+<div class="contact-wrapper blog-theme" *ngIf="!isLoading" [@fadeInUp]>
+  
+  <!-- SECTION 1: OFFICE LOCATIONS CARDS -->
+  <section class="office-locations-section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Our Offices</h2>
+        <p>Select an office location to see details and map</p>
       </div>
-    </div>
-    <div class="card-content">
-      <div class="map-container">
-        <iframe
-          src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d3502.6673095383614!2d77.3815534!3d28.6162946!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390ce54427a8ec11%3A0x0!2zMjjCsDM3JzAwLjYiTiA3N8KwMjInNTMuNiJF!5e0!3m2!1sen!2sin!4v1717143600000!5m2!1sen!2sin"
-          width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"
-          referrerpolicy="no-referrer-when-downgrade">
-        </iframe>
-        <div class="location-info">
-          <h3>Opasbizz Pvt Ltd</h3>
-          <p><i class="material-icons">location_on</i> Office no -F09, 1st floor, Anjuman House, 23, C Block,
-            Sector 63, Noida, Uttar Pradesh 201301 </p>
-          <p>Noida, Uttar Pradesh - 201301, India</p>
-          <p><i class="material-icons">access_time</i> Mon-Fri: 10:00 AM - 6:00 PM</p>
-          <p><i class="material-icons">phone</i> +01204512832, +01204512833</p>
-          <p><i class="material-icons">email</i> info&#64;opasbizz.com</p>
+
+      <div class="office-cards-grid">
+        <div
+          *ngFor="let office of offices"
+          class="office-card"
+          [class.active]="selectedOffice === office"
+          (click)="selectOffice(office)"
+          [@slideInLeft]
+        >
+          <div class="office-icon">
+            <mat-icon>business</mat-icon>
+          </div>
+          <h3>{{ office.name }}</h3>
+          <p class="office-location">{{ office.location }}</p>
+          <p class="office-gst"><strong>GST:</strong> {{ office.gst }}</p>
+          <p class="office-phone"><strong>Phone:</strong> {{ office.phone }}</p>
+          <button class="select-btn">
+            <span *ngIf="selectedOffice === office">✓ Selected</span>
+            <span *ngIf="selectedOffice !== office">Select</span>
+          </button>
         </div>
       </div>
     </div>
-  </div>
+  </section>
+
+  <!-- SECTION 2: MAP & CONTACT INFO -->
+  <section class="map-contact-section">
+    <div class="container">
+      <div class="map-contact-grid">
+        <!-- MAP COLUMN -->
+        <div class="map-column" [@slideInLeft]>
+          <div class="map-card">
+            <div class="map-header">
+              <h3>{{ selectedOffice.name }}</h3>
+              <p class="map-location">📍 Opas Bizz Pvt. Ltd - {{ selectedOffice.location }}</p>
+            </div>
+            <div class="map-container">
+              <iframe
+                [src]="getMapEmbedUrl() | unsafe"
+                width="100%"
+                height="100%"
+                style="border: none; border-radius: 8px;"
+                allowfullscreen=""
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+              ></iframe>
+            </div>
+            <div class="map-info">
+              <div class="info-item">
+                <mat-icon>location_on</mat-icon>
+                <div>
+                  <strong>Address</strong>
+                  <p>{{ selectedOffice.address }}</p>
+                </div>
+              </div>
+              <div class="info-item">
+                <mat-icon>phone</mat-icon>
+                <div>
+                  <strong>Phone</strong>
+                  <p><a [href]="'tel:' + selectedOffice.phone">{{ selectedOffice.phone }}</a></p>
+                </div>
+              </div>
+              <div class="info-item">
+                <mat-icon>badge</mat-icon>
+                <div>
+                  <strong>GST No.</strong>
+                  <p>{{ selectedOffice.gst }}</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CONTACT FORM COLUMN -->
+        <div class="form-column" [@slideInRight]>
+          <div class="contact-form-card">
+            <div class="form-header">
+              <h3>Send Us a Message</h3>
+              <!-- <p>We'd love to hear from you. Get in touch with our team.</p> -->
+            </div>
+
+            <form (ngSubmit)="submitForm()" class="contact-form">
+              <!-- Name Field -->
+              <div class="form-group">
+                <label for="name">Full Name <span class="required">*</span></label>
+                <input
+                  id="name"
+                  type="text"
+                  name="name"
+                  [(ngModel)]="name"
+                  placeholder="Your full name"
+                  required
+                  class="form-control"
+                />
+              </div>
+
+              <!-- Email Field -->
+              <div class="form-group">
+                <label for="email">Email Address <span class="required">*</span></label>
+                <input
+                  id="email"
+                  type="email"
+                  name="email"
+                  [(ngModel)]="email"
+                  placeholder="your.email@example.com"
+                  required
+                  class="form-control"
+                />
+              </div>
+
+              <!-- Product Field -->
+              <div class="form-group">
+                <label for="product">Product Name <span class="required">*</span></label>
+                <input
+                  id="product"
+                  type="text"
+                  name="product"
+                  [(ngModel)]="product"
+                  placeholder="Product interested in"
+                  required
+                  class="form-control"
+                />
+              </div>
+
+              <!-- Phone Group -->
+              <div class="form-group">
+                <label for="mobile">Phone Number <span class="required">*</span></label>
+                <div class="phone-group">
+                  <select name="countryCode" [(ngModel)]="countryCode" class="country-code">
+                    <option value="+91">🇮🇳 +91</option>
+                    <option value="+1">🇺🇸 +1</option>
+                    <option value="+44">🇬🇧 +44</option>
+                    <option value="+971">🇦🇪 +971</option>
+                    <option value="+61">🇦🇺 +61</option>
+                    <option value="+1">🇨🇦 +1</option>
+                    <option value="+49">🇩🇪 +49</option>
+                    <option value="+33">🇫🇷 +33</option>
+                    <option value="+81">🇯🇵 +81</option>
+                    <option value="+86">🇨🇳 +86</option>
+                    <option value="+7">🇷🇺 +7</option>
+                    <option value="+55">🇧🇷 +55</option>
+                    <option value="+27">🇿🇦 +27</option>
+                    <option value="+52">🇲🇽 +52</option>
+                    <option value="+92">🇵🇰 +92</option>
+                    <option value="+880">🇧🇩 +880</option>
+                  </select>
+                  <input
+                    id="mobile"
+                    type="tel"
+                    name="mobile"
+                    [(ngModel)]="mobile"
+                    placeholder="10-digit number"
+                    required
+                    pattern="[0-9]{10}"
+                    class="form-control"
+                  />
+                </div>
+              </div>
+
+              <!-- Message Field -->
+              <div class="form-group">
+                <label for="message">Message <span class="optional">(Optional)</span></label>
+                <textarea
+                  id="message"
+                  name="message"
+                  [(ngModel)]="message"
+                  placeholder="Your message here..."
+                  rows="4"
+                  class="form-control"
+                ></textarea>
+              </div>
+
+              <!-- Submit Button -->
+              <button
+                type="submit"
+                class="submit-btn"
+                [disabled]="!isFormValid()"
+              >
+                <mat-icon>send</mat-icon>
+                Send Message
+              </button>
+
+              <p class="form-note">We'll get back to you as soon as possible.</p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: QUICK CONTACT INFO -->
+  <section class="quick-contact-section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Quick Contact Information</h2>
+        <p>Reach out to us through any of these channels</p>
+      </div>
+
+      <div class="quick-contact-grid">
+        <!-- Email -->
+        <div class="quick-contact-item">
+          <div class="contact-icon">
+            <mat-icon>email</mat-icon>
+          </div>
+          <h4>Email</h4>
+          <p>
+            <a [href]="'mailto:' + contactEmail">{{ contactEmail }}</a>
+          </p>
+        </div>
+
+        <!-- Primary Phone -->
+        <div class="quick-contact-item">
+          <div class="contact-icon">
+            <mat-icon>phone</mat-icon>
+          </div>
+          <h4>Direct Line</h4>
+          <p>
+            <a [href]="'tel:' + contactPhone">{{ contactPhone }}</a>
+          </p>
+        </div>
+
+        <!-- Support Phone -->
+        <div class="quick-contact-item">
+          <div class="contact-icon">
+            <mat-icon>headset_mic</mat-icon>
+          </div>
+          <h4>Support</h4>
+          <p>
+            <a [href]="'tel:' + callPhone1">{{ callPhone1 }}</a><br />
+            <a [href]="'tel:' + callPhone2">{{ callPhone2 }}</a>
+          </p>
+        </div>
+
+        <!-- Website -->
+        <div class="quick-contact-item">
+          <div class="contact-icon">
+            <mat-icon>language</mat-icon>
+          </div>
+          <h4>Website</h4>
+          <p>
+            <a [href]="websiteUrl1" target="_blank">{{ websiteUrl1 }}</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: BUSINESS HOURS -->
+  <!-- <section class="business-hours-section">
+    <div class="container">
+      <div class="business-hours-card">
+        <div class="hours-content">
+          <h3>Business Hours</h3>
+          <div class="hours-grid">
+            <div class="hour-item">
+              <strong>Monday - Friday</strong>
+              <p>10:00 AM - 6:00 PM</p>
+            </div>
+            <div class="hour-item">
+              <strong>Saturday</strong>
+              <p>10:00 AM - 2:00 PM</p>
+            </div>
+            <div class="hour-item">
+              <strong>Sunday</strong>
+              <p>10:00 AM - 2:00 PM</p>
+            </div>
+          </div>
+        </div>
+        <div class="hours-icon">
+          <mat-icon>schedule</mat-icon>
+        </div>
+      </div>
+    </div>
+  </section> -->
+
 </div>
 
-
-
-
-<!-- logo carousel -->
-
-<div class="partners-section"> <!-- Add this wrapper -->
-  <div class="containerLogo">
-    <div class="row justify-content-center align-items-center">
-
-      <div class="col-lg-12 col-12">
-        <h4 class="partners-section-title bg-white shadow-lg">Collaboration Partners</h4>
-      </div>
-
-      <!-- Main container for logos with custom spacing -->
-
-
-      <div class="col-lg-2 col-md-4 col-6">
-        <img src="/images/company_partner9.png" class="partners-image img-fluid">
-      </div>
-
-      <div class="col-lg-2 col-md-4 col-6">
-        <img src="/images/company_partner2.png" class="partners-image img-fluid">
-      </div>
-
-      <div class="col-lg-2 col-md-4 col-6">
-        <img src="/images/company_partners3.png" class="partners-image img-fluid">
-      </div>
-
-      <div class="col-lg-2 col-md-4 col-6">
-        <img src="/images/company_partner4.png" class="partners-image img-fluid">
-      </div>
-
-
-
-
-
+<!-- ================================================================
+     PARTNERS/CLIENTS SECTION
+     ================================================================ -->
+<!-- <section class="partners-section">
+  <div class="container">
+    <div class="section-header">
+      <h2>Our Partners</h2>
+      <p>Trusted by leading organizations</p>
+    </div>
+    <div class="partners-grid">
+      <img src="/images/company_partner9.png" alt="Partner 1" class="partner-logo" />
+      <img src="/images/company_partner2.png" alt="Partner 2" class="partner-logo" />
+      <img src="/images/company_partners3.png" alt="Partner 3" class="partner-logo" />
+      <img src="/images/company_partner4.png" alt="Partner 4" class="partner-logo" />
     </div>
   </div>
-</div>
-<!-- end logo carousel -->
+</section> -->

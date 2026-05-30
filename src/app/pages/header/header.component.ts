@@ -130,7 +130,7 @@ export class HeaderComponent {
     }
 
     const params = new HttpParams().set('userId', this.userId);
-    this.http.get('https://opasbizz.in/api/auth/getUser', { params }).subscribe({
+    this.http.get('https://opasinfra.com/backend/auth/getUser', { params }).subscribe({
       next: (res: any) => {
         this.userName = res.user.fullName;
         this.gstNo = res.user.gstNo;
@@ -149,7 +149,7 @@ export class HeaderComponent {
     }
 
     const params = new HttpParams().set('userId', this.userId);
-    this.http.get('https://opasbizz.in/api/auth/getUser', { params }).subscribe({
+    this.http.get('https://opasinfra.com/backend/auth/getUser', { params }).subscribe({
       next: (res: any) => {
         this.userDataStatus = res.user.userStatus;
         this.hideButton = this.userDataStatus !== "admin";

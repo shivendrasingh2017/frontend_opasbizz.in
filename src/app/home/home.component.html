@@ -6,21 +6,37 @@
   </div>
 </div>
 
-
+<!-- ══════════════════════════════════════════════════════
+     TICKER
+══════════════════════════════════════════════════════ -->
+<div class="home-ticker">
+  <!-- <span class="ht-label">LIVE</span> -->
+  <div class="ht-track">
+    <span>🌾 Bulk Wheat — Domestic &amp; Export</span><span class="sep">·</span>
+    <span>🍚 Basmati &amp; Non-Basmati Rice</span><span class="sep">·</span>
+    <span>🌽 Yellow Maize — Africa Corridor</span><span class="sep">·</span>
+    <span>🌱 Soybean &amp; Pulses — Pan-India</span><span class="sep">·</span>
+    <span>🌰 Gram (Chana) — Wholesale Pricing Active</span><span class="sep">·</span>
+    <span>🌶️🟡 Spices (Turmeric, Chilli, etc.)</span><span class="sep">·</span>
+    <span>🧊 Sugar (Crystal)</span><span class="sep">·</span>
+    <span>🍯 Jaggery (Gur)</span>
+  </div>
+</div>
 
 
 
 
 <div class="textContainer">
   <div>
-    <h4>Welcome to OpasBizz Pvt. Ltd</h4>
+    <h4>Welcome to Opas Bizz Pvt. Ltd.</h4>
     <div class="textContent">
-      <p>OpasBizz Pvt Ltd is the reputed Manufacturer, Exporter and Supplier of Food Grains from India. The variety of
+      <p>Opas Bizz Pvt. Ltd. is the reputed Manufacturer, Exporter and Supplier of Food Grains from India. The variety
+        of
         grains that we bring forth is inclusive of basmati rice, non basmati rice, maida flour, semolina, wheat flour,
         wheat seeds, and yellow maize. Processed as per the well-defined industry norms & standards, our food grains are
         high on counts of purity, nutritional value, taste and shelf life. Hence, they are extensively demanded all
         across the world. Our wide & loyal client base from all across the world speaks volumes about our client-focused
-        approach and quality-centeredness. Rely on us!</p>
+        approach and quality-centeredness.</p>
     </div>
   </div>
   <div class="textContent1">
@@ -72,7 +88,7 @@
 <div class="card-container">
   <div class="card" *ngFor="let item of images">
     <div class="card-content">
-      <img style="height: 210px; width: 250px;" [src]="'https://opasbizz.in/api/uploads/' + item.image" loading="lazy"
+      <img style="height: 210px; width: 250px;" [src]="'https://opasinfra.com/backend/uploads/' + item.image" loading="lazy"
         (load)="onImageLoad1($event)" (error)="onImageError($event)" [class.loaded]="item.loaded" />
 
       <div style="cursor: pointer; " (click)="goToProduct(item)">
@@ -492,6 +508,18 @@
 
   <!-- end clients -->
 
+
+
+
+
+
+  <!-- email card end -->
+
+  <!-- OUR Clients start -->
+  <app-clients-carousel></app-clients-carousel>
+  <!-- OUR Clients end  -->
+
+
   <!-- Contact page -->
   <section class="obz-contact-wrapper" id="contact-us">
     <div class="obz-contact-box">
@@ -563,11 +591,6 @@
     </div>
   </section>
   <!-- contect page END -->
-
-
-
-
-  <!-- email card end -->
 
   <!-- logo carousel -->
 
