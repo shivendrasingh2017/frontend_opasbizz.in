@@ -59,10 +59,17 @@ export class ResetPasswordComponent implements OnInit {
     }
     this.isLoading = true;
 
+<<<<<<< HEAD
     this.http.post(`https://opasbizz.in/api/auth/changePassword/${this.token}`, { newPassword })
       .subscribe({
         next: (response) => {
           // console.log('Password reset successful', response);
+=======
+    this.http.post(`https://opasinfra.com/backend/auth/changePassword/${this.token}`, { newPassword })
+      .subscribe({
+        next: (response) => {
+          console.log('Password reset successful', response);
+>>>>>>> 4e635d36d1ff844de87da5a4ff9d6bee2bf72f6b
           this.isLoading = false;
           this.router.navigate(['/']);
         },
@@ -73,5 +80,8 @@ export class ResetPasswordComponent implements OnInit {
       });
   }
 }
+<<<<<<< HEAD
 
 
+=======
+>>>>>>> 4e635d36d1ff844de87da5a4ff9d6bee2bf72f6b

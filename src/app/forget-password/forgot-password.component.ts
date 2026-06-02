@@ -35,10 +35,17 @@ export class ForgotPasswordComponent {
     this.isLoading = true; // Start loading
     const email = this.forgetPasswordForm.get('email')?.value;
 
+<<<<<<< HEAD
     this.http.post(`https://opasbizz.in/api/auth/resetPassword`, { email })
       .subscribe({
         next: (response) => {
           // console.log('Password reset successful', response);
+=======
+    this.http.post(`https://opasinfra.com/backend/auth/resetPassword`, { email })
+      .subscribe({
+        next: (response) => {
+          console.log('Password reset successful', response);
+>>>>>>> 4e635d36d1ff844de87da5a4ff9d6bee2bf72f6b
           this.isLoading = false; // Stop loading on success
           this.router.navigate(['/']);
         },
@@ -49,5 +56,8 @@ export class ForgotPasswordComponent {
       });
   }
 }
+<<<<<<< HEAD
 
 
+=======
+>>>>>>> 4e635d36d1ff844de87da5a4ff9d6bee2bf72f6b

@@ -72,7 +72,11 @@ export class ProductsComponent implements OnInit, OnDestroy {
   phoneNumber: string | null = null;
   userId: string | null = null;
   invoiceUrl: any | null = null;
+<<<<<<< HEAD
   baseUrl: string = 'https://opasbizz.in/api';
+=======
+  baseUrl: string = 'https://opasinfra.com/backend';
+>>>>>>> 4e635d36d1ff844de87da5a4ff9d6bee2bf72f6b
 
   // ── Quote Modal Fields (NEW) ──────────────────────────
   showQuoteModal: boolean = false;
@@ -139,7 +143,11 @@ export class ProductsComponent implements OnInit, OnDestroy {
     this.phoneNumber  = this.secureStorage.getItem('phoneNumber');
     this.userId       = this.secureStorage.getItem('userId');
 
+<<<<<<< HEAD
     // console.log(this.userId, 'PRODUCT DATA>>>>>>>>>>', this.userEmail, '>>>>>>>>');
+=======
+    console.log(this.userId, 'PRODUCT DATA>>>>>>>>>>', this.userEmail, '>>>>>>>>');
+>>>>>>> 4e635d36d1ff844de87da5a4ff9d6bee2bf72f6b
   }
 
   // ════════════════════════════════════════════════════
@@ -151,7 +159,11 @@ export class ProductsComponent implements OnInit, OnDestroy {
       const product = params.get('item');
       this.product = product;
       if (product) {
+<<<<<<< HEAD
         // console.log('Product ID from URL:', product);
+=======
+        console.log('Product ID from URL:', product);
+>>>>>>> 4e635d36d1ff844de87da5a4ff9d6bee2bf72f6b
         this.getProductDetails(product);
       } else {
         console.error('No product ID found in route params.');
@@ -161,7 +173,11 @@ export class ProductsComponent implements OnInit, OnDestroy {
     this.currencyService.getExchangeRates().subscribe((data: any) => {
       this.exchangeRates = data.conversion_rates;
       this.currencyList  = Object.keys(this.exchangeRates);
+<<<<<<< HEAD
       // console.log('Exchange Rates Loaded', this.exchangeRates);
+=======
+      console.log('Exchange Rates Loaded', this.exchangeRates);
+>>>>>>> 4e635d36d1ff844de87da5a4ff9d6bee2bf72f6b
     });
 
     // Auto-scroll carousel every 4 seconds (optimized for smooth animation)
@@ -184,13 +200,21 @@ export class ProductsComponent implements OnInit, OnDestroy {
   // ════════════════════════════════════════════════════
 
   async getAllProductsList() {
+<<<<<<< HEAD
     this.http.get('https://opasbizz.in/api/opas/getImage').subscribe((res: any) => {
+=======
+    this.http.get('https://opasinfra.com/backend/opas/getImage').subscribe((res: any) => {
+>>>>>>> 4e635d36d1ff844de87da5a4ff9d6bee2bf72f6b
       this.getAllList = res.data;
       // Duplicate products for infinite scroll effect
       if (this.getAllList && this.getAllList.length > 0) {
         this.getAllList = [...this.getAllList, ...this.getAllList];
       }
+<<<<<<< HEAD
       // console.log('Images fetched successfully', this.getAllList);
+=======
+      console.log('Images fetched successfully', this.getAllList);
+>>>>>>> 4e635d36d1ff844de87da5a4ff9d6bee2bf72f6b
       this.setupInfiniteScroll();
     });
   }
@@ -221,13 +245,22 @@ export class ProductsComponent implements OnInit, OnDestroy {
   }
 
   async getProductDetails(item: any) {
+<<<<<<< HEAD
     // console.log('getProductDetails>>>>>>>>>>>>>>>>>>>>>', item);
     this.http.get('https://opasbizz.in/api/opas/getOneProduct/' + item).subscribe((res: any) => {
+=======
+    console.log('getProductDetails>>>>>>>>>>>>>>>>>>>>>', item);
+    this.http.get('https://opasinfra.com/backend/opas/getOneProduct/' + item).subscribe((res: any) => {
+>>>>>>> 4e635d36d1ff844de87da5a4ff9d6bee2bf72f6b
       this.products       = res?.data;
       this.convertedPrice = this.products.price;
       this.quantity       = 0;
       this.calculateTotalAmount();
+<<<<<<< HEAD
       // console.log('ROUTER Products Data successfully', res.data);
+=======
+      console.log('ROUTER Products Data successfully', res.data);
+>>>>>>> 4e635d36d1ff844de87da5a4ff9d6bee2bf72f6b
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
   }
@@ -242,7 +275,11 @@ export class ProductsComponent implements OnInit, OnDestroy {
 
   onCurrencyChange(event: any) {
     this.selectedCurrency = event.value;
+<<<<<<< HEAD
     // console.log('SELECTED CURRENCY>>>>>>>>>>>>', this.selectedCurrency);
+=======
+    console.log('SELECTED CURRENCY>>>>>>>>>>>>', this.selectedCurrency);
+>>>>>>> 4e635d36d1ff844de87da5a4ff9d6bee2bf72f6b
     this.convertPrice();
   }
 
@@ -318,7 +355,11 @@ export class ProductsComponent implements OnInit, OnDestroy {
   submitForm(): void {
     if (!this.isFormValid()) {
       alert('❌ Please fill out all required fields correctly.');
+<<<<<<< HEAD
       // console.log('value>>>>>>>>>', this.name, this.email, this.product, this.countryCode, this.mobile, this.message);
+=======
+      console.log('value>>>>>>>>>', this.name, this.email, this.product, this.countryCode, this.mobile, this.message);
+>>>>>>> 4e635d36d1ff844de87da5a4ff9d6bee2bf72f6b
       return;
     }
 
@@ -333,9 +374,15 @@ export class ProductsComponent implements OnInit, OnDestroy {
       userId:      this.userId || null
     };
 
+<<<<<<< HEAD
     // console.log('🔁 Submitting inquiry >>>>>', inquiryPayload);
 
     this.http.post('https://opasbizz.in/api/userInquiry/inquirySave', inquiryPayload).subscribe({
+=======
+    console.log('🔁 Submitting inquiry >>>>>', inquiryPayload);
+
+    this.http.post('https://opasinfra.com/backend/userInquiry/inquirySave', inquiryPayload).subscribe({
+>>>>>>> 4e635d36d1ff844de87da5a4ff9d6bee2bf72f6b
       next: (res: any) => {
         this.isSent = true;
         this.openSnackBar('✅ Inquiry sent successfully!', 'Close');
@@ -463,10 +510,17 @@ export class ProductsComponent implements OnInit, OnDestroy {
       userId:      this.userId || null
     };
 
+<<<<<<< HEAD
     // console.log('📋 Submitting Quote >>>>>', quotePayload);
 
     // Using the same inquiry API endpoint for quote submission
     this.http.post('https://opasbizz.in/api/userInquiry/inquirySave', quotePayload).subscribe({
+=======
+    console.log('📋 Submitting Quote >>>>>', quotePayload);
+
+    // Using the same inquiry API endpoint for quote submission
+    this.http.post('https://opasinfra.com/backend/userInquiry/inquirySave', quotePayload).subscribe({
+>>>>>>> 4e635d36d1ff844de87da5a4ff9d6bee2bf72f6b
       next: (res: any) => {
         this.openSnackBar('✅ Quote request submitted!', 'Close');
         alert("✅ Your quote request has been submitted! We'll send you the best price shortly.");
@@ -487,5 +541,9 @@ export class ProductsComponent implements OnInit, OnDestroy {
     this.quoteQty     = 0;
     this.quoteMessage = '';
   }
+<<<<<<< HEAD
 }
 
+=======
+}
+>>>>>>> 4e635d36d1ff844de87da5a4ff9d6bee2bf72f6b

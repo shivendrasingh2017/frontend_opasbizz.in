@@ -97,7 +97,11 @@ export class ContactComponent implements OnInit, OnDestroy {
       location: 'Noida, Uttar Pradesh',
       address: 'Office no. F09, 1st floor, Anjuman House, 23, C Block, Sector 63, Noida, Uttar Pradesh, 201301.',
       gst: '09AADCO2930P1Z1',
+<<<<<<< HEAD
       phone: '+91-9111001049',
+=======
+      phone: '+0120-4512832',
+>>>>>>> 4e635d36d1ff844de87da5a4ff9d6bee2bf72f6b
       lat: 28.6162,
       lng: 77.3815,
       type: 'branch'
@@ -143,8 +147,13 @@ export class ContactComponent implements OnInit, OnDestroy {
   // Contact information
   readonly contactEmail = 'info@opasbizz.com';
   readonly contactPhone = '+91-9111001049';
+<<<<<<< HEAD
   readonly callPhone1 = '+0120-4765577';
   readonly callPhone2 = '+0120-4765577';
+=======
+  readonly callPhone1 = '+0120-4512832';
+  readonly callPhone2 = '+0120-4512833';
+>>>>>>> 4e635d36d1ff844de87da5a4ff9d6bee2bf72f6b
   readonly websiteUrl1 = 'https://www.opasbizz.in';
   readonly websiteUrl2 = 'https://opasbizz.in';
   readonly companyName = 'Opas Bizz Pvt. Ltd.';
@@ -244,9 +253,15 @@ export class ContactComponent implements OnInit, OnDestroy {
     };
 
     // Submit to backend
+<<<<<<< HEAD
     this.http.post('https://opasbizz.in/api/userInquiry/inquirySave', formData).subscribe({
       next: (response: any) => {
         // console.log("FORM SUBMISSION RESPONSE:", response)
+=======
+    this.http.post('https://opasinfra.com/backend/userInquiry/inquirySave', formData).subscribe({
+      next: (response: any) => {
+        console.log("FORM SUBMISSION RESPONSE:", response)
+>>>>>>> 4e635d36d1ff844de87da5a4ff9d6bee2bf72f6b
         this.isLoading = false;
         this.showMessage('Thank you! We will contact you soon.', 'success');
         this.resetForm();
@@ -288,5 +303,8 @@ export class ContactComponent implements OnInit, OnDestroy {
   }
 
 }
+<<<<<<< HEAD
 
 
+=======
+>>>>>>> 4e635d36d1ff844de87da5a4ff9d6bee2bf72f6b

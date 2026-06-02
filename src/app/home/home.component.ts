@@ -15,7 +15,11 @@ import { ClientsCarouselComponent } from '../clients-carousel/clients-carousel.c
   selector: 'app-home',
  imports: [ClientsCarouselComponent, MatButtonModule, ReactiveFormsModule, NgFor, FormsModule, NgIf, LoaderComponent, NgOptimizedImage],
   templateUrl: './home.component.html',
+<<<<<<< HEAD
   styleUrls: ['./home.component.css']
+=======
+  styleUrl: './home.component.css'
+>>>>>>> 4e635d36d1ff844de87da5a4ff9d6bee2bf72f6b
 })
 export class HomeComponent {
   @ViewChild('carousel') carousel!: ElementRef;
@@ -270,7 +274,11 @@ onFileSelected(event: any) {
 
 getAllImage(): Promise<void> {
   return new Promise((resolve, reject) => {
+<<<<<<< HEAD
     this.http.get("https://opasbizz.in/api/opas/getImage").subscribe({
+=======
+    this.http.get("https://opasinfra.com/backend/opas/getImage").subscribe({
+>>>>>>> 4e635d36d1ff844de87da5a4ff9d6bee2bf72f6b
       next: (res: any) => {
         this.images = res.data.map((item: any) => ({
           ...item,
@@ -286,6 +294,7 @@ getAllImage(): Promise<void> {
   });
 }
 
+<<<<<<< HEAD
 onImageLoad1(item: any) {
   if (!this.isBrowser || !item) return;
   item.loaded = true;
@@ -297,6 +306,18 @@ onImageError(event: Event) {
   img.classList.add('loaded');
   img.alt = 'Image not available';
   console.error('Home image failed to load:', img.src);
+=======
+onImageLoad1(event: Event) {
+  if (!this.isBrowser) return;
+  const img = event.target as HTMLImageElement;
+  const productName = img.nextElementSibling?.textContent?.trim();
+  const index = this.images.findIndex((item: { image: string }) =>
+    'https://opasinfra.com/backend/uploads/' + item.image === img.src
+  );
+  if (index !== -1) {
+    this.images[index].loaded = true;
+  }
+>>>>>>> 4e635d36d1ff844de87da5a4ff9d6bee2bf72f6b
 }
 
 onCategoryChange(event: any) {
@@ -320,7 +341,11 @@ getUserstatus(): Promise<void> {
     }
 
     const params = new HttpParams().set('userId', this.userId);
+<<<<<<< HEAD
     this.http.get('https://opasbizz.in/api/auth/getUser', { params }).subscribe({
+=======
+    this.http.get('https://opasinfra.com/backend/auth/getUser', { params }).subscribe({
+>>>>>>> 4e635d36d1ff844de87da5a4ff9d6bee2bf72f6b
       next: (res: any) => {
         this.userDataStatus = res?.user?.userStatus || null;
         this.hideButton = this.userDataStatus !== "admin";
@@ -363,9 +388,15 @@ isFormValid(): boolean {
       userId: this.userId || null
     };
 
+<<<<<<< HEAD
     // console.log("🔁 Submitting inquiry >>>>>", inquiryPayload);
 
     this.http.post("https://opasbizz.in/api/userInquiry/inquirySave", inquiryPayload).subscribe({
+=======
+    console.log("🔁 Submitting inquiry >>>>>", inquiryPayload);
+
+    this.http.post("https://opasinfra.com/backend/userInquiry/inquirySave", inquiryPayload).subscribe({
+>>>>>>> 4e635d36d1ff844de87da5a4ff9d6bee2bf72f6b
       next: (res: any) => {
         this.isSent = true;
         alert('✅ Thank you for contacting us! We’ll get back to you shortly.');
@@ -396,7 +427,11 @@ onSubmit() {
     formData.append('image', this.fileToUpload, this.fileToUpload.name);
   }
 
+<<<<<<< HEAD
   this.http.post('https://opasbizz.in/api/opas/upload', formData).subscribe({
+=======
+  this.http.post('https://opasinfra.com/backend/opas/upload', formData).subscribe({
+>>>>>>> 4e635d36d1ff844de87da5a4ff9d6bee2bf72f6b
     next: async () => {
       this.uploadSuccess = true;
       this.uploadError = false;
@@ -413,7 +448,11 @@ onSubmit() {
 
 deleteData(item: any) {
   const id = item;
+<<<<<<< HEAD
   this.http.delete("https://opasbizz.in/api/opas/delete/" + id).subscribe({
+=======
+  this.http.delete("https://opasinfra.com/backend/opas/delete/" + id).subscribe({
+>>>>>>> 4e635d36d1ff844de87da5a4ff9d6bee2bf72f6b
     next: async () => await this.getAllImage()
   });
 }
@@ -433,7 +472,11 @@ onEditSubmit() {
     formData.append('image', this.fileToUpload, this.fileToUpload.name);
   }
 
+<<<<<<< HEAD
   this.http.patch(`https://opasbizz.in/api/opas/updateImage/${this.selectedItem._id}`, formData).subscribe({
+=======
+  this.http.patch(`https://opasinfra.com/backend/opas/updateImage/${this.selectedItem._id}`, formData).subscribe({
+>>>>>>> 4e635d36d1ff844de87da5a4ff9d6bee2bf72f6b
     next: async () => {
       await this.getAllImage();
       this.closeEditModal();
@@ -464,6 +507,17 @@ goToProduct(item: any) {
 
  
 
+<<<<<<< HEAD
+=======
+  onImageError(event: Event) {
+    // const img = event.target as HTMLImageElement;
+    // img.src = '/assets/image-placeholder.png'; // Fallback image
+  }
+
+
+ 
+
+>>>>>>> 4e635d36d1ff844de87da5a4ff9d6bee2bf72f6b
   categoriesEdit: string[] = Object.keys(this.categorySubcategoryMap);
 
   filteredEditSubcategories: string[] = [];
@@ -485,5 +539,8 @@ private resetForm(): void {
 
 
 }
+<<<<<<< HEAD
 
 
+=======
+>>>>>>> 4e635d36d1ff844de87da5a4ff9d6bee2bf72f6b

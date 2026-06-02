@@ -54,8 +54,13 @@ export class EnquiryComponent implements OnInit {
     this.isLoading = true;
     this.errorMessage = '';
     
+<<<<<<< HEAD
     // this.http.get<Enquiry[]>("https://opasbizz.in/api/userInquiry/inquiryGet")
     this.http.get<Enquiry[]>("https://opasbizz.in/api/userInquiry/inquiryGet")
+=======
+    // this.http.get<Enquiry[]>("http://localhost:8000/userInquiry/inquiryGet")
+    this.http.get<Enquiry[]>("https://opasinfra.com/backend/userInquiry/inquiryGet")
+>>>>>>> 4e635d36d1ff844de87da5a4ff9d6bee2bf72f6b
       .pipe(
         catchError(error => {
           this.errorMessage = 'Failed to load enquiries. Please try again later.';
@@ -65,13 +70,21 @@ export class EnquiryComponent implements OnInit {
       )
       .subscribe({
         next: (data) => { 
+<<<<<<< HEAD
           // console.log("INQUIRY DATA GET >>>>",data)
+=======
+          console.log("INQUIRY DATA GET >>>>",data)
+>>>>>>> 4e635d36d1ff844de87da5a4ff9d6bee2bf72f6b
           this.enquiries = data.map((item, index) => ({
             ...item,
             srNo: index + 1, // Generate serial numbers
             date: item.date ? new Date(item.date) : new Date() // Handle date if exists
           }));
+<<<<<<< HEAD
           // console.log("INQUIRY this.enquiries >>>>",this.enquiries)
+=======
+          console.log("INQUIRY this.enquiries >>>>",this.enquiries)
+>>>>>>> 4e635d36d1ff844de87da5a4ff9d6bee2bf72f6b
           this.isLoading = false;
         },
         error: () => {
@@ -86,11 +99,19 @@ export class EnquiryComponent implements OnInit {
       id:id,
       status:newStatus
     }
+<<<<<<< HEAD
 // console.log("FOR UPDATE >>>>>>",obj)
     this.http.post("https://opasbizz.in/api/userInquiry/inquiryUpdate",obj).subscribe((res:any)=>{
       // console.log(obj,"after UPADTE DATA>>>>",res)
     })
     // this.http.post("https://opasbizz.in/api/userInquiry/inquiryUpadte",obj).subscribe((res:any)=>{
+=======
+console.log("FOR UPDATE >>>>>>",obj)
+    this.http.post("https://opasinfra.com/backend/userInquiry/inquiryUpdate",obj).subscribe((res:any)=>{
+      console.log(obj,"after UPADTE DATA>>>>",res)
+    })
+    // this.http.post("http://localhost:8000/userInquiry/inquiryUpadte",obj).subscribe((res:any)=>{
+>>>>>>> 4e635d36d1ff844de87da5a4ff9d6bee2bf72f6b
     //   console.log(obj,"after UPADTE DATA>>>>",res)
     // })
   }
@@ -187,5 +208,9 @@ export class EnquiryComponent implements OnInit {
   refreshData(): void {
     this.fetchEnquiries();
   }
+<<<<<<< HEAD
 }
 
+=======
+}
+>>>>>>> 4e635d36d1ff844de87da5a4ff9d6bee2bf72f6b

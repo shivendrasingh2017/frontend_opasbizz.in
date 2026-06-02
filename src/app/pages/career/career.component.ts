@@ -86,7 +86,11 @@ export interface ApiResponse<T> {
 export class CareerComponent implements OnInit, OnDestroy {
 
   // ── Config ──────────────────────────────────────────────
+<<<<<<< HEAD
   private readonly API = 'https://opasbizz.in/api';
+=======
+  private readonly API = 'https://opasinfra.com/backend';
+>>>>>>> 4e635d36d1ff844de87da5a4ff9d6bee2bf72f6b
 
   readonly perks = [
     { icon: '🌾', title: 'Grain Expertise', desc: 'Deep knowledge in wheat, rice, maize, and other grains with market insights.' },
@@ -157,7 +161,11 @@ export class CareerComponent implements OnInit, OnDestroy {
     this.userStatus = this.parseStorageValue(rawStatus);
     this.isAdminMode = this.isAdminStatus(this.userStatus);
 
+<<<<<<< HEAD
     // console.log("ADMIN DATA GET >>>>>>>>>>>>>>>>>>>>", this.userId, ">>>>>>>>>", this.userStatus);
+=======
+    console.log("ADMIN DATA GET >>>>>>>>>>>>>>>>>>>>", this.userId, ">>>>>>>>>", this.userStatus);
+>>>>>>> 4e635d36d1ff844de87da5a4ff9d6bee2bf72f6b
 
     // if (this.userStatus && typeof this.userStatus === 'object') {
     //   // userStatus is loaded and ready for use
@@ -490,7 +498,10 @@ export class CareerComponent implements OnInit, OnDestroy {
       }))
       .subscribe({
         next: (res) => {
+<<<<<<< HEAD
           // console.log("RESPONCE,>>>>>>>>>>>>",res)
+=======
+>>>>>>> 4e635d36d1ff844de87da5a4ff9d6bee2bf72f6b
           // For regular users, only show active jobs from the backend
           const activeJobs = this.normalizeJobs(res.data ?? []).filter(job => job.isActive);
           this.allJobs = activeJobs;
@@ -1570,7 +1581,11 @@ export class CareerComponent implements OnInit, OnDestroy {
 
 
     // Construct full resume URL
+<<<<<<< HEAD
     const resumeUrl = `https://opasbizz.in/api/uploads/${applicant.resume}`;
+=======
+    const resumeUrl = `https://opasinfra.com/backend/uploads/${applicant.resume}`;
+>>>>>>> 4e635d36d1ff844de87da5a4ff9d6bee2bf72f6b
 
     // Open resume in new tab for viewing/downloading
     window.open(resumeUrl, '_blank');
@@ -1579,5 +1594,8 @@ export class CareerComponent implements OnInit, OnDestroy {
   }
 
 }
+<<<<<<< HEAD
 
 
+=======
+>>>>>>> 4e635d36d1ff844de87da5a4ff9d6bee2bf72f6b

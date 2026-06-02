@@ -130,7 +130,11 @@ export class HeaderComponent {
     }
 
     const params = new HttpParams().set('userId', this.userId);
+<<<<<<< HEAD
     this.http.get('https://opasbizz.in/api/auth/getUser', { params }).subscribe({
+=======
+    this.http.get('https://opasinfra.com/backend/auth/getUser', { params }).subscribe({
+>>>>>>> 4e635d36d1ff844de87da5a4ff9d6bee2bf72f6b
       next: (res: any) => {
         this.userName = res.user.fullName;
         this.gstNo = res.user.gstNo;
@@ -149,7 +153,11 @@ export class HeaderComponent {
     }
 
     const params = new HttpParams().set('userId', this.userId);
+<<<<<<< HEAD
     this.http.get('https://opasbizz.in/api/auth/getUser', { params }).subscribe({
+=======
+    this.http.get('https://opasinfra.com/backend/auth/getUser', { params }).subscribe({
+>>>>>>> 4e635d36d1ff844de87da5a4ff9d6bee2bf72f6b
       next: (res: any) => {
         this.userDataStatus = res.user.userStatus;
         this.hideButton = this.userDataStatus !== "admin";
@@ -202,4 +210,7 @@ export class HeaderComponent {
     this.router.navigate(['/product', formatted]);
   }
 }
+<<<<<<< HEAD
 
+=======
+>>>>>>> 4e635d36d1ff844de87da5a4ff9d6bee2bf72f6b

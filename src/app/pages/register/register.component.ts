@@ -424,7 +424,11 @@ export class RegisterComponent {
     };
 
     this.isLoading = true;
+<<<<<<< HEAD
     this.http.post('https://opasbizz.in/api/auth/register', obj1).subscribe(
+=======
+    this.http.post('https://opasinfra.com/backend/auth/register', obj1).subscribe(
+>>>>>>> 4e635d36d1ff844de87da5a4ff9d6bee2bf72f6b
       (res: any) => {
         try {
           if (res) {
@@ -513,7 +517,11 @@ export class RegisterComponent {
         // ─── Send location to backend every update ───────────────────
         // Uncomment and replace URL when your backend is ready:
         //
+<<<<<<< HEAD
         // this.http.post('https://opasbizz.in/api/driver/update-location', {
+=======
+        // this.http.post('https://opasinfra.com/backend/driver/update-location', {
+>>>>>>> 4e635d36d1ff844de87da5a4ff9d6bee2bf72f6b
         //   driverId: this.secureStorage.getItem('driverId'),
         //   latitude:  position.coords.latitude,
         //   longitude: position.coords.longitude,
@@ -588,7 +596,11 @@ export class RegisterComponent {
     // formData.append('licenseExpiry', this.driverForm.value.licenseExpiry);
     formData.append('role',          'driver');
 
+<<<<<<< HEAD
 // console.log("register driver>>>>>>>>",formData.get('fullName'), formData.get('email'), formData.get('phoneNumber'), formData.get('vehicleNumber'));
+=======
+console.log("register driver>>>>>>>>",formData.get('fullName'), formData.get('email'), formData.get('phoneNumber'), formData.get('vehicleNumber'));
+>>>>>>> 4e635d36d1ff844de87da5a4ff9d6bee2bf72f6b
 
     // Attach location if captured
     if (this.driverLocation) {
@@ -600,7 +612,11 @@ export class RegisterComponent {
     this.isLoading = true;
     // ── POST to your backend ──────────────────────────────────────────────────
     // Replace URL with your actual driver registration endpoint
+<<<<<<< HEAD
     this.http.post('https://opasbizz.in/api/auth/driver-register', formData).subscribe({
+=======
+    this.http.post('https://opasinfra.com/backend/auth/driver-register', formData).subscribe({
+>>>>>>> 4e635d36d1ff844de87da5a4ff9d6bee2bf72f6b
       next: (res: any) => {
         try {
           if (res) {
@@ -654,5 +670,8 @@ export class RegisterComponent {
     }
   }
 }
+<<<<<<< HEAD
 
 
+=======
+>>>>>>> 4e635d36d1ff844de87da5a4ff9d6bee2bf72f6b

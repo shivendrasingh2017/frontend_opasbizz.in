@@ -320,9 +320,15 @@ export class ProfileComponent {
     try {
       this.isLoading = true;
       let params = new HttpParams().set('userId', this.userId);
+<<<<<<< HEAD
       this.http.get('https://opasbizz.in/api/auth/getUser', { params }).subscribe(
         (res: any) => {
           // console.log('API Response:', res);
+=======
+      this.http.get('https://opasinfra.com/backend/auth/getUser', { params }).subscribe(
+        (res: any) => {
+          console.log('API Response:', res);
+>>>>>>> 4e635d36d1ff844de87da5a4ff9d6bee2bf72f6b
 
           if (res.message === 'getUser' && res.user) {
             this.profileForm.patchValue({
@@ -338,8 +344,13 @@ export class ProfileComponent {
             // Set profile image if it exists in the response
             if (res.user.profileImage) {
 
+<<<<<<< HEAD
               this.profileImage = `https://opasbizz.in/api${res.user.profileImage}`;
               // console.log("GET USER IMAGE >>>>>>>>", this.profileImage)
+=======
+              this.profileImage = `https://opasinfra.com/backend${res.user.profileImage}`;
+              console.log("GET USER IMAGE >>>>>>>>", this.profileImage)
+>>>>>>> 4e635d36d1ff844de87da5a4ff9d6bee2bf72f6b
             } else {
               this.profileImage = 'userLogo.png'; // Default image
             }
@@ -358,7 +369,11 @@ export class ProfileComponent {
       );
 
     } catch (err) {
+<<<<<<< HEAD
       // console.log("CATCH>>>>>>>>")
+=======
+      console.log("CATCH>>>>>>>>")
+>>>>>>> 4e635d36d1ff844de87da5a4ff9d6bee2bf72f6b
     }
 
   }
@@ -374,8 +389,13 @@ onFileSelected = (event: Event) => {
     this.profileImage = URL.createObjectURL(file); // Creates a blob URL
     this.profileSaveButton();
   }
+<<<<<<< HEAD
   // console.log('profileImage:', this.profileImage);
   // console.log('profileImageFile:', this.profileImageFile);
+=======
+  console.log('profileImage:', this.profileImage);
+  console.log('profileImageFile:', this.profileImageFile);
+>>>>>>> 4e635d36d1ff844de87da5a4ff9d6bee2bf72f6b
 };
 
 ngOnDestroy() {
@@ -425,14 +445,22 @@ triggerFileInput() {
       formData.append('profileImage', this.profileImageFile);
     }
 
+<<<<<<< HEAD
     this.http.post('https://opasbizz.in/api/auth/updateUser', formData).subscribe({
+=======
+    this.http.post('https://opasinfra.com/backend/auth/updateUser', formData).subscribe({
+>>>>>>> 4e635d36d1ff844de87da5a4ff9d6bee2bf72f6b
       next: (res: any) => {
         this.openSnackBar('Profile updated successfully.', 'Close');
         this.profileSaveButtonDisable();
         this.isLoading = false;
 
         if (res?.user?.profileImage) {
+<<<<<<< HEAD
           this.profileImage = `https://opasbizz.in/api${res.user.profileImage}`;
+=======
+          this.profileImage = `https://opasinfra.com/backend${res.user.profileImage}`;
+>>>>>>> 4e635d36d1ff844de87da5a4ff9d6bee2bf72f6b
         }
       },
       error: (err: any) => {
@@ -449,7 +477,11 @@ triggerFileInput() {
 
 
     if (this.changePasswordForm.value.newPassword === this.changePasswordForm.value.confirmPassword) {
+<<<<<<< HEAD
       // console.log(this.changePasswordForm.value.confirmPassword, "MATCH PASSWORD>>>>>>>>", this.changePasswordForm.value.newPassword)
+=======
+      console.log(this.changePasswordForm.value.confirmPassword, "MATCH PASSWORD>>>>>>>>", this.changePasswordForm.value.newPassword)
+>>>>>>> 4e635d36d1ff844de87da5a4ff9d6bee2bf72f6b
       const obj = {
         oldPassword: this.changePasswordForm.value.oldPassword,
         newPassword: this.changePasswordForm.value.newPassword,
@@ -457,7 +489,11 @@ triggerFileInput() {
       }
 
       this.isLoading = true;
+<<<<<<< HEAD
       (this as any).http.post("https://opasbizz.in/api/auth/changeUserPassword", obj).subscribe({
+=======
+      (this as any).http.post("https://opasinfra.com/backend/auth/changeUserPassword", obj).subscribe({
+>>>>>>> 4e635d36d1ff844de87da5a4ff9d6bee2bf72f6b
         next: (res: any) => {
           
             (this as any).openSnackBar(`Error! ${res.message}`, 'Close');
@@ -495,5 +531,8 @@ openSnackBar(message: string, action: string) {
 
 
 }
+<<<<<<< HEAD
 
 
+=======
+>>>>>>> 4e635d36d1ff844de87da5a4ff9d6bee2bf72f6b

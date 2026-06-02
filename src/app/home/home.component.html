@@ -88,8 +88,13 @@
 <div class="card-container">
   <div class="card" *ngFor="let item of images">
     <div class="card-content">
+<<<<<<< HEAD
       <img style="height: 210px; width: 250px;" [src]="'https://opasbizz.in/api/uploads/' + item.image" loading="lazy"
         (load)="onImageLoad1(item)" (error)="onImageError($event)" [class.loaded]="item.loaded" />
+=======
+      <img style="height: 210px; width: 250px;" [src]="'https://opasinfra.com/backend/uploads/' + item.image" loading="lazy"
+        (load)="onImageLoad1($event)" (error)="onImageError($event)" [class.loaded]="item.loaded" />
+>>>>>>> 4e635d36d1ff844de87da5a4ff9d6bee2bf72f6b
 
       <div style="cursor: pointer; " (click)="goToProduct(item)">
         <h3 style="cursor: pointer;">{{ item.productName }}</h3>
@@ -526,8 +531,13 @@
       <!-- Office Info & Map -->
       <div class="obz-contact-info">
         <h2>Visit Our Office</h2>
+<<<<<<< HEAD
         <p>📞 <strong>+0120-475577</strong></p>
         <!-- <p>📞 <strong>+1204512833</strong></p> -->
+=======
+        <p>📞 <strong>+1204512832</strong></p>
+        <p>📞 <strong>+1204512833</strong></p>
+>>>>>>> 4e635d36d1ff844de87da5a4ff9d6bee2bf72f6b
         <p>📧 info&#64;opasbizz.in</p>
         <p>
           Office No. F09, 1st Floor, Anjuman House,<br />
@@ -636,4 +646,8 @@
       <app-loader></app-loader>
     </div>
   </div>
+<<<<<<< HEAD
 </div>
+=======
+</div>
+>>>>>>> 4e635d36d1ff844de87da5a4ff9d6bee2bf72f6b

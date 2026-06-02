@@ -1,4 +1,8 @@
+<<<<<<< HEAD
 <section class="ob-careers">
+=======
+﻿<section class="ob-careers">
+>>>>>>> 4e635d36d1ff844de87da5a4ff9d6bee2bf72f6b
  
 
   <div class="marquee-track">
@@ -62,7 +66,11 @@
 
     <div class="admin-action-bar" *ngIf="isAdminMode" style="display:flex; justify-content:flex-end; margin-bottom:16px; gap:10px;">
       <button class="filter-btn" type="button" (click)="openJobModal()">
+<<<<<<< HEAD
         ? Add Job
+=======
+        ➕ Add Job
+>>>>>>> 4e635d36d1ff844de87da5a4ff9d6bee2bf72f6b
       </button>
     </div>
 
@@ -85,7 +93,11 @@
       <ng-container *ngIf="!loadingJobs && filteredJobs.length > 0; else noJobs">
         <article class="job-card" *ngFor="let job of filteredJobs; let i = index; trackBy: trackByJobId" [class.active]="selectedJob?.id === job.id" [class.inactive]="!job.isActive && isAdminMode" [style.animationDelay]="(i * 0.06) + 's'" (click)="openDetail(job)">
           <div class="job-card-top">
+<<<<<<< HEAD
             <div class="job-dept-icon">{{ job.department === 'Operations' ? '??' : job.department === 'Engineering' ? '??' : job.department === 'Marketing' ? '??' : job.department === 'Design' ? '??' : job.department === 'Sales' ? '??' : '??' }}</div>
+=======
+            <div class="job-dept-icon">{{ job.department === 'Operations' ? '⚙️' : job.department === 'Engineering' ? '💻' : job.department === 'Marketing' ? '📣' : job.department === 'Design' ? '🎨' : job.department === 'Sales' ? '📊' : '👥' }}</div>
+>>>>>>> 4e635d36d1ff844de87da5a4ff9d6bee2bf72f6b
             <span class="job-badge" [ngClass]="{'badge-new': job.isActive && job.postedAt, 'badge-hot': job.jobType==='Full-Time', 'badge-remote': job.location.toLowerCase().includes('remote'), 'badge-inactive': !job.isActive && isAdminMode}">
               {{ !job.isActive && isAdminMode ? 'Inactive' : job.jobType === 'Full-Time' ? 'Full-time' : job.jobType === 'Part-Time' ? 'Part-time' : job.jobType }}
             </span>
@@ -95,6 +107,7 @@
             <div class="job-dept">{{ job.department }} Department</div>
           </div>
           <div class="job-meta">
+<<<<<<< HEAD
             <span class="meta-pill">?? {{ job.location }}</span>
             <span class="meta-pill">? {{ job.jobType }}</span>
             <span class="meta-pill">?? {{ job.experience }}</span>
@@ -102,10 +115,20 @@
           </div>
           <div class="job-card-footer">
             <div class="job-salary">{{ job.salaryMin ? '' + job.salaryMin + '�' + job.salaryMax + ' LPA' : 'Compensation competitive' }}</div>
+=======
+            <span class="meta-pill">📍 {{ job.location }}</span>
+            <span class="meta-pill">⏱ {{ job.jobType }}</span>
+            <span class="meta-pill">🏠 {{ job.experience }}</span>
+            <span class="meta-pill" *ngIf="job.postedAt">🕒 {{ formatPostedAt(job.postedAt) }}</span>
+          </div>
+          <div class="job-card-footer">
+            <div class="job-salary">{{ job.salaryMin ? '' + job.salaryMin + '–' + job.salaryMax + ' LPA' : 'Compensation competitive' }}</div>
+>>>>>>> 4e635d36d1ff844de87da5a4ff9d6bee2bf72f6b
             
             <!-- Admin Actions -->
             <div class="admin-actions" *ngIf="isAdminMode" (click)="$event.stopPropagation()">
               <button class="admin-btn admin-btn-edit" type="button" (click)="editJob(job)" title="Edit Job">
+<<<<<<< HEAD
                 ??
               </button>
               <button class="admin-btn admin-btn-duplicate" type="button" (click)="duplicateJob(job)" title="Duplicate Job">
@@ -120,6 +143,22 @@
               </button>
               <button class="admin-btn admin-btn-applicants" type="button" (click)="viewApplicants(job)" title="View Applicants">
                 ?? {{ job.applicantCount || 0 }}
+=======
+                ✏️
+              </button>
+              <button class="admin-btn admin-btn-duplicate" type="button" (click)="duplicateJob(job)" title="Duplicate Job">
+                📋
+              </button>
+              <button class="admin-btn admin-btn-toggle" type="button" (click)="toggleJobStatus(job)" 
+                      [title]="job.isActive ? 'Deactivate Job' : 'Activate Job'">
+                {{ job.isActive ? '🔴' : '🟢' }}
+              </button>
+              <button class="admin-btn admin-btn-delete" type="button" (click)="deactivateJob(job.id)" title="Deactivate Job">
+                🗑️
+              </button>
+              <button class="admin-btn admin-btn-applicants" type="button" (click)="viewApplicants(job)" title="View Applicants">
+                👥 {{ job.applicantCount || 0 }}
+>>>>>>> 4e635d36d1ff844de87da5a4ff9d6bee2bf72f6b
               </button>
             </div>
             
@@ -134,7 +173,11 @@
 
       <ng-template #noJobs>
         <div class="no-results" *ngIf="!loadingJobs">
+<<<<<<< HEAD
           <div class="nr-icon">??</div>
+=======
+          <div class="nr-icon">🔍</div>
+>>>>>>> 4e635d36d1ff844de87da5a4ff9d6bee2bf72f6b
           <p>Koi job nahi mili "{{ filterForm.get('search')?.value || activeFilter }}" ke liye.<br/>Try a different search or filter.</p>
         </div>
       </ng-template>
@@ -156,7 +199,11 @@
         </div>
 
         <div *ngIf="!loadingCandidates && allCandidates.length === 0" class="no-results">
+<<<<<<< HEAD
           <div class="nr-icon">??</div>
+=======
+          <div class="nr-icon">👥</div>
+>>>>>>> 4e635d36d1ff844de87da5a4ff9d6bee2bf72f6b
           <p>No candidates found.</p>
         </div>
 
@@ -178,7 +225,11 @@
               <td>{{ candidate.jobTitle || getJobTitleForCandidate(candidate.jobId) }}</td>
               <td>
                 <button class="download-btn" *ngIf="candidate.resume" (click)="downloadResume(candidate)" title="Download Resume">
+<<<<<<< HEAD
                   ?? Download
+=======
+                  📎 Download
+>>>>>>> 4e635d36d1ff844de87da5a4ff9d6bee2bf72f6b
                 </button>
                 <span class="no-resume" *ngIf="!candidate.resume">No Resume</span>
               </td>
@@ -205,8 +256,13 @@
         <div>
           <div class="detail-title">{{ selectedJob.title }}</div>
           <div class="detail-meta">
+<<<<<<< HEAD
             {{ selectedJob.department }} � {{ selectedJob.location }} � {{ selectedJob.jobType }}
             <span *ngIf="selectedJob.postedAt">� {{ formatPostedAt(selectedJob.postedAt) }}</span>
+=======
+            {{ selectedJob.department }} · {{ selectedJob.location }} · {{ selectedJob.jobType }}
+            <span *ngIf="selectedJob.postedAt">· {{ formatPostedAt(selectedJob.postedAt) }}</span>
+>>>>>>> 4e635d36d1ff844de87da5a4ff9d6bee2bf72f6b
           </div>
         </div>
         <button class="detail-close" type="button" (click)="closeDetailModal()">Close</button>
@@ -229,7 +285,11 @@
           </div>
         </div>
         <button class="modal-apply-btn" type="button" (click)="openApply(selectedJob, $event)">
+<<<<<<< HEAD
           Apply for This Position ?
+=======
+          Apply for This Position →
+>>>>>>> 4e635d36d1ff844de87da5a4ff9d6bee2bf72f6b
         </button>
       </div>
     </div>
@@ -283,9 +343,15 @@
       <div class="form-header">
         <div>
           <div class="form-header-title">Apply Now</div>
+<<<<<<< HEAD
           <div id="applyJobTitle" style="font-size:0.78rem;color:var(--mid);margin-top:3px;">{{ applyingFor.title }} � {{ applyingFor.department }}</div>
         </div>
         <button class="modal-close" type="button" (click)="closeApplyModal()">?</button>
+=======
+          <div id="applyJobTitle" style="font-size:0.78rem;color:var(--mid);margin-top:3px;">{{ applyingFor.title }} — {{ applyingFor.department }}</div>
+        </div>
+        <button class="modal-close" type="button" (click)="closeApplyModal()">✕</button>
+>>>>>>> 4e635d36d1ff844de87da5a4ff9d6bee2bf72f6b
       </div>
 
       <div class="form-body" *ngIf="submitState !== 'success'">
@@ -369,7 +435,11 @@
           <div class="form-group">
             <label class="form-label">Upload Resume *</label>
             <label class="file-upload" [class.file-upload--filled]="!!resumeFile">
+<<<<<<< HEAD
               <span class="file-upload-icon">??</span>
+=======
+              <span class="file-upload-icon">📄</span>
+>>>>>>> 4e635d36d1ff844de87da5a4ff9d6bee2bf72f6b
               <p>
                 <span *ngIf="!resumeFile">Click to upload</span>
                 <span *ngIf="resumeFile">{{ resumeFile.name }}</span><br />
@@ -381,17 +451,29 @@
           </div>
 
           <button class="submit-btn" type="submit" [disabled]="submitState === 'submitting'">
+<<<<<<< HEAD
             {{ submitState === 'submitting' ? 'Submitting...' : 'Submit Application ?' }}
+=======
+            {{ submitState === 'submitting' ? 'Submitting...' : 'Submit Application →' }}
+>>>>>>> 4e635d36d1ff844de87da5a4ff9d6bee2bf72f6b
           </button>
         </form>
       </div>
 
       <div class="success-state" *ngIf="submitState === 'success'">
+<<<<<<< HEAD
         <div class="success-icon">?</div>
         <div class="success-title">Application Submitted!</div>
         <p class="success-msg">
           Thank you for applying to <strong>{{ applyingFor.title }}</strong>.<br />
           Our HR team will review your profile and get back to you within 5�7 business days.
+=======
+        <div class="success-icon">✅</div>
+        <div class="success-title">Application Submitted!</div>
+        <p class="success-msg">
+          Thank you for applying to <strong>{{ applyingFor.title }}</strong>.<br />
+          Our HR team will review your profile and get back to you within 5–7 business days.
+>>>>>>> 4e635d36d1ff844de87da5a4ff9d6bee2bf72f6b
         </p>
       </div>
     </div>
@@ -405,7 +487,11 @@
           <h3 class="modal-title">{{ editingJob ? 'Edit Job' : 'Add New Job' }}</h3>
           <p class="modal-subtitle">Fill in details and save to update the job listing.</p>
         </div>
+<<<<<<< HEAD
         <button class="modal-close" type="button" (click)="closeJobModal()">?</button>
+=======
+        <button class="modal-close" type="button" (click)="closeJobModal()">✕</button>
+>>>>>>> 4e635d36d1ff844de87da5a4ff9d6bee2bf72f6b
       </div>
 
       <form [formGroup]="jobForm" (ngSubmit)="submitJobForm()" class="job-form" novalidate>
@@ -457,7 +543,11 @@
 
           <div class="form-group" [class.invalid]="isInvalid('experience', 'job')">
             <label class="form-label">Experience Required *</label>
+<<<<<<< HEAD
             <input class="form-input" formControlName="experience" type="text" placeholder="e.g., 2�4 yrs" />
+=======
+            <input class="form-input" formControlName="experience" type="text" placeholder="e.g., 2–4 yrs" />
+>>>>>>> 4e635d36d1ff844de87da5a4ff9d6bee2bf72f6b
             <span class="field-error" *ngIf="isInvalid('experience', 'job')">{{ getJobFormErrorMessage('experience') }}</span>
           </div>
         </div>
@@ -496,13 +586,21 @@
           <div class="form-group">
             <label class="form-label">Requirements (one per line)</label>
             <textarea class="form-textarea" formControlName="requirements" rows="4"
+<<<<<<< HEAD
               placeholder="� 3+ years of experience in software development&#10;� Strong knowledge of JavaScript/TypeScript&#10;� Experience with Angular or React"></textarea>
+=======
+              placeholder="• 3+ years of experience in software development&#10;• Strong knowledge of JavaScript/TypeScript&#10;• Experience with Angular or React"></textarea>
+>>>>>>> 4e635d36d1ff844de87da5a4ff9d6bee2bf72f6b
           </div>
 
           <div class="form-group">
             <label class="form-label">Skills (one per line)</label>
             <textarea class="form-textarea" formControlName="skills" rows="4"
+<<<<<<< HEAD
               placeholder="� JavaScript&#10;� TypeScript&#10;� Angular&#10;� Node.js"></textarea>
+=======
+              placeholder="• JavaScript&#10;• TypeScript&#10;• Angular&#10;• Node.js"></textarea>
+>>>>>>> 4e635d36d1ff844de87da5a4ff9d6bee2bf72f6b
           </div>
         </div>
 
@@ -539,10 +637,17 @@
   <div class="modal-content applicants-modal" (click)="$event.stopPropagation()">
     <div class="modal-header">
       <h3 class="modal-title">
+<<<<<<< HEAD
         ?? Applicants for "{{ viewingApplicantsFor?.title }}"
         <span class="applicant-count">({{ applicants.length }})</span>
       </h3>
       <button class="modal-close" type="button" (click)="closeApplicantsModal()">?</button>
+=======
+        👥 Applicants for "{{ viewingApplicantsFor?.title }}"
+        <span class="applicant-count">({{ applicants.length }})</span>
+      </h3>
+      <button class="modal-close" type="button" (click)="closeApplicantsModal()">✕</button>
+>>>>>>> 4e635d36d1ff844de87da5a4ff9d6bee2bf72f6b
     </div>
 
     <div class="modal-body">
@@ -552,7 +657,11 @@
       </div>
 
       <div *ngIf="!loadingApplicants && applicants.length === 0" class="empty-state">
+<<<<<<< HEAD
         <p>?? No applicants yet for this job.</p>
+=======
+        <p>📭 No applicants yet for this job.</p>
+>>>>>>> 4e635d36d1ff844de87da5a4ff9d6bee2bf72f6b
       </div>
 
       <div *ngIf="!loadingApplicants && applicants.length > 0" class="applicants-list">
@@ -560,8 +669,13 @@
           <div class="applicant-header">
             <div class="applicant-info">
               <h4 class="applicant-name">{{ applicant.name }}</h4>
+<<<<<<< HEAD
               <p class="applicant-email">?? {{ applicant.email }}</p>
               <p class="applicant-phone">?? {{ applicant.phone }}</p>
+=======
+              <p class="applicant-email">📧 {{ applicant.email }}</p>
+              <p class="applicant-phone">📱 {{ applicant.phone }}</p>
+>>>>>>> 4e635d36d1ff844de87da5a4ff9d6bee2bf72f6b
             </div>
             <div class="applicant-status">
               <select
@@ -569,11 +683,19 @@
                 [value]="applicant.status"
                 (change)="updateApplicantStatus(applicant.id, $any($event.target).value)"
                 [class]="getStatusBadgeClass(applicant.status)">
+<<<<<<< HEAD
                 <option value="pending">? Pending</option>
                 <option value="reviewed">??? Reviewed</option>
                 <option value="shortlisted">? Shortlisted</option>
                 <option value="rejected">? Rejected</option>
                 <option value="hired">? Hired</option>
+=======
+                <option value="pending">⏳ Pending</option>
+                <option value="reviewed">👁️ Reviewed</option>
+                <option value="shortlisted">⭐ Shortlisted</option>
+                <option value="rejected">❌ Rejected</option>
+                <option value="hired">✅ Hired</option>
+>>>>>>> 4e635d36d1ff844de87da5a4ff9d6bee2bf72f6b
               </select>
             </div>
           </div>
@@ -596,12 +718,20 @@
 
             <div class="detail-row" *ngIf="applicant.currentCTC">
               <span class="detail-label">Current CTC:</span>
+<<<<<<< HEAD
               <span class="detail-value">?{{ applicant.currentCTC.toLocaleString('en-IN') }}</span>
+=======
+              <span class="detail-value">₹{{ applicant.currentCTC.toLocaleString('en-IN') }}</span>
+>>>>>>> 4e635d36d1ff844de87da5a4ff9d6bee2bf72f6b
             </div>
 
             <div class="detail-row" *ngIf="applicant.expectedCTC">
               <span class="detail-label">Expected CTC:</span>
+<<<<<<< HEAD
               <span class="detail-value">?{{ applicant.expectedCTC.toLocaleString('en-IN') }}</span>
+=======
+              <span class="detail-value">₹{{ applicant.expectedCTC.toLocaleString('en-IN') }}</span>
+>>>>>>> 4e635d36d1ff844de87da5a4ff9d6bee2bf72f6b
             </div>
 
             <div class="detail-row">
@@ -613,7 +743,11 @@
               <span class="detail-label">Portfolio:</span>
               <span class="detail-value">
                 <a [href]="applicant.portfolioUrl" target="_blank" rel="noopener noreferrer">
+<<<<<<< HEAD
                   ?? View Portfolio
+=======
+                  🔗 View Portfolio
+>>>>>>> 4e635d36d1ff844de87da5a4ff9d6bee2bf72f6b
                 </a>
               </span>
             </div>
@@ -621,8 +755,13 @@
             <div class="detail-row" *ngIf="applicant.resume">
               <span class="detail-label">Resume:</span>
               <span class="detail-value">
+<<<<<<< HEAD
                 <a [href]="'https://opasbizz.in/api/uploads/' + applicant.resume" target="_blank" rel="noopener noreferrer">
                   ?? Download Resume
+=======
+                <a [href]="'http://localhost:8000/api/v1/uploads/' + applicant.resume" target="_blank" rel="noopener noreferrer">
+                  📄 Download Resume
+>>>>>>> 4e635d36d1ff844de87da5a4ff9d6bee2bf72f6b
                 </a>
               </span>
             </div>
@@ -644,4 +783,8 @@
   </div>
 </section>
 
+<<<<<<< HEAD
 </section>
+=======
+</section>
+>>>>>>> 4e635d36d1ff844de87da5a4ff9d6bee2bf72f6b

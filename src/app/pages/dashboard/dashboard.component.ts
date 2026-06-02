@@ -24,11 +24,19 @@ export class DashboardComponent {
     this.isSent = true;
     
     // Optional: You could send the data to a service here
+<<<<<<< HEAD
     // console.log('Form submitted:', {
     //   name: this.name,
     //   email: this.email,
     //   message: this.message
     // });
+=======
+    console.log('Form submitted:', {
+      name: this.name,
+      email: this.email,
+      message: this.message
+    });
+>>>>>>> 4e635d36d1ff844de87da5a4ff9d6bee2bf72f6b
     
     // Reset form after animation completes
     setTimeout(() => {
@@ -43,4 +51,7 @@ export class DashboardComponent {
     this.isSent = false;
   }
 }
+<<<<<<< HEAD
 
+=======
+>>>>>>> 4e635d36d1ff844de87da5a4ff9d6bee2bf72f6b

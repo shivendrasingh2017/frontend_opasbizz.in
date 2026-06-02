@@ -95,7 +95,11 @@ export class CertificateComponent implements OnInit {
   submitForm(): void {
     if (!this.isFormValid()) {
       alert('❌ Please fill out all required fields correctly.');
+<<<<<<< HEAD
       // console.log("value>>>>>>>>>", this.name,this.email,this.product,this.countryCode,this.mobile,
+=======
+      console.log("value>>>>>>>>>", this.name,this.email,this.product,this.countryCode,this.mobile,
+>>>>>>> 4e635d36d1ff844de87da5a4ff9d6bee2bf72f6b
       this.message,)
       return;
     }
@@ -113,9 +117,15 @@ export class CertificateComponent implements OnInit {
       userId: this.userId || null
     };
 
+<<<<<<< HEAD
     // console.log("🔁 Submitting inquiry >>>>>", inquiryPayload);
 
     this.http.post("https://opasbizz.in/api/userInquiry/inquirySave", inquiryPayload).subscribe({
+=======
+    console.log("🔁 Submitting inquiry >>>>>", inquiryPayload);
+
+    this.http.post("https://opasinfra.com/backend/userInquiry/inquirySave", inquiryPayload).subscribe({
+>>>>>>> 4e635d36d1ff844de87da5a4ff9d6bee2bf72f6b
       next: (res: any) => {
         this.isSent = true;
         alert('✅ Thank you for contacting us! We’ll get back to you shortly.');
@@ -137,5 +147,8 @@ export class CertificateComponent implements OnInit {
     this.isSent = false;
   }
 }
+<<<<<<< HEAD
 
 
+=======
+>>>>>>> 4e635d36d1ff844de87da5a4ff9d6bee2bf72f6b

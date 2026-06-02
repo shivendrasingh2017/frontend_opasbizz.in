@@ -60,9 +60,16 @@ app.get('**', (req, res, next) => {
 if (isMainModule(import.meta.url)) {
   const port = process.env['PORT'] || 4000;
   app.listen(port, () => {
+<<<<<<< HEAD
     // console.log(`Node Express server listening on http://localhost:${port}`);
+=======
+    console.log(`Node Express server listening on http://localhost:${port}`);
+>>>>>>> 4e635d36d1ff844de87da5a4ff9d6bee2bf72f6b
   });
 }
 
 export default app;
+<<<<<<< HEAD
 
+=======
+>>>>>>> 4e635d36d1ff844de87da5a4ff9d6bee2bf72f6b
