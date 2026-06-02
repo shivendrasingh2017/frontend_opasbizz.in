@@ -1,0 +1,1 @@
+import{Z as r,m as a}from"./chunk-TWTMPZNP.js";var o=class t{userDataSubject=new a;userData$=this.userDataSubject.asObservable();sendUserData(e){this.userDataSubject.next(e)}static \u0275fac=function(s){return new(s||t)};static \u0275prov=r({token:t,factory:t.\u0275fac,providedIn:"root"})};export{o as a};

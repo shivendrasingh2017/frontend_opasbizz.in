@@ -1,0 +1,1 @@
+{"ast":null,"code":"export class user {\n  email;\n  password;\n  constructor() {\n    this.email = \"\", this.password = \"\";\n  }\n}","map":null,"metadata":{},"sourceType":"module","externalDependencies":[]}

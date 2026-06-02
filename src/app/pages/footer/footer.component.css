@@ -1,0 +1,155 @@
+
+
+
+
+
+.footer {
+  background: repeating-linear-gradient(45deg, black, transparent 100px);
+  color: #fff;
+  font-family: 'Poppins', sans-serif;
+  padding: 2rem 1rem 1rem;
+  border: 5px solid #4f4c4b;
+
+  a {
+    text-decoration: none;
+    color: #ccc;
+    transition: all 0.3s ease;
+
+    &:hover {
+      color: #11e48c; 
+    }
+  }
+
+  .footer-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    
+  }
+
+  .footer-column {
+    flex: 1 1 220px;
+    margin: 1rem;
+    /* cursor: pointer; */
+    text-align: justify;
+
+    h4 {
+      color: #fff;
+      font-weight: 600;
+      font-size: 1rem;
+      margin-bottom: 1rem;
+      text-transform: uppercase;
+    }
+
+    p {
+      color: #aaa;
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+
+      li {
+        margin-bottom: 0.5rem;
+      }
+    }
+
+
+
+
+
+
+  }
+
+
+
+  .newsletter {
+    background: #ffc107;
+    color: #000;
+    padding: 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    border-radius: 4px;
+    margin-bottom: 2rem;
+
+    h5 {
+      font-size: 1rem;
+      font-weight: 600;
+      margin: 0;
+    }
+
+    input[type="email"] {
+      padding: 0.5rem 1rem;
+      border: none;
+      width: 250px;
+      border-radius: 3px;
+      margin-right: 0.5rem;
+    }
+
+    button {
+      background: #000;
+      color: #ffc107;
+      border: none;
+      padding: 0.5rem 1rem;
+      border-radius: 3px;
+      cursor: pointer;
+      font-weight: 500;
+
+      &:hover {
+        background: #111;
+      }
+    }
+  }
+
+   .social-icons {
+          display: flex;
+          gap: 2rem;
+
+         
+
+          a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: left;
+            width: 32px; 
+            height: 32px; 
+            background: #f8f6f6;
+            color: #0a0a0a;
+            border-radius: 50%;
+           
+
+            img {
+              width: 32px;
+              height: 32px;
+            }
+
+            &:hover {
+              background: #5ada27;
+              color: #fdfafa;
+              
+            }
+            i{
+              width: 100%;
+              height: 100%;
+              text-align: center;
+              padding-top: 28%;
+            }
+          }
+        }
+
+  .footer-bottom {
+   
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+    text-align: center;
+    border-top: 1px solid #333;
+    padding-top: 0.5rem;
+    font-size: 0.5 rem;
+    color: #f5f5f5;
+  }
+}

@@ -1,0 +1,27 @@
+<div [class.sent]="isSent">
+    <small>Enter message (optional) and click button "Send"</small>
+    <div class="wrapper centered">
+      <article class="letter">
+        <div class="side">
+          <h1>Contact us</h1>
+          <p>
+            <textarea placeholder="Your message" [(ngModel)]="message"></textarea>
+          </p>
+        </div>
+        <div class="side">
+          <p>
+            <input type="text" placeholder="Your name" [(ngModel)]="name" required>
+          </p>
+          <p>
+            <input type="email" placeholder="Your email" [(ngModel)]="email" required>
+          </p>
+          <p>
+            <button (click)="sendLetter()" [disabled]="!isFormValid()">Send</button>
+          </p>
+        </div>
+      </article>
+      <div class="envelope front"></div>
+      <div class="envelope back"></div>
+    </div>
+    <p class="result-message centered" [class.show]="isSent">Thank you for your message</p>
+  </div>

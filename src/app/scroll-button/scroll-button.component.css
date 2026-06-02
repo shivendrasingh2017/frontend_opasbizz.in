@@ -1,0 +1,23 @@
+.scroll-to-top {
+  position: fixed;
+  bottom: 40px;
+  left: 24px;
+  width: 60px;
+  height: 60px;
+  border: none;
+  border-radius: 50%;
+  background-color: #004a99;
+  color: white;
+  font-size: 20px;
+  cursor: pointer;
+  z-index: 1050;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+  transition: opacity 0.3s ease;
+}
+
+.scroll-to-top:hover {
+  background-color: #555;
+}

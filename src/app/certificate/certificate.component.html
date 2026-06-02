@@ -1,0 +1,174 @@
+<!-- about.component.html -->
+
+
+<div class="certificate-container">
+
+
+
+  <div class="content">
+
+    <div class="about-container">
+      <div class="video-card">
+        <div class="card-content">
+          <div class="company-info">
+            <h1>{{ companyDetails.name }}</h1>
+            <p><strong>Founded:</strong> {{ companyDetails.founded }}</p>
+            <p><strong>Employees:</strong> {{ companyDetails.employees }}</p>
+
+            <div class="mission-section">
+              <h2>Our Mission</h2>
+              <p>{{ companyDetails.mission }}</p>
+            </div>
+
+            <div class="values-section">
+              <h2>Our Values</h2>
+              <ul>
+                @for (value of companyDetails.values; track value) {
+                <li>{{ value }}</li>
+                }
+              </ul>
+            </div>
+          </div>
+
+          <div class="certificates-section">
+            <h2>Our Certifications</h2>
+            <div class="certificates-grid">
+              @for (cert of certificates; track cert.title) {
+              <div class="certificate">
+                <img [src]="cert.image" [alt]="cert.title">
+                <p>{{ cert.title }}</p>
+              </div>
+              }
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+    </div>
+
+
+
+
+
+
+
+
+
+    <!-- Card Content Overlay -->
+
+  </div>
+</div>
+
+
+
+
+
+
+<!-- Contact page -->
+<section class="obz-contact-wrapper" id="contact-us">
+  <div class="obz-contact-box">
+    <!-- Office Info & Map -->
+    <div class="obz-contact-info">
+      <h2>Visit Our Office</h2>
+      <p>📞 <strong>+1204512832</strong></p>
+      <p>📞 <strong>+1204512833</strong></p>
+      <p>📧 info&#64;opasbizz.in</p>
+      <p>
+        Office No. F09, 1st Floor, Anjuman House,<br />
+        23, C Block, Sector 63,<br />
+        Noida, Uttar Pradesh, 201301
+      </p>
+      <iframe class="obz-map" src="https://www.google.com/maps?q=28.616419549723012,77.38158578176393&z=15&output=embed"
+        allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+
+    <!-- Contact Form -->
+    <div class="obz-contact-form">
+      <form (ngSubmit)="submitForm()" #f="ngForm">
+        <input type="text" name="name" [(ngModel)]="name" placeholder="Full Name*" required />
+        <input type="email" name="email" [(ngModel)]="email" placeholder="Email*" required />
+        <input type="text" name="product" [(ngModel)]="product" placeholder="Product Name*" required />
+
+        <div class="obz-phone-group">
+          <select name="countryCode" [(ngModel)]="countryCode" required>
+            <option value="+91">India (+91)</option>
+            <option value="+1">USA (+1)</option>
+            <option value="+44">UK (+44)</option>
+            <option value="+971">UAE (+971)</option>
+            <option value="+61">Australia (+61)</option>
+            <option value="+1">Canada (+1)</option>
+            <option value="+49">Germany (+49)</option>
+            <option value="+33">France (+33)</option>
+            <option value="+81">Japan (+81)</option>
+            <option value="+86">China (+86)</option>
+            <option value="+7">Russia (+7)</option>
+            <option value="+55">Brazil (+55)</option>
+            <option value="+27">South Africa (+27)</option>
+            <option value="+52">Mexico (+52)</option>
+            <option value="+39">Italy (+39)</option>
+            <option value="+34">Spain (+34)</option>
+            <option value="+31">Netherlands (+31)</option>
+            <option value="+65">Singapore (+65)</option>
+            <option value="+60">Malaysia (+60)</option>
+            <option value="+92">Pakistan (+92)</option>
+            <option value="+880">Bangladesh (+880)</option>
+            <option value="+966">Saudi Arabia (+966)</option>
+            <option value="+62">Indonesia (+62)</option>
+            <option value="+66">Thailand (+66)</option>
+            <option value="+20">Egypt (+20)</option>
+            <option value="+234">Nigeria (+234)</option>
+            <option value="+84">Vietnam (+84)</option>
+            <option value="+90">Turkey (+90)</option>
+            <option value="+82">South Korea (+82)</option>
+            <option value="+54">Argentina (+54)</option>
+
+          </select>
+          <input type="tel" name="mobile" [(ngModel)]="mobile" placeholder="Mobile Number*" required
+            pattern="[0-9]{10}" />
+        </div>
+
+        <textarea name="message" [(ngModel)]="message" rows="4" placeholder="Your Message (optional)"></textarea>
+        <button type="submit">SEND MESSAGE ➜</button>
+      </form>
+    </div>
+  </div>
+</section>
+<!-- contect page END -->
+
+<!-- logo carousel -->
+
+<div class="partners-section"> <!-- Add this wrapper -->
+  <div class="containerLogo">
+    <div class="row justify-content-center align-items-center">
+
+      <div class="col-lg-12 col-12">
+        <h4 class="partners-section-title bg-white shadow-lg">Collaboration Partners</h4>
+      </div>
+
+      <!-- Main container for logos with custom spacing -->
+
+
+      <div class="col-lg-2 col-md-4 col-6">
+        <img src="/images/company_partner9.png" class="partners-image img-fluid">
+      </div>
+
+      <div class="col-lg-2 col-md-4 col-6">
+        <img src="/images/company_partner2.png" class="partners-image img-fluid">
+      </div>
+
+      <div class="col-lg-2 col-md-4 col-6">
+        <img src="/images/company_partners3.png" class="partners-image img-fluid">
+      </div>
+
+      <div class="col-lg-2 col-md-4 col-6">
+        <img src="/images/company_partner4.png" class="partners-image img-fluid">
+      </div>
+
+
+
+
+
+    </div>
+  </div>
+</div>

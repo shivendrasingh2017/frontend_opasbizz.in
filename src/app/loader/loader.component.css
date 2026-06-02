@@ -1,0 +1,33 @@
+.loader-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 22px;
+}
+.loader-dots {
+  display: flex;
+  gap: 10px;
+}
+.dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  opacity: 0.9;
+  animation: loader-bounce 0.8s ease-in-out infinite;
+}
+.dot1 { background: #ff4757; animation-delay: 0s; }
+.dot2 { background: #ffb142; animation-delay: 0.12s; }
+.dot3 { background: #2ed573; animation-delay: 0.24s; }
+.dot4 { background: #1e90ff; animation-delay: 0.36s; }
+.loader-text {
+  color: #2f3542;
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+@keyframes loader-bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}

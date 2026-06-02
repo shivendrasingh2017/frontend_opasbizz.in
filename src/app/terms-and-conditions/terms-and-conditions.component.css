@@ -1,0 +1,150 @@
+/* Main container */
+.policy-container {
+  max-width: 1100px;              /* Desktop width */
+  margin: 20px auto;              /* Centered with top-bottom margin */
+  padding: 24px 28px;             /* Inner padding */
+  background: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+  font-family: "Segoe UI", Arial, sans-serif;
+  line-height: 1.7;
+  color: #2c2c2c;
+  text-align: justify;            /* Same as terms-container */
+}
+
+/* Main heading */
+.policy-container h1 {
+  text-align: center;
+  font-size: 32px;
+  margin-bottom: 12px;
+  color: #0b3c5d;
+}
+
+/* Section headings */
+.policy-container h2 {
+  font-size: 21px;
+  margin-top: 28px;
+  margin-bottom: 8px;
+  color: #0b3c5d;
+  border-left: 4px solid #0b3c5d;
+  padding-left: 10px;
+}
+
+/* Paragraphs */
+.policy-container p {
+  font-size: 15.5px;
+  margin-bottom: 10px;
+}
+
+/* Lists */
+.policy-container ul, 
+.policy-container ol {
+  padding-left: 20px;
+  margin-top: 6px;
+}
+
+.policy-container li {
+  margin-bottom: 6px;
+  font-size: 15px;
+}
+
+/* Table */
+.policy-container table {
+  width: 100%;
+  margin-top: 14px;
+  border-collapse: collapse;
+  font-size: 14.5px;
+}
+
+.policy-container th,
+.policy-container td {
+  border: 1px solid #ccc;
+  padding: 10px;
+}
+
+.policy-container th {
+  background-color: #f3f6f9;
+  font-weight: 600;
+  text-align: left;
+}
+
+/* Links */
+.policy-container a {
+  color: #0b3c5d;
+  text-decoration: none;
+}
+
+.policy-container a:hover {
+  text-decoration: underline;
+}
+
+/* =====================
+   TABLET VIEW (<= 992px)
+   ===================== */
+@media (max-width: 992px) {
+  .policy-container {
+    max-width: 95%;
+    padding: 22px 22px;
+  }
+
+  .policy-container h1 {
+    font-size: 28px;
+  }
+
+  .policy-container h2 {
+    font-size: 20px;
+  }
+
+  .policy-container p,
+  .policy-container li {
+    font-size: 15px;
+  }
+}
+
+/* =====================
+   MOBILE VIEW (<= 600px)
+   ===================== */
+@media (max-width: 600px) {
+  .policy-container {
+    max-width: 100%;
+    margin: 12px 10px;
+    padding: 18px 16px;
+    border-radius: 6px;
+  }
+
+  .policy-container h1 {
+    font-size: 24px;
+  }
+
+  .policy-container h2 {
+    font-size: 18px;
+    margin-top: 22px;
+  }
+
+  .policy-container p,
+  .policy-container li {
+    font-size: 14.5px;
+  }
+
+  /* Make table mobile friendly */
+  .policy-container table,
+  .policy-container thead,
+  .policy-container tbody,
+  .policy-container th,
+  .policy-container td,
+  .policy-container tr {
+    display: block;
+  }
+
+  .policy-container tr {
+    margin-bottom: 12px;
+  }
+
+  .policy-container th {
+    background: #e9eef3;
+  }
+
+  .policy-container td {
+    padding-left: 10px;
+  }
+}

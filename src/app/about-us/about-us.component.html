@@ -1,0 +1,371 @@
+<!-- ╔══════════════════════════════════════════════════╗ -->
+<!-- ║    OPAS BIZZ PVT LTD — ABOUT PAGE              ║ -->
+<!-- ║    Angular 19 — uses @for / @if (no *ngFor)    ║ -->
+<!-- ╚══════════════════════════════════════════════════╝ -->
+
+<div class="about-page">
+
+  <!-- ══════════ HERO ══════════ -->
+  <section class="hero">
+    <div class="hero-bg">
+      <div class="hero-orb orb-1"></div>
+      <div class="hero-orb orb-2"></div>
+      <div class="hero-orb orb-3"></div>
+      <div class="hero-grid-lines"></div>
+    </div>
+
+    <div class="hero-inner">
+      <div class="hero-logo-wrap aos">
+        <!-- <img src="/new_logo/new_logo.webp" alt="Opas Bizz Logo" class="hero-logo" /> -->
+        <img src="/new_logo/trans_com_logo.svg" alt="Opas Bizz Logo" class="hero-logo" />
+      </div>
+
+      <div class="hero-text aos" style="animation-delay:0.15s">
+        <div class="hero-badge">
+          <span class="dot"></span>
+          <span> Noida, Uttar Pradesh · Bulk Grain Trading</span>
+        </div>
+        <h1 class="hero-title">
+          India's Most Trusted<br>
+          <span class="gradient-text">Grain Trading</span> Partner
+        </h1>
+        <p class="hero-desc">
+          Opas Bizz Pvt. Ltd. connects farms to global markets — supplying premium bulk grains,
+          oilseeds, and pulses through <strong>domestic and international trade</strong> for over <strong>6+ years</strong>.
+        </p>
+        <div class="hero-actions">
+            
+          <a href="https://mail.google.com/mail/?view=cm&fs=1&to=info@opasbizz.com"  class="btn btn-primary">
+            <span>✉️</span> Email Us
+          </a>
+          <a href="tel:+9101204765577" class="btn btn-outline">
+            <span>📞</span> Call Now
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-wave">
+      <svg viewBox="0 0 1440 80" preserveAspectRatio="none">
+        <path d="M0,40 C360,80 1080,0 1440,40 L1440,80 L0,80 Z" fill="#f0f4ff"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- ══════════ STATS ══════════ -->
+  <section class="stats-section">
+    <div class="container">
+      <div class="stats-grid">
+        @for (s of stats; track s.label; let i = $index) {
+          <div class="stat-card aos" [style.animation-delay]="(i * 0.1) + 's'">
+            <div class="stat-icon">{{ s.icon }}</div>
+            <div class="stat-val">{{ s.value }}</div>
+            <div class="stat-lbl">{{ s.label }}</div>
+            <div class="stat-bar"></div>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ WHO WE ARE ══════════ -->
+  <section class="about-section">
+    <div class="container">
+      <div class="about-grid">
+
+        <div class="about-img-col aos">
+          <div class="img-stack">
+            <div class="img-frame main-frame">
+              <img src="assets/about/about_us6.jpeg" alt="Opas Bizz Grain Facility" />
+              <div class="img-shine"></div>
+            </div>
+            <div class="img-frame side-frame">
+              <img src="assets/about/about_us5.jpeg" alt="Grain Operations" />
+            </div>
+            <div class="floating-badge">
+              <span class="fb-num">6+</span>
+              <span class="fb-txt">Years of<br>Excellence</span>
+            </div>
+            <div class="cert-badge">
+              <span>✅</span>
+              <span>ISO Certified</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="about-text-col aos" style="animation-delay:0.2s">
+          <span class="chip">Who We Are</span> 
+          <h2 class="sec-title">Delivering Bulk Grains Across India & Global Markets</h2>
+          <div class="about-paras">
+            <p>
+              <strong>Opas Bizz Pvt. Ltd.</strong> is a premier bulk grain trading company
+              headquartered in Noida, Uttar Pradesh. With over <strong>6 years of dedicated
+              experience</strong>, we operate across both <strong>domestic and international
+              markets</strong> — serving as a trusted bridge between agricultural producers
+              and buyers worldwide.
+            </p>
+            <p>
+              <strong>Domestically</strong>, our pan-India sourcing network spans the key
+              agricultural belts of Punjab, Haryana, Madhya Pradesh, Rajasthan, and Uttar
+              Pradesh. We supply food grains, oilseeds, and pulses to food processors,
+              retailers, and distributors across the country with speed and reliability.
+            </p>
+            <p>
+              <strong>Internationally</strong>, we export premium quality certified grain
+              commodities to buyers in the Middle East, Southeast Asia, Africa, and Europe —
+              meeting global food safety and phytosanitary standards with every shipment.
+            </p>
+            <p>
+              From small enterprises to large multinational corporations, our clients trust
+              us for consistent quality, competitive pricing, and on-time delivery — every
+              single time.
+            </p>
+          </div>
+          <div class="about-tags">
+            <span>🏭 Pan-India Network</span>
+            <span>🌍 Global Exports</span>
+            <span>🧪 Quality Certified</span>
+            <span>🚛 Fast Logistics</span>
+            <span>✈️ International Trade</span>
+            <span>💼 B2B Focused</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ DOMESTIC + INTERNATIONAL ══════════ -->
+  <section class="reach-section">
+    <div class="container">
+      <div class="reach-grid">
+        <div class="reach-card domestic aos">
+          <div class="reach-icon">🇮🇳</div>
+          <h3>Domestic Trade</h3>
+          <p>Serving buyers and sellers across all major Indian states with a robust
+          pan-India logistics network. Key sourcing belts include Punjab, Haryana, MP,
+          Rajasthan, and Uttar Pradesh.</p>
+          <ul class="reach-list">
+            <li>Food processors and FMCG companies</li>
+            <li>Wholesale distributors and retailers</li>
+            <li>Government procurement (FCI, NAFED)</li>
+            <li>Flour mills and oil extraction units</li>
+          </ul>
+          <div class="reach-tag">Pan-India Coverage</div>
+        </div>
+        <div class="reach-divider">
+          <span class="rd-line"></span>
+          <span class="rd-icon">🌐</span>
+          <span class="rd-line"></span>
+        </div>
+        <div class="reach-card international aos" style="animation-delay:0.2s">
+          <div class="reach-icon">✈️</div>
+          <h3>International Trade</h3>
+          <p>Exporting certified premium grain commodities to global buyers, meeting
+          international food safety, phytosanitary, and quality compliance standards
+          for seamless cross-border trade.</p>
+          <ul class="reach-list">
+            <li>Middle East — UAE, Saudi Arabia, Qatar</li>
+            <li>Southeast Asia — Malaysia, Indonesia</li>
+            <li>Africa — Kenya, Egypt, Nigeria</li>
+            <li>Europe and other global markets</li>
+          </ul>
+          <div class="reach-tag">15+ Countries</div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="grains-section">
+    <div class="grains-bg-decor"></div>
+    <div class="container">
+      <div class="sec-header aos">
+        <span class="chip chip-white">Our Commodities</span>
+        <h2 class="sec-title white">Grains We Trade</h2>
+        <p class="sec-sub">Wide range of agricultural commodities sourced directly from mandis &amp; farmers</p>
+      </div>
+      <div class="grains-grid">
+        @for (g of grains; track g.name; let i = $index) {
+          <div class="grain-card aos" [style.animation-delay]="(i * 0.07) + 's'">
+            <div class="grain-glow"></div>
+            <span class="grain-ico">{{ g.icon }}</span>
+            <span class="grain-name">{{ g.name }}</span>
+            <span class="grain-desc">{{ g.desc }}</span>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ VALUES ══════════ -->
+  <section class="values-section">
+    <div class="container">
+      <div class="sec-header aos">
+        <span class="chip">Our Foundation</span>
+        <h2 class="sec-title">What Drives Us</h2>
+      </div>
+      <div class="values-grid">
+        @for (v of values; track v.title; let i = $index) {
+          <div class="val-card aos" [style.animation-delay]="(i * 0.1) + 's'">
+            <div class="val-icon-wrap">
+              <span>{{ v.icon }}</span>
+            </div>
+            <h3>{{ v.title }}</h3>
+            <p>{{ v.desc }}</p>
+            <div class="val-line"></div>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ GALLERY ══════════ -->
+  <section class="gallery-section">
+    <div class="container">
+      <div class="sec-header aos">
+        <span class="chip">Inside Opas Bizz</span>
+        <h2 class="sec-title">Our Operations</h2>
+      </div>
+      <div class="gallery-grid aos">
+        <div class="g-item g-big">
+          <img src="assets/about/about_us5.jpeg" alt="Grain Warehouse" />
+          <div class="g-label">Grain Warehouse</div>
+        </div>
+        <div class="g-item">
+          <img src="assets/about/about_us3.jpeg" alt="Wagon Loading" />
+          <div class="g-label">Wagon Loading</div>
+        </div>
+        <div class="g-item">
+          <img src="assets/about/about_us4.jpeg" alt="Logistics Hub" />
+          <div class="g-label">Logistics Hub</div>
+        </div>
+        <div class="g-item">
+          <img src="assets/about/about_us2.png" alt="Our Team" />
+          <!-- <div class="g-label">Our Team</div> -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ CONTACT + MAP ══════════ -->
+  <section class="contact-section" id="contact">
+    <div class="container">
+      <div class="sec-header aos">
+        <span class="chip">Get In Touch</span>
+        <h2 class="sec-title">Visit Our Office</h2>
+        <p class="sec-sub">We're always happy to hear from you — reach us through any channel below</p>
+      </div>
+
+      <div class="contact-grid">
+
+        <!-- Details Card -->
+        <div class="details-card aos">
+          <div class="dc-header">
+            <img src="/new_logo/trans_com_logo.svg" alt="Opas Bizz" class="dc-logo" />
+            <div class="dc-brand">
+              <strong>OPAS BIZZ</strong>
+              <span>Pvt. Ltd.</span>
+            </div>
+          </div>
+
+          <div class="ci-row">
+            <div class="ci-icon">📍</div>
+            <div class="ci-body">
+              <div class="ci-label">Office Address</div>
+              <div class="ci-val">
+                Office No. F09, 1st Floor, Anjuman House,<br>
+                23, C Block, Sector 63, Noida,<br>
+                Uttar Pradesh – 201301
+              </div>
+            </div>
+          </div>
+
+          <div class="ci-row">
+            <div class="ci-icon">📞</div>
+            <div class="ci-body">
+              <div class="ci-label">Phone Numbers</div>
+              <a href="tel:+9101204765577" class="ci-link">+91 012 047 65577</a>
+              <!-- <a href="tel:+9101204765578" class="ci-link">+91 012 047 65578</a> -->
+            </div>
+          </div>
+
+          <div class="ci-row">
+            <div class="ci-icon">✉️</div>
+            <div class="ci-body">
+              <div class="ci-label">Email Address</div>
+              <a href="https://mail.google.com/mail/?view=cm&fs=1&to=info@opasbizz.com" class="ci-link">info&#64;opasbizz.in</a>
+            </div>
+          </div>
+
+          <div class="ci-row">
+            <div class="ci-icon">🌐</div>
+            <div class="ci-body">
+              <div class="ci-label">Website</div>
+              <a href="https://www.opasbizz.in" target="_blank" rel="noopener" class="ci-link">
+                www.opasbizz.in
+              </a>
+            </div>
+          </div>
+
+          <div class="dc-footer">
+            <span class="hours-dot"></span>
+            <span>Mon – Sat | 10:00 AM – 6:00 PM</span>
+          </div>
+        </div>
+
+        <!-- Map -->
+<div class="map-col aos" style="animation-delay:0.2s">
+  <div class="map-box">
+    <iframe
+      src="https://maps.google.com/maps?q=28.61652315056587,77.38152140834312(Opas%20Bizz%20Pvt%20Ltd)&z=17&output=embed"
+      width="100%"
+      height="100%"
+      style="border:0;"
+      allowfullscreen
+      loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade"
+      title="Opas Bizz Pvt Ltd Office Location">
+    </iframe>
+  </div>
+
+  <div class="map-footer">
+    <span class="mf-pin">📍</span>
+    <div>
+      <strong>Opas Bizz Pvt. Ltd.</strong>
+      <span>Office No. F09, Anjuman House, Sector 63, Noida – 201301</span>
+    </div>
+
+    <a href="https://www.google.com/maps?q=28.61652315056587,77.38152140834312"
+       target="_blank" rel="noopener" class="mf-btn">
+      Open in Maps ↗
+    </a>
+  </div>
+</div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ CTA ══════════ -->
+  <section class="cta-section aos">
+    <div class="cta-inner">
+      <!-- <div class="cta-logo">
+        <img src="/new_logo/trans_com_logo.svg" alt="Opas Bizz" />
+      </div> -->
+      <h2>Ready to Trade With Us?</h2>
+      <p>Get in touch for bulk grain inquiries, pricing &amp; long-term partnerships</p>
+      <div class="cta-btns">
+        <a href="https://mail.google.com/mail/?view=cm&fs=1&to=info@opasbizz.com" class="btn btn-primary">✉️ info&#64;opasbizz.in</a>
+        <a href="tel:+9101204765577"         class="btn btn-glass">📞 Call Now</a>
+        <!-- <a href="tel:+9101204765578"         class="btn btn-glass">📞 +91 012 047 65578</a> -->
+      </div>
+    </div>
+  </section>
+
+</div>
+
+
+
+
+
+
+

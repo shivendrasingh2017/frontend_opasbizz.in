@@ -1,0 +1,647 @@
+<section class="ob-careers">
+ 
+
+  <div class="marquee-track">
+    <div class="marquee-inner">
+      <span class="marquee-item">Join Our Team</span>
+      <span class="marquee-item">Remote Friendly</span>
+      <span class="marquee-item">Grow With Us</span>
+      <span class="marquee-item">Innovation First</span>
+      <span class="marquee-item">Work Flexibility</span>
+      <span class="marquee-item">Opas Bizz Pvt Ltd</span>
+      <span class="marquee-item">Build Something Great</span>
+      <span class="marquee-item">Join Our Team</span>
+      <span class="marquee-item">Remote Friendly</span>
+      <span class="marquee-item">Grow With Us</span>
+      <span class="marquee-item">Innovation First</span>
+      <span class="marquee-item">Work Flexibility</span>
+      <span class="marquee-item">Opas Bizz Pvt Ltd</span>
+      <span class="marquee-item">Build Something Great</span>
+    </div>
+  </div>
+
+  <section class="hero">
+    <div class="hero-bg-circle c1"></div>
+    <div class="hero-bg-circle c2"></div>
+    <div class="hero-inner">
+      <div class="hero-content">
+        <div class="hero-eyebrow">We're Hiring</div>
+        <h1 class="hero-title">
+          Join <span>Opas Bizz Pvt Ltd</span><br>
+          Build Your Career in<br>
+          Grains Trading
+        </h1>
+        <p class="hero-sub">
+          Opas Bizz Pvt Ltd is a leading grains trading company with over 6+ years of experience in international and domestic markets. We specialize in wheat, rice, maize, spices, daal, chana, and more. Join our dynamic team and be part of India's growing agricultural trade sector.
+        </p>
+        <button class="hero-cta" type="button" (click)="scrollToJobs()">
+          View Open Positions
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+
+      <div class="hero-stats">
+        <div class="stat-item">
+          <div class="stat-num">{{ allJobs.length }}<span>+</span></div>
+          <div class="stat-label">Open Roles</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">6<span>+</span></div>
+          <div class="stat-label">Years Experience</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">50<span>+</span></div>
+          <div class="stat-label">Team Members</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main id="jobs">
+    <div class="section-label">Open Positions</div>
+
+    <div class="admin-action-bar" *ngIf="isAdminMode" style="display:flex; justify-content:flex-end; margin-bottom:16px; gap:10px;">
+      <button class="filter-btn" type="button" (click)="openJobModal()">
+        ? Add Job
+      </button>
+    </div>
+
+    <form [formGroup]="filterForm" class="filter-bar" novalidate>
+      <button class="filter-btn" [class.active]="activeFilter === 'all'" type="button" (click)="setFilter('all')">All</button>
+      <!-- <button class="filter-btn" [class.active]="activeFilter === 'Engineering'" type="button" (click)="setFilter('Engineering')">Engineering</button> -->
+      <button class="filter-btn" [class.active]="activeFilter === 'Marketing'" type="button" (click)="setFilter('Marketing')">Marketing</button>
+      <button class="filter-btn" [class.active]="activeFilter === 'Design'" type="button" (click)="setFilter('Design')">Design</button>
+      <button class="filter-btn" [class.active]="activeFilter === 'Sales'" type="button" (click)="setFilter('Sales')">Sales</button>
+      <button class="filter-btn" [class.active]="activeFilter === 'Operations'" type="button" (click)="setFilter('Operations')">Operations</button>
+      <button class="filter-btn" [class.active]="activeFilter === 'Administration'" type="button" (click)="setFilter('administration')">Administration</button>
+
+      <div class="search-wrap">
+        <svg class="search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        <input class="search-input" type="text" formControlName="search" placeholder="Search roles..." />
+      </div>
+    </form>
+
+    <div class="jobs-grid">
+      <ng-container *ngIf="!loadingJobs && filteredJobs.length > 0; else noJobs">
+        <article class="job-card" *ngFor="let job of filteredJobs; let i = index; trackBy: trackByJobId" [class.active]="selectedJob?.id === job.id" [class.inactive]="!job.isActive && isAdminMode" [style.animationDelay]="(i * 0.06) + 's'" (click)="openDetail(job)">
+          <div class="job-card-top">
+            <div class="job-dept-icon">{{ job.department === 'Operations' ? '??' : job.department === 'Engineering' ? '??' : job.department === 'Marketing' ? '??' : job.department === 'Design' ? '??' : job.department === 'Sales' ? '??' : '??' }}</div>
+            <span class="job-badge" [ngClass]="{'badge-new': job.isActive && job.postedAt, 'badge-hot': job.jobType==='Full-Time', 'badge-remote': job.location.toLowerCase().includes('remote'), 'badge-inactive': !job.isActive && isAdminMode}">
+              {{ !job.isActive && isAdminMode ? 'Inactive' : job.jobType === 'Full-Time' ? 'Full-time' : job.jobType === 'Part-Time' ? 'Part-time' : job.jobType }}
+            </span>
+          </div>
+          <div>
+            <div class="job-title">{{ job.title }}</div>
+            <div class="job-dept">{{ job.department }} Department</div>
+          </div>
+          <div class="job-meta">
+            <span class="meta-pill">?? {{ job.location }}</span>
+            <span class="meta-pill">? {{ job.jobType }}</span>
+            <span class="meta-pill">?? {{ job.experience }}</span>
+            <span class="meta-pill" *ngIf="job.postedAt">?? {{ formatPostedAt(job.postedAt) }}</span>
+          </div>
+          <div class="job-card-footer">
+            <div class="job-salary">{{ job.salaryMin ? '' + job.salaryMin + '–' + job.salaryMax + ' LPA' : 'Compensation competitive' }}</div>
+            
+            <!-- Admin Actions -->
+            <div class="admin-actions" *ngIf="isAdminMode" (click)="$event.stopPropagation()">
+              <button class="admin-btn admin-btn-edit" type="button" (click)="editJob(job)" title="Edit Job">
+                ??
+              </button>
+              <button class="admin-btn admin-btn-duplicate" type="button" (click)="duplicateJob(job)" title="Duplicate Job">
+                ??
+              </button>
+              <button class="admin-btn admin-btn-toggle" type="button" (click)="toggleJobStatus(job)" 
+                      [title]="job.isActive ? 'Deactivate Job' : 'Activate Job'">
+                {{ job.isActive ? '??' : '??' }}
+              </button>
+              <button class="admin-btn admin-btn-delete" type="button" (click)="deactivateJob(job.id)" title="Deactivate Job">
+                ???
+              </button>
+              <button class="admin-btn admin-btn-applicants" type="button" (click)="viewApplicants(job)" title="View Applicants">
+                ?? {{ job.applicantCount || 0 }}
+              </button>
+            </div>
+            
+            <!-- Regular Apply Button -->
+            <button class="apply-btn" type="button" (click)="$event.stopPropagation(); openApply(job)" *ngIf="!isAdminMode">
+              Apply
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </button>
+          </div>
+        </article>
+      </ng-container>
+
+      <ng-template #noJobs>
+        <div class="no-results" *ngIf="!loadingJobs">
+          <div class="nr-icon">??</div>
+          <p>Koi job nahi mili "{{ filterForm.get('search')?.value || activeFilter }}" ke liye.<br/>Try a different search or filter.</p>
+        </div>
+      </ng-template>
+    </div>
+  </main>
+
+  <!-- Candidates List Section (Admin Only) -->
+  <section class="candidates-section" *ngIf="isAdminMode">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">All Candidates</h2>
+        <p class="section-subtitle">Manage all job applications and candidate statuses</p>
+      </div>
+
+      <div class="candidates-container">
+        <div *ngIf="loadingCandidates" class="loading-state">
+          <div class="loading-spinner"></div>
+          <p>Loading candidates...</p>
+        </div>
+
+        <div *ngIf="!loadingCandidates && allCandidates.length === 0" class="no-results">
+          <div class="nr-icon">??</div>
+          <p>No candidates found.</p>
+        </div>
+
+        <table *ngIf="!loadingCandidates && allCandidates.length > 0" class="candidates-table">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Mobile</th>
+              <th>Applied Post</th>
+              <th>Resume</th>
+              <th>Apply Date</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let candidate of allCandidates; trackBy: trackByApplicantId">
+              <td class="candidate-name">{{ candidate.name }}</td>
+              <td>{{ candidate.phone }}</td>
+              <td>{{ candidate.jobTitle || getJobTitleForCandidate(candidate.jobId) }}</td>
+              <td>
+                <button class="download-btn" *ngIf="candidate.resume" (click)="downloadResume(candidate)" title="Download Resume">
+                  ?? Download
+                </button>
+                <span class="no-resume" *ngIf="!candidate.resume">No Resume</span>
+              </td>
+              <td>{{ formatAppliedAt(candidate.appliedAt) }}</td>
+              <td>
+                <select class="status-select" [value]="candidate.status" (change)="updateApplicantStatus(candidate.id, $any($event.target).value)">
+                  <option value="Applied">Applied</option>
+                  <option value="Shortlisted">Shortlisted</option>
+                  <option value="Interview">Interview</option>
+                  <option value="Accepted">Accepted</option>
+                  <option value="Rejected">Rejected</option>
+                </select>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="job-detail-panel" *ngIf="selectedJob">
+    <div class="detail-card">
+      <div class="detail-header">
+        <div>
+          <div class="detail-title">{{ selectedJob.title }}</div>
+          <div class="detail-meta">
+            {{ selectedJob.department }} · {{ selectedJob.location }} · {{ selectedJob.jobType }}
+            <span *ngIf="selectedJob.postedAt">· {{ formatPostedAt(selectedJob.postedAt) }}</span>
+          </div>
+        </div>
+        <button class="detail-close" type="button" (click)="closeDetailModal()">Close</button>
+      </div>
+      <div class="detail-body">
+        <div class="detail-section">
+          <div class="detail-section-title">About the Role</div>
+          <p>{{ selectedJob.description }}</p>
+        </div>
+        <div class="detail-section" *ngIf="selectedJob.requirements.length">
+          <div class="detail-section-title">Requirements</div>
+          <div class="requirements-skills-block">
+            {{ getFormattedRequirements() }}
+          </div>
+        </div>
+        <div class="detail-section" *ngIf="selectedJob.skills.length">
+          <div class="detail-section-title">Skills</div>
+          <div class="requirements-skills-block">
+            {{ getFormattedSkills() }}
+          </div>
+        </div>
+        <button class="modal-apply-btn" type="button" (click)="openApply(selectedJob, $event)">
+          Apply for This Position ?
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section class="culture-section">
+    <div class="culture-inner">
+      <div class="section-label">Why Opas Bizz</div>
+      <h2 class="culture-title">
+        Culture That<br>
+        <span>Fuels</span> Growth.
+      </h2>
+      <div class="perks-grid">
+        <div class="perk-card" *ngFor="let perk of perks">
+          <span class="perk-icon">{{ perk.icon }}</span>
+          <div class="perk-title">{{ perk.title }}</div>
+          <div class="perk-desc">{{ perk.desc }}</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="future-section">
+    <div class="future-inner">
+      <div class="future-header">
+        <div class="section-label">Growth Vision</div>
+        <h2>Careers That <span>Build</span> the Future of Grain Trade</h2>
+        <p>We hire people who want to shape the future of agricultural trading with innovation, sustainability, and strong global partnerships.</p>
+      </div>
+      <div class="future-grid">
+        <div class="future-card">
+          <h3>Future-ready roles</h3>
+          <p>Work on cross-border grain sourcing, modern warehousing, and digitized logistics to transform the agricultural supply chain.</p>
+        </div>
+        <div class="future-card">
+          <h3>Innovation & impact</h3>
+          <p>Join teams that build better market access for farmers, improve product quality, and deliver consistent value to clients.</p>
+        </div>
+        <div class="future-card">
+          <h3>People-focused culture</h3>
+          <p>Grow in a place that invests in your learning, supports your career path, and encourages new ideas every day.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+ 
+
+  <div class="modal-backdrop" [class.open]="applyingFor !== null" (click)="closeApply($event)">
+    <div class="apply-modal" *ngIf="applyingFor" (click)="$event.stopPropagation()">
+      <div class="form-header">
+        <div>
+          <div class="form-header-title">Apply Now</div>
+          <div id="applyJobTitle" style="font-size:0.78rem;color:var(--mid);margin-top:3px;">{{ applyingFor.title }} — {{ applyingFor.department }}</div>
+        </div>
+        <button class="modal-close" type="button" (click)="closeApplyModal()">?</button>
+      </div>
+
+      <div class="form-body" *ngIf="submitState !== 'success'">
+        <form [formGroup]="applyForm" (ngSubmit)="submitApplication()">
+          <div class="form-row">
+            <div class="form-group" [class.invalid]="isInvalid('name')">
+              <label class="form-label">First Name *</label>
+              <input class="form-input" formControlName="name" type="text" placeholder="Rahul" />
+              <span class="field-error" *ngIf="isInvalid('name')">{{ getErrorMessage('name') }}</span>
+            </div>
+            <div class="form-group" [class.invalid]="isInvalid('email')">
+              <label class="form-label">Email Address *</label>
+              <input class="form-input" formControlName="email" type="email" placeholder="rahul@email.com" />
+              <span class="field-error" *ngIf="isInvalid('email')">{{ getErrorMessage('email') }}</span>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group" [class.invalid]="isInvalid('phone')">
+              <label class="form-label">Phone Number *</label>
+              <input 
+                class="form-input" 
+                formControlName="phone" 
+                type="tel" 
+                placeholder="9876543210" 
+                maxlength="10"
+                (input)="sanitizePhoneNumber($event)"
+              />
+              <span class="form-hint" style="font-size: 0.75rem; color: #666; margin-top: 4px; display: block;">10-digit Indian number (6-9 start, no symbols)</span>
+              <span class="field-error" *ngIf="isInvalid('phone')">{{ getErrorMessage('phone') }}</span>
+            </div>
+            <div class="form-group" [class.invalid]="isInvalid('experience')">
+              <label class="form-label">Years of Experience *</label>
+              <input class="form-input" formControlName="experience" type="number" placeholder="3" min="0" max="40" />
+              <span class="field-error" *ngIf="isInvalid('experience')">{{ getErrorMessage('experience') }}</span>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Current Location</label>
+              <input class="form-input" formControlName="currentCompany" type="text" placeholder="Delhi, India" />
+            </div>
+            <div class="form-group" [class.invalid]="isInvalid('noticePeriod')">
+              <label class="form-label">Notice Period *</label>
+              <select class="form-select" formControlName="noticePeriod">
+                <option value="">Select Notice Period</option>
+                <option value="Immediate">Immediate</option>
+                <option value="15 days">15 days</option>
+                <option value="30 days">30 days</option>
+                <option value="60 days">60 days</option>
+                <option value="90 days">90 days</option>
+              </select>
+              <span class="field-error" *ngIf="isInvalid('noticePeriod')">{{ getErrorMessage('noticePeriod') }}</span>
+            </div>
+          </div>
+
+          <div class="form-group" [class.invalid]="isInvalid('portfolioUrl')">
+            <label class="form-label">LinkedIn Profile</label>
+            <input class="form-input" formControlName="portfolioUrl" type="url" placeholder="https://linkedin.com/in/username" />
+            <span class="field-error" *ngIf="isInvalid('portfolioUrl')">{{ getErrorMessage('portfolioUrl') }}</span>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Current CTC (LPA)</label>
+              <input class="form-input" formControlName="currentCTC" type="number" placeholder="5.5" step="0.1" min="0" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Expected CTC (LPA)</label>
+              <input class="form-input" formControlName="expectedCTC" type="number" placeholder="7.5" step="0.1" min="0" />
+            </div>
+          </div>
+
+          <div class="form-group" [class.invalid]="isInvalid('coverLetter')">
+            <label class="form-label">Cover Letter / Why should we hire you?</label>
+            <textarea class="form-textarea" formControlName="coverLetter" placeholder="Tell us about yourself and why you're a great fit for this role..."></textarea>
+            <span class="field-error" *ngIf="isInvalid('coverLetter')">{{ getErrorMessage('coverLetter') }}</span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Upload Resume *</label>
+            <label class="file-upload" [class.file-upload--filled]="!!resumeFile">
+              <span class="file-upload-icon">??</span>
+              <p>
+                <span *ngIf="!resumeFile">Click to upload</span>
+                <span *ngIf="resumeFile">{{ resumeFile.name }}</span><br />
+                PDF, DOC, DOCX (Max 5MB)
+              </p>
+              <input type="file" accept=".pdf,.doc,.docx" (change)="onResumeSelect($event)" />
+            </label>
+            <span class="form-label" *ngIf="resumeError" style="color:#e02d3c; font-size:0.8rem;">{{ resumeError }}</span>
+          </div>
+
+          <button class="submit-btn" type="submit" [disabled]="submitState === 'submitting'">
+            {{ submitState === 'submitting' ? 'Submitting...' : 'Submit Application ?' }}
+          </button>
+        </form>
+      </div>
+
+      <div class="success-state" *ngIf="submitState === 'success'">
+        <div class="success-icon">?</div>
+        <div class="success-title">Application Submitted!</div>
+        <p class="success-msg">
+          Thank you for applying to <strong>{{ applyingFor.title }}</strong>.<br />
+          Our HR team will review your profile and get back to you within 5–7 business days.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Job Form -->
+  <section class="admin-job-form-panel" *ngIf="showJobModal">
+    <div class="admin-job-form-card">
+      <div class="admin-form-header">
+        <div>
+          <h3 class="modal-title">{{ editingJob ? 'Edit Job' : 'Add New Job' }}</h3>
+          <p class="modal-subtitle">Fill in details and save to update the job listing.</p>
+        </div>
+        <button class="modal-close" type="button" (click)="closeJobModal()">?</button>
+      </div>
+
+      <form [formGroup]="jobForm" (ngSubmit)="submitJobForm()" class="job-form" novalidate>
+        <div class="form-grid">
+          <!-- Basic Information -->
+        <div class="form-section">
+          <h4 class="section-title">Basic Information</h4>
+
+          <div class="form-group" [class.invalid]="isInvalid('title', 'job')">
+            <label class="form-label">Job Title *</label>
+            <input class="form-input" formControlName="title" type="text" placeholder="e.g., Senior Software Engineer" />
+            <span class="field-error" *ngIf="isInvalid('title', 'job')">{{ getJobFormErrorMessage('title') }}</span>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group" [class.invalid]="isInvalid('department', 'job')">
+              <label class="form-label">Department *</label>
+              <select class="form-input" formControlName="department">
+                <option value="">Select Department</option>
+                <option value="Administration">Administration</option>
+                <option value="Marketing">Marketing</option>
+                <option value="Sales">Sales</option>
+                <option value="Operations">Operations</option>
+                <option value="Design">Design</option>
+                <option value="Finance">Finance</option>
+                <option value="HR">HR</option>
+                <option value="Analytics">Analytics</option>
+              </select>
+              <span class="field-error" *ngIf="isInvalid('department', 'job')">{{ getJobFormErrorMessage('department') }}</span>
+            </div>
+
+            <div class="form-group" [class.invalid]="isInvalid('jobType', 'job')">
+              <label class="form-label">Job Type *</label>
+              <select class="form-input" formControlName="jobType">
+                <option value="Full-Time">Full-Time</option>
+                <option value="Part-Time">Part-Time</option>
+                <option value="Contract">Contract</option>
+                <option value="Internship">Internship</option>
+              </select>
+              <span class="field-error" *ngIf="isInvalid('jobType', 'job')">{{ getJobFormErrorMessage('jobType') }}</span>
+            </div>
+          </div>
+
+          <div class="form-group" [class.invalid]="isInvalid('location', 'job')">
+            <label class="form-label">Location *</label>
+            <input class="form-input" formControlName="location" type="text" placeholder="e.g., Delhi, India" />
+            <span class="field-error" *ngIf="isInvalid('location', 'job')">{{ getJobFormErrorMessage('location') }}</span>
+          </div>
+
+          <div class="form-group" [class.invalid]="isInvalid('experience', 'job')">
+            <label class="form-label">Experience Required *</label>
+            <input class="form-input" formControlName="experience" type="text" placeholder="e.g., 2–4 yrs" />
+            <span class="field-error" *ngIf="isInvalid('experience', 'job')">{{ getJobFormErrorMessage('experience') }}</span>
+          </div>
+        </div>
+
+        <!-- Compensation -->
+        <div class="form-section">
+          <h4 class="section-title">Compensation (Optional)</h4>
+
+          <div class="form-row">
+            <div class="form-group" [class.invalid]="isInvalid('salaryMin', 'job')">
+              <label class="form-label">Min Salary (LPA)</label>
+              <input class="form-input" formControlName="salaryMin" type="number" placeholder="5.0" step="0.1" min="0" />
+              <span class="field-error" *ngIf="isInvalid('salaryMin', 'job')">{{ getJobFormErrorMessage('salaryMin') }}</span>
+            </div>
+
+            <div class="form-group" [class.invalid]="isInvalid('salaryMax', 'job')">
+              <label class="form-label">Max Salary (LPA)</label>
+              <input class="form-input" formControlName="salaryMax" type="number" placeholder="10.0" step="0.1" min="0" />
+              <span class="field-error" *ngIf="isInvalid('salaryMax', 'job')">{{ getJobFormErrorMessage('salaryMax') }}</span>
+            </div>
+          </div>
+          <span class="field-error" *ngIf="jobForm.hasError('salaryRange')">{{ getJobFormErrorMessage('salaryMax') }}</span>
+        </div>
+
+        <!-- Job Details -->
+        <div class="form-section">
+          <h4 class="section-title">Job Details</h4>
+
+          <div class="form-group" [class.invalid]="isInvalid('description', 'job')">
+            <label class="form-label">Job Description *</label>
+            <textarea class="form-textarea" formControlName="description" rows="6"
+              placeholder="Describe the role, responsibilities, and what the candidate will be doing..."></textarea>
+            <span class="field-error" *ngIf="isInvalid('description', 'job')">{{ getJobFormErrorMessage('description') }}</span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Requirements (one per line)</label>
+            <textarea class="form-textarea" formControlName="requirements" rows="4"
+              placeholder="• 3+ years of experience in software development&#10;• Strong knowledge of JavaScript/TypeScript&#10;• Experience with Angular or React"></textarea>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Skills (one per line)</label>
+            <textarea class="form-textarea" formControlName="skills" rows="4"
+              placeholder="• JavaScript&#10;• TypeScript&#10;• Angular&#10;• Node.js"></textarea>
+          </div>
+        </div>
+
+        <!-- Settings -->
+        <div class="form-section">
+          <h4 class="section-title">Settings</h4>
+
+          <div class="form-group">
+            <label class="checkbox-label">
+              <input type="checkbox" formControlName="isActive" />
+              <span class="checkmark"></span>
+              Active Job (visible to regular users)
+            </label>
+            <small class="form-help">Uncheck to hide this job from regular users while keeping it in admin view</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn btn-secondary" type="button" (click)="closeJobModal()" [disabled]="jobFormSubmitting">
+          Cancel
+        </button>
+        <button class="btn btn-primary" type="submit" [disabled]="jobFormSubmitting || jobForm.invalid">
+          <span *ngIf="jobFormSubmitting">Saving...</span>
+          <span *ngIf="!jobFormSubmitting">{{ editingJob ? 'Update Job' : 'Create Job' }}</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- Applicants Modal -->
+<section class="modal-backdrop" *ngIf="showApplicantsModal" (click)="closeApplicantsModal()">
+  <div class="modal-content applicants-modal" (click)="$event.stopPropagation()">
+    <div class="modal-header">
+      <h3 class="modal-title">
+        ?? Applicants for "{{ viewingApplicantsFor?.title }}"
+        <span class="applicant-count">({{ applicants.length }})</span>
+      </h3>
+      <button class="modal-close" type="button" (click)="closeApplicantsModal()">?</button>
+    </div>
+
+    <div class="modal-body">
+      <div *ngIf="loadingApplicants" class="loading-state">
+        <div class="loading-spinner"></div>
+        <p>Loading applicants...</p>
+      </div>
+
+      <div *ngIf="!loadingApplicants && applicants.length === 0" class="empty-state">
+        <p>?? No applicants yet for this job.</p>
+      </div>
+
+      <div *ngIf="!loadingApplicants && applicants.length > 0" class="applicants-list">
+        <div class="applicant-card" *ngFor="let applicant of applicants; trackBy: trackByApplicantId">
+          <div class="applicant-header">
+            <div class="applicant-info">
+              <h4 class="applicant-name">{{ applicant.name }}</h4>
+              <p class="applicant-email">?? {{ applicant.email }}</p>
+              <p class="applicant-phone">?? {{ applicant.phone }}</p>
+            </div>
+            <div class="applicant-status">
+              <select
+                class="status-select"
+                [value]="applicant.status"
+                (change)="updateApplicantStatus(applicant.id, $any($event.target).value)"
+                [class]="getStatusBadgeClass(applicant.status)">
+                <option value="pending">? Pending</option>
+                <option value="reviewed">??? Reviewed</option>
+                <option value="shortlisted">? Shortlisted</option>
+                <option value="rejected">? Rejected</option>
+                <option value="hired">? Hired</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="applicant-details">
+            <div class="detail-row">
+              <span class="detail-label">Experience:</span>
+              <span class="detail-value">{{ applicant.experience }} years</span>
+            </div>
+
+            <div class="detail-row" *ngIf="applicant.currentCompany">
+              <span class="detail-label">Current Company:</span>
+              <span class="detail-value">{{ applicant.currentCompany }}</span>
+            </div>
+
+            <div class="detail-row">
+              <span class="detail-label">Notice Period:</span>
+              <span class="detail-value">{{ applicant.noticePeriod }}</span>
+            </div>
+
+            <div class="detail-row" *ngIf="applicant.currentCTC">
+              <span class="detail-label">Current CTC:</span>
+              <span class="detail-value">?{{ applicant.currentCTC.toLocaleString('en-IN') }}</span>
+            </div>
+
+            <div class="detail-row" *ngIf="applicant.expectedCTC">
+              <span class="detail-label">Expected CTC:</span>
+              <span class="detail-value">?{{ applicant.expectedCTC.toLocaleString('en-IN') }}</span>
+            </div>
+
+            <div class="detail-row">
+              <span class="detail-label">Applied On:</span>
+              <span class="detail-value">{{ formatAppliedAt(applicant.appliedAt) }}</span>
+            </div>
+
+            <div class="detail-row" *ngIf="applicant.portfolioUrl">
+              <span class="detail-label">Portfolio:</span>
+              <span class="detail-value">
+                <a [href]="applicant.portfolioUrl" target="_blank" rel="noopener noreferrer">
+                  ?? View Portfolio
+                </a>
+              </span>
+            </div>
+
+            <div class="detail-row" *ngIf="applicant.resume">
+              <span class="detail-label">Resume:</span>
+              <span class="detail-value">
+                <a [href]="'https://opasbizz.in/api/uploads/' + applicant.resume" target="_blank" rel="noopener noreferrer">
+                  ?? Download Resume
+                </a>
+              </span>
+            </div>
+          </div>
+
+          <div class="applicant-cover-letter" *ngIf="applicant.coverLetter">
+            <h5>Cover Letter:</h5>
+            <p class="cover-letter-text">{{ applicant.coverLetter }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-footer">
+      <button class="btn btn-secondary" type="button" (click)="closeApplicantsModal()">
+        Close
+      </button>
+    </div>
+  </div>
+</section>
+
+</section>

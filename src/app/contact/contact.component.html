@@ -1,0 +1,348 @@
+<!-- ================================================================
+     HERO BANNER SECTION
+     ================================================================ -->
+<section class="hero-banner" role="banner" aria-label="Contact Banner Section">
+  <div
+    class="hero-slide"
+    *ngFor="let image of slideImages; let i = index"
+    [class.active]="i === currentSlideIndex"
+  >
+    <picture>
+      <source [attr.srcset]="image" type="image/avif" />
+      <img
+        [src]="image"
+        [alt]="slideTitles[i]"
+        width="1600"
+        height="400"
+        [attr.loading]="i === 0 ? 'eager' : 'lazy'"
+        decoding="async"
+        class="slide-img"
+        (load)="onImageLoad($event)"
+      />
+    </picture>
+    <!-- <div class="overlay"></div> -->
+    <div class="content-wrapper" style="color: azure;">
+      <h1 style="color: azure;">Contact Us</h1>
+      <ul class="breadcrumb">
+        <li><a href="/">Home</a></li>
+        <li>Contact</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================
+     LOADING OVERLAY
+     ================================================================ -->
+<div class="loading-overlay" *ngIf="isLoading">
+  <div class="loader-wrapper">
+    <app-loader></app-loader>
+  </div>
+</div>
+
+<!-- ================================================================
+     MAIN CONTACT SECTION
+     ================================================================ -->
+<div class="contact-wrapper blog-theme" *ngIf="!isLoading" [@fadeInUp]>
+  
+  <!-- SECTION 1: OFFICE LOCATIONS CARDS -->
+  <section class="office-locations-section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Our Offices</h2>
+        <p>Select an office location to see details and map</p>
+      </div>
+
+      <div class="office-cards-grid">
+        <div
+          *ngFor="let office of offices"
+          class="office-card"
+          [class.active]="selectedOffice === office"
+          (click)="selectOffice(office)"
+          [@slideInLeft]
+        >
+          <div class="office-icon">
+            <mat-icon>business</mat-icon>
+          </div>
+          <h3>{{ office.name }}</h3>
+          <p class="office-location">{{ office.location }}</p>
+          <p class="office-gst"><strong>GST:</strong> {{ office.gst }}</p>
+          <p class="office-phone"><strong>Phone:</strong> {{ office.phone }}</p>
+          <button class="select-btn">
+            <span *ngIf="selectedOffice === office">✓ Selected</span>
+            <span *ngIf="selectedOffice !== office">Select</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: MAP & CONTACT INFO -->
+  <section class="map-contact-section">
+    <div class="container">
+      <div class="map-contact-grid">
+        <!-- MAP COLUMN -->
+        <div class="map-column" [@slideInLeft]>
+          <div class="map-card">
+            <div class="map-header">
+              <h3>{{ selectedOffice.name }}</h3>
+              <p class="map-location">📍 Opas Bizz Pvt. Ltd - {{ selectedOffice.location }}</p>
+            </div>
+            <div class="map-container">
+              <iframe
+                [src]="getMapEmbedUrl() | unsafe"
+                width="100%"
+                height="100%"
+                style="border: none; border-radius: 8px;"
+                allowfullscreen=""
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+              ></iframe>
+            </div>
+            <div class="map-info">
+              <div class="info-item">
+                <mat-icon>location_on</mat-icon>
+                <div>
+                  <strong>Address</strong>
+                  <p>{{ selectedOffice.address }}</p>
+                </div>
+              </div>
+              <div class="info-item">
+                <mat-icon>phone</mat-icon>
+                <div>
+                  <strong>Phone</strong>
+                  <p><a [href]="'tel:' + selectedOffice.phone">{{ selectedOffice.phone }}</a></p>
+                </div>
+              </div>
+              <div class="info-item">
+                <mat-icon>badge</mat-icon>
+                <div>
+                  <strong>GST No.</strong>
+                  <p>{{ selectedOffice.gst }}</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CONTACT FORM COLUMN -->
+        <div class="form-column" [@slideInRight]>
+          <div class="contact-form-card">
+            <div class="form-header">
+              <h3>Send Us a Message</h3>
+              <!-- <p>We'd love to hear from you. Get in touch with our team.</p> -->
+            </div>
+
+            <form (ngSubmit)="submitForm()" class="contact-form">
+              <!-- Name Field -->
+              <div class="form-group">
+                <label for="name">Full Name <span class="required">*</span></label>
+                <input
+                  id="name"
+                  type="text"
+                  name="name"
+                  [(ngModel)]="name"
+                  placeholder="Your full name"
+                  required
+                  class="form-control"
+                />
+              </div>
+
+              <!-- Email Field -->
+              <div class="form-group">
+                <label for="email">Email Address <span class="required">*</span></label>
+                <input
+                  id="email"
+                  type="email"
+                  name="email"
+                  [(ngModel)]="email"
+                  placeholder="your.email@example.com"
+                  required
+                  class="form-control"
+                />
+              </div>
+
+              <!-- Product Field -->
+              <div class="form-group">
+                <label for="product">Product Name <span class="required">*</span></label>
+                <input
+                  id="product"
+                  type="text"
+                  name="product"
+                  [(ngModel)]="product"
+                  placeholder="Product interested in"
+                  required
+                  class="form-control"
+                />
+              </div>
+
+              <!-- Phone Group -->
+              <div class="form-group">
+                <label for="mobile">Phone Number <span class="required">*</span></label>
+                <div class="phone-group">
+                  <select name="countryCode" [(ngModel)]="countryCode" class="country-code">
+                    <option value="+91">🇮🇳 +91</option>
+                    <option value="+1">🇺🇸 +1</option>
+                    <option value="+44">🇬🇧 +44</option>
+                    <option value="+971">🇦🇪 +971</option>
+                    <option value="+61">🇦🇺 +61</option>
+                    <option value="+1">🇨🇦 +1</option>
+                    <option value="+49">🇩🇪 +49</option>
+                    <option value="+33">🇫🇷 +33</option>
+                    <option value="+81">🇯🇵 +81</option>
+                    <option value="+86">🇨🇳 +86</option>
+                    <option value="+7">🇷🇺 +7</option>
+                    <option value="+55">🇧🇷 +55</option>
+                    <option value="+27">🇿🇦 +27</option>
+                    <option value="+52">🇲🇽 +52</option>
+                    <option value="+92">🇵🇰 +92</option>
+                    <option value="+880">🇧🇩 +880</option>
+                  </select>
+                  <input
+                    id="mobile"
+                    type="tel"
+                    name="mobile"
+                    [(ngModel)]="mobile"
+                    placeholder="10-digit number"
+                    required
+                    pattern="[0-9]{10}"
+                    class="form-control"
+                  />
+                </div>
+              </div>
+
+              <!-- Message Field -->
+              <div class="form-group">
+                <label for="message">Message <span class="optional">(Optional)</span></label>
+                <textarea
+                  id="message"
+                  name="message"
+                  [(ngModel)]="message"
+                  placeholder="Your message here..."
+                  rows="4"
+                  class="form-control"
+                ></textarea>
+              </div>
+
+              <!-- Submit Button -->
+              <button
+                type="submit"
+                class="submit-btn"
+                [disabled]="!isFormValid()"
+              >
+                <mat-icon>send</mat-icon>
+                Send Message
+              </button>
+
+              <p class="form-note">We'll get back to you as soon as possible.</p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: QUICK CONTACT INFO -->
+  <section class="quick-contact-section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Quick Contact Information</h2>
+        <p>Reach out to us through any of these channels</p>
+      </div>
+
+      <div class="quick-contact-grid">
+        <!-- Email -->
+        <div class="quick-contact-item">
+          <div class="contact-icon">
+            <mat-icon>email</mat-icon>
+          </div>
+          <h4>Email</h4>
+          <p>
+            <a [href]="'mailto:' + contactEmail">{{ contactEmail }}</a>
+          </p>
+        </div>
+
+        <!-- Primary Phone -->
+        <div class="quick-contact-item">
+          <div class="contact-icon">
+            <mat-icon>phone</mat-icon>
+          </div>
+          <h4>Direct Line</h4>
+          <p>
+            <a [href]="'tel:' + contactPhone">{{ contactPhone }}</a>
+          </p>
+        </div>
+
+        <!-- Support Phone -->
+        <div class="quick-contact-item">
+          <div class="contact-icon">
+            <mat-icon>headset_mic</mat-icon>
+          </div>
+          <h4>Support</h4>
+          <p>
+            <a [href]="'tel:' + callPhone1">{{ callPhone1 }}</a><br />
+            <!-- <a [href]="'tel:' + callPhone2">{{ callPhone2 }}</a> -->
+          </p>
+        </div>
+
+        <!-- Website -->
+        <div class="quick-contact-item">
+          <div class="contact-icon">
+            <mat-icon>language</mat-icon>
+          </div>
+          <h4>Website</h4>
+          <p>
+            <a [href]="websiteUrl1" target="_blank">{{ websiteUrl1 }}</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: BUSINESS HOURS -->
+  <!-- <section class="business-hours-section">
+    <div class="container">
+      <div class="business-hours-card">
+        <div class="hours-content">
+          <h3>Business Hours</h3>
+          <div class="hours-grid">
+            <div class="hour-item">
+              <strong>Monday - Friday</strong>
+              <p>10:00 AM - 6:00 PM</p>
+            </div>
+            <div class="hour-item">
+              <strong>Saturday</strong>
+              <p>10:00 AM - 2:00 PM</p>
+            </div>
+            <div class="hour-item">
+              <strong>Sunday</strong>
+              <p>10:00 AM - 2:00 PM</p>
+            </div>
+          </div>
+        </div>
+        <div class="hours-icon">
+          <mat-icon>schedule</mat-icon>
+        </div>
+      </div>
+    </div>
+  </section> -->
+
+</div>
+
+<!-- ================================================================
+     PARTNERS/CLIENTS SECTION
+     ================================================================ -->
+<!-- <section class="partners-section">
+  <div class="container">
+    <div class="section-header">
+      <h2>Our Partners</h2>
+      <p>Trusted by leading organizations</p>
+    </div>
+    <div class="partners-grid">
+      <img src="/images/company_partner9.png" alt="Partner 1" class="partner-logo" />
+      <img src="/images/company_partner2.png" alt="Partner 2" class="partner-logo" />
+      <img src="/images/company_partners3.png" alt="Partner 3" class="partner-logo" />
+      <img src="/images/company_partner4.png" alt="Partner 4" class="partner-logo" />
+    </div>
+  </div>
+</section> -->

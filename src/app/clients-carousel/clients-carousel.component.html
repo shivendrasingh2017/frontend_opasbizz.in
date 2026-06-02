@@ -1,0 +1,136 @@
+<!-- Our Clients Section -->
+<section class="clients-section">
+  <div class="section-header">
+    <span class="section-tag">Trusted Partners</span>
+    <h2 class="section-title">Our <span class="highlight">Clients</span></h2>
+    <p class="section-subtitle">
+      Powering growth for industry leaders across the globe
+    </p>
+  </div>
+
+  <!-- Carousel Wrapper with fade edges -->
+  <div class="carousel-wrapper">
+    <!-- Left fade -->
+    <div class="fade-left"></div>
+
+    <!-- Scrolling Track -->
+    <div class="carousel-track">
+      <div class="logos-strip">
+        @for (client of doubledClients; track $index) {
+          <div class="logo-card" [style.--accent]="client.color">
+            <div class="logo-inner">
+             <!-- ✅ Real Image Logo (jab image property ho) -->
+              @if (client.image) {
+                <div class="logo-img-wrap">
+                  <img
+                    [src]="client.image"
+                    [alt]="client.name + ' logo'"
+                    class="logo-img"
+                  />
+                </div>
+              }
+              <span class="logo-name">{{ client.name }}</span>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+
+    <!-- Right fade -->
+    <div class="fade-right"></div>
+  </div>
+
+  <!-- Stats Row -->
+  <div class="stats-row">
+    <div class="stat-item">
+      <span class="stat-number">100+</span>
+      <span class="stat-label">Trusted Clients</span>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat-item">
+      <span class="stat-number">100%</span>
+      <span class="stat-label">Satisfaction Rate</span>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat-item">
+      <span class="stat-number">6+</span>
+      <span class="stat-label">Years Experience</span>
+    </div>
+  </div>
+</section>
+
+<!-- AWARD SECTION -->
+
+
+
+
+<!-- ═══════════════════════════════════════
+     SECTION 2 — Awards & Recognition
+═══════════════════════════════════════ -->
+<section class="awards-section">
+
+  <!-- Decorative top border line -->
+  <div class="awards-top-line"></div>
+
+  <div class="section-header">
+    <span class="section-tag awards-tag">Recognition</span>
+    <h2 class="section-title">
+      Awards &amp; <span class="highlight gold">Honours</span>
+    </h2>
+    <p class="section-subtitle">
+      Recognized by India's most prestigious organizations for our commitment to excellence
+    </p>
+  </div>
+
+  <!-- Trophy Icon Row -->
+  <div class="trophy-strip">
+    <span class="trophy-icon">🏆</span>
+    <div class="trophy-line"></div>
+    <span class="trophy-icon">🥇</span>
+    <div class="trophy-line"></div>
+    <span class="trophy-icon">🎖️</span>
+  </div>
+
+  <!-- Awards Cards Grid -->
+  <div class="awards-grid">
+    @for (awarder of awarders; track $index) {
+      <div class="award-card" [style.--card-accent]="awarder.color">
+
+        <!-- Glow top border -->
+        <div class="card-glow-bar" [style.background]="awarder.color"></div>
+
+        <!-- Year Badge -->
+        <div class="year-badge" [style.color]="awarder.color" [style.border-color]="awarder.color">
+          {{ awarder.year }}
+        </div>
+
+        <!-- Organization Logo -->
+        <div class="org-logo-wrap">
+          <img
+            [src]="awarder.image"
+            [alt]="awarder.organization + ' logo'"
+            class="org-logo-img"
+          />
+        </div>
+
+        <!-- Award Info -->
+        <div class="award-info">
+          <h3 class="award-title">{{ awarder.award }}</h3>
+          <p class="award-org">{{ awarder.organization }}</p>
+        </div>
+
+        <!-- Hover shimmer overlay -->
+        <div class="card-shimmer"></div>
+
+      </div>
+    }
+  </div>
+
+  <!-- Bottom tagline -->
+  <div class="awards-footer">
+    <span class="awards-footer-text">
+      🌟 &nbsp; Delivering excellence, earning trust — year after year
+    </span>
+  </div>
+
+</section>

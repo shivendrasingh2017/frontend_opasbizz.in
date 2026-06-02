@@ -1,0 +1,639 @@
+<div class="intro">
+  <div class="intro-slideshow">
+
+    <img *ngFor="let image of bannerImages; let i = index" [ngSrc]="image" [attr.loading]="i === 0 ? 'eager' : 'lazy'"
+      width="1600" height="600" alt="Banner Image" [priority]="i === 0" />
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════
+     TICKER
+══════════════════════════════════════════════════════ -->
+<div class="home-ticker">
+  <!-- <span class="ht-label">LIVE</span> -->
+  <div class="ht-track">
+    <span>🌾 Bulk Wheat — Domestic &amp; Export</span><span class="sep">·</span>
+    <span>🍚 Basmati &amp; Non-Basmati Rice</span><span class="sep">·</span>
+    <span>🌽 Yellow Maize — Africa Corridor</span><span class="sep">·</span>
+    <span>🌱 Soybean &amp; Pulses — Pan-India</span><span class="sep">·</span>
+    <span>🌰 Gram (Chana) — Wholesale Pricing Active</span><span class="sep">·</span>
+    <span>🌶️🟡 Spices (Turmeric, Chilli, etc.)</span><span class="sep">·</span>
+    <span>🧊 Sugar (Crystal)</span><span class="sep">·</span>
+    <span>🍯 Jaggery (Gur)</span>
+  </div>
+</div>
+
+
+
+
+<div class="textContainer">
+  <div>
+    <h4>Welcome to Opas Bizz Pvt. Ltd.</h4>
+    <div class="textContent">
+      <p>Opas Bizz Pvt. Ltd. is the reputed Manufacturer, Exporter and Supplier of Food Grains from India. The variety
+        of
+        grains that we bring forth is inclusive of basmati rice, non basmati rice, maida flour, semolina, wheat flour,
+        wheat seeds, and yellow maize. Processed as per the well-defined industry norms & standards, our food grains are
+        high on counts of purity, nutritional value, taste and shelf life. Hence, they are extensively demanded all
+        across the world. Our wide & loyal client base from all across the world speaks volumes about our client-focused
+        approach and quality-centeredness.</p>
+    </div>
+  </div>
+  <div class="textContent1">
+    <div>
+      <h4 style="font-size: 100px;"><i class="bi bi-gear-wide-connected"></i></h4>
+      <h4>Overview</h4>
+      <div>
+        <p>Using the finest Manufacturing facilities "SRRU" manufactures quality basmati rice, Foods...</p>
+      </div>
+
+    </div>
+    <div>
+      <h4 style="font-size: 100px;"><i class="bi bi-shield-slash-fill"></i></h4>
+      <h4>Quality Policy</h4>
+      <div>
+        <p>SRRU is synonymous with the trust and reliability inherent in the word Quality. Quality is ingrained in
+          the...</p>
+      </div>
+
+    </div>
+    <div>
+      <h4 style="font-size: 100px;"><i class="bi bi-buildings-fill"></i></h4>
+      <h4>Manufacturing facility</h4>
+      <div>
+        <p>We never rest on our laurels, our passion for excellence driven us to continuously improve practices so
+          that... </p>
+      </div>
+
+    </div>
+    <div>
+      <h4 style="font-size: 100px;"><i class="bi bi-reception-4"></i></h4>
+      <h4>our network </h4>
+      <div>
+        <p>We have an extensive distribution network, reaching out to millions of retail outlets, super distributors ...
+        </p>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+<div>
+  <!-- Trigger the modal with a button -->
+  <button type="button" style="width: 100%;" class="btn btn-success btn-lg btn-block" (click)="openModal()"
+    [hidden]="hideButton">Add New Product </button>
+</div>
+
+
+<div class="card-container">
+  <div class="card" *ngFor="let item of images">
+    <div class="card-content">
+      <img style="height: 210px; width: 250px;" [src]="'https://opasbizz.in/api/uploads/' + item.image" loading="lazy"
+        (load)="onImageLoad1(item)" (error)="onImageError($event)" [class.loaded]="item.loaded" />
+
+      <div style="cursor: pointer; " (click)="goToProduct(item)">
+        <h3 style="cursor: pointer;">{{ item.productName }}</h3>
+        <p><span style="color: red;">*</span> Price: <span style="color: rgb(238, 8, 8); ">${{ item.price }}</span>
+          /Kilogram</p>
+
+      </div>
+
+      <!-- Buttons for Edit and Delete -->
+
+      <button class="btn btn-success" style="left: 20px;" (click)="openEditModal(item)"
+        [hidden]="hideButton">Edit</button>
+      <button style="right: 20px" (click)="deleteData(item._id)" [hidden]="hideButton">Delete</button>
+    </div>
+  </div>
+</div>
+
+<!-- Bootstrap Modal for Editing -->
+<div class="modal fade" id="editModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-lg custom-modal-width">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h4 class="modal-title">Edit Product:</h4>
+      </div>
+      <div class="modal-body">
+        <form [formGroup]="editForm" (ngSubmit)="onEditSubmit()">
+          <div class="form-group">
+            <label for="name"> <span style="color: red;">*</span>Product Name</label>
+            <input type="text" id="productNameEdit" formControlName="productNameEdit" class="form-control" />
+          </div>
+          <!--  -->
+          <div class="form-group">
+            <label for="categoryEdit"> <span style="color: red;">*</span>Category</label>
+            <select id="categoryEdit" formControlName="categoryEdit" class="form-control"
+              (change)="onCategoryEditChange($event)">
+              <option value="">-- Select Category --</option>
+              <option *ngFor="let category of categoriesEdit" [value]="category">{{ category }}</option>
+            </select>
+          </div>
+
+          <div class="form-group ">
+            <label for="subcategoryEdit"> <span style="color: red;">*</span>Subcategory</label>
+            <select id="subcategoryEdit" formControlName="subcategoryEdit" class="form-control ">
+              <option value="">-- Select Subcategory --</option>
+              <option *ngFor="let sub of filteredEditSubcategories" [value]="sub">{{ sub }}</option>
+            </select>
+          </div>
+
+
+
+
+          <div class="form-group">
+            <label for="name"> <span style="color: red;">*</span>Price (in $)</label>
+            <input type="number" id="priceEdit" formControlName="priceEdit" class="form-control" />
+          </div>
+          <div class="form-group">
+            <label for="name"> <span style="color: red;">*</span>Business Type</label>
+            <input type="text" id="businessTypeEdit" formControlName="businessTypeEdit" class="form-control" />
+          </div>
+          <div class="form-group">
+            <label for="certification"> <span style="color: red;">*</span>Certification</label>
+            <input type="text" id="certificationEdit" formControlName="certificationEdit" class="form-control" />
+          </div>
+          <div class="form-group">
+            <label for="cultivationType"> <span style="color: red;">*</span>Cultivation Type</label>
+            <input type="text" id="cultivationTypeEdit" formControlName="cultivationTypeEdit" class="form-control" />
+          </div>
+          <div class="form-group">
+            <label for="shelfLife"> <span style="color: red;">*</span>Shelf Life</label>
+            <input type="text" id="shelfLifeEdit" formControlName="shelfLifeEdit" class="form-control" />
+          </div>
+          <div class="form-group">
+            <label for="feature"> <span style="color: red;">*</span>Feature</label>
+            <input type="text" id="featureEdit" formControlName="featureEdit" class="form-control" />
+          </div>
+          <div class="form-group">
+            <label for="moisture"> <span style="color: red;">*</span>Moisture</label>
+            <input type="text" id="moistureEdit" formControlName="moistureEdit" class="form-control" />
+          </div>
+          <div class="form-group">
+            <label for="size"> <span style="color: red;">*</span>Size</label>
+            <input type="text" id="sizeEdit" formControlName="sizeEdit" class="form-control" />
+          </div>
+          <div class="form-group">
+            <label for="broken"> <span style="color: red;">*</span>Broken</label>
+            <input type="text" id="brokenEdit" formControlName="brokenEdit" class="form-control" />
+          </div>
+          <div class="form-group">
+            <label for="location"> <span style="color: red;">*</span>Location</label>
+            <input type="text" id="locationEdit" formControlName="locationEdit" class="form-control" />
+          </div>
+          <div class="form-group">
+            <label for="packagingType"> <span style="color: red;">*</span>Packaging Type</label>
+            <input type="text" id="packagingTypeEdit" formControlName="packagingTypeEdit" class="form-control" />
+          </div>
+          <div class="form-group">
+            <label for="packSize"> <span style="color: red;">*</span>Pack Size</label>
+            <input type="text" id="packSizeEdit" formControlName="packSizeEdit" class="form-control" />
+          </div>
+
+          <div class="form-group">
+            <label for="editColor">Color</label>
+            <input type="text" id="editColorEdit" formControlName="colorEdit" class="form-control" required />
+          </div>
+
+          <div class="form-group">
+            <label for="editImage">Choose Image</label>
+            <input type="file" id="editImage" (change)="onFileSelected($event)" class="form-control" />
+          </div>
+          <br>
+
+          <button type="submit" class="btn btn-primary" [disabled]="editForm.invalid">
+            Update
+          </button>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-default" (click)="closeEditModal()">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+<!-- Bootstrap Modal -->
+<div class="modal fade" id="myModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-lg custom-modal-width">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h4 class="modal-title">Add Product:</h4>
+        <!-- <button type="button" class="close" (click)="closeModal()">&times;</button> -->
+      </div>
+      <div class="modal-body">
+        <form [formGroup]="uploadForm" (ngSubmit)="onSubmit()">
+          <div class="form-group">
+            <label for="name"> <span style="color: red;">*</span>Product Name</label>
+            <input type="text" id="productName" formControlName="productName" class="form-control" />
+          </div>
+          <!--  -->
+          <!-- Category Dropdown -->
+          <div class="form-group">
+            <label for="category"><span style="color: red;">*</span>Category</label>
+            <select id="category" class="form-control" formControlName="category" (change)="onCategoryChange($event)">
+              <option value="">-- Select Category --</option>
+              <option *ngFor="let cat of categories" [value]="cat">{{ cat }}</option>
+            </select>
+          </div>
+
+          <!-- Subcategory Dropdown -->
+          <div class="form-group " *ngIf="subcategories.length > 0">
+            <label for="subcategory"><span style="color: red;">*</span>Subcategory</label>
+            <select id="subcategory" class="form-control " formControlName="subcategory">
+              <option value="">-- Select Subcategory --</option>
+              <option *ngFor="let sub of subcategories" [value]="sub">{{ sub }}</option>
+            </select>
+          </div>
+
+
+
+          <div class="form-group">
+            <label for="name"> <span style="color: red;">*</span>Price (in $)</label>
+            <input type="number" id="price" formControlName="price" class="form-control" />
+          </div>
+          <div class="form-group">
+            <label for="name"> <span style="color: red;">*</span>Business Type</label>
+            <input type="text" id="businessType" formControlName="businessType" class="form-control" />
+          </div>
+          <div class="form-group">
+            <label for="certification"> <span style="color: red;">*</span>Certification</label>
+            <input type="text" id="certification" formControlName="certification" class="form-control" />
+          </div>
+          <div class="form-group">
+            <label for="cultivationType"> <span style="color: red;">*</span>Cultivation Type</label>
+            <input type="text" id="cultivationType" formControlName="cultivationType" class="form-control" />
+          </div>
+          <div class="form-group">
+            <label for="shelfLife"> <span style="color: red;">*</span>Shelf Life</label>
+            <input type="text" id="shelfLife" formControlName="shelfLife" class="form-control" />
+          </div>
+          <div class="form-group">
+            <label for="feature"> <span style="color: red;">*</span>Feature</label>
+            <input type="text" id="feature" formControlName="feature" class="form-control" />
+          </div>
+          <div class="form-group">
+            <label for="moisture"> <span style="color: red;">*</span>Moisture</label>
+            <input type="text" id="moisture" formControlName="moisture" class="form-control" />
+          </div>
+          <div class="form-group">
+            <label for="size"> <span style="color: red;">*</span>Size</label>
+            <input type="text" id="size" formControlName="size" class="form-control" />
+          </div>
+          <div class="form-group">
+            <label for="broken"> <span style="color: red;">*</span>Broken</label>
+            <input type="text" id="broken" formControlName="broken" class="form-control" />
+          </div>
+          <div class="form-group">
+            <label for="location"> <span style="color: red;">*</span>Location</label>
+            <input type="text" id="location" formControlName="location" class="form-control" />
+          </div>
+          <div class="form-group">
+            <label for="packagingType"> <span style="color: red;">*</span>Packaging Type</label>
+            <input type="text" id="packagingType" formControlName="packagingType" class="form-control" />
+          </div>
+          <div class="form-group">
+            <label for="packSize"> <span style="color: red;">*</span>Pack Size</label>
+            <input type="text" id="packSize" formControlName="packSize" class="form-control" />
+          </div>
+
+
+          <!-- <div class="form-group">
+            <label for=""> <span style="color: red;">*</span>Pack Size</label>
+            <input type="text" id="packSize" formControlName="packSize" class="form-control" required />
+          </div> -->
+
+
+
+
+
+          <!--  -->
+          <div class="form-group">
+            <label for="color">Color</label>
+            <input type="text" id="color" formControlName="color" class="form-control" />
+          </div>
+
+          <div class="form-group">
+            <label for="image">Choose Image</label>
+            <input type="file" id="image" (change)="onFileSelected($event)" class="form-control" required />
+          </div>
+          <br>
+
+          <button type="submit" class="btn btn-primary" [disabled]="uploadForm.invalid" (click)="closeModal()">
+            Upload
+          </button>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-default" (click)="closeModal()">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+<!-- <div class="upload-container">
+  <h2>Upload Image</h2>
+
+  <form [formGroup]="uploadForm" (ngSubmit)="onSubmit()">
+    <div class="form-group">
+      <label for="name">Image Name</label>
+      <input type="text" id="name" formControlName="name" class="form-control" required />
+    </div>
+
+    <div class="form-group">
+      <label for="color">Color</label>
+      <input type="text" id="color" formControlName="color" class="form-control" required />
+    </div>
+
+    <div class="form-group">
+      <label for="image">Choose Image</label>
+      <input type="file" id="image" (change)="onFileSelected($event)" class="form-control" required />
+    </div>
+
+    <button type="submit" class="btn btn-primary" [disabled]="uploadForm.invalid">
+      Upload
+    </button>
+  </form>
+
+
+</div> -->
+
+<div>
+
+  <!-- choose  section -->
+  <div class="choose ">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-8">
+          <div class="titlepage">
+            <h2>Why Choose Us? </h2>
+            <p>At Opas Bizz Pvt Ltd, we specialize in the global trade of high-quality grains, connecting trusted
+              suppliers with buyers worldwide. With 5 years of expertise in import, export, and distribution, we ensure
+              seamless transactions, competitive pricing, and reliable delivery—making us your ideal grain trading
+              partner. </p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="container-fluid">
+      <div class="row d_flex">
+        <div class="col-xl-7 col-lg-7 col-md-12 col-sm-12">
+          <div class="padding_with">
+            <div class="row">
+              <div class="col-md-6 padding_bottom">
+                <div class="choose_box">
+                  <i><img src="/global.png" alt="#" /></i>
+                  <div class="choose_text">
+                    <h3>Global Partners</h3>
+                    <p>We have established strong relationships with farmers, millers, and bulk buyers across key
+                      grain-producing and consuming regions, ensuring a steady supply of wheat, rice, corn, barley, and
+                      specialty grains.</p>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-6 padding_bottom">
+                <div class="choose_box">
+                  <i><img src="/best-price.png" alt="#" /></i>
+                  <div class="choose_text">
+                    <h3>Best Prices</h3>
+                    <p> Our deep market insights and bulk purchasing power allow us to offer cost-effective pricing
+                      without compromising on quality.</p>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-6 padding_bottom2">
+                <div class="choose_box">
+                  <i><img src="/top-rated.png" alt="#" /></i>
+                  <div class="choose_text">
+                    <h3>Top Quality</h3>
+                    <p>Rigorous quality checks for moisture/purity, full compliance with ISO/FSSAI standards, and
+                      complete export documentation handling.</p>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="choose_box">
+                  <i><img src="/fast-delivery.png" alt="#" /></i>
+                  <div class="choose_text">
+                    <h3>Fast Shipping</h3>
+                    <p> Efficient logistics ensure timely deliveries, minimizing delays. Choose reliability, quality,
+                      and speed with us.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-xl-5 col-lg-5 col-md-12 col-sm-12">
+          <div class="choose_img">
+            <figure>
+              <img src="/homeImages/banner_why.avif" alt="Laptop Banner" width="600" height="400" loading="lazy"
+                decoding="async" style="display: block; width: 100%; height: auto;" fetchpriority="low" />
+            </figure>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- <div class="container">
+    <div class="row">
+      <div class="col-md-5">
+        <a class="read_more" href="#">Read More</a>
+      </div>
+    </div>
+  </div> -->
+  </div>
+</div>
+
+<!-- /* inquiry send  */ -->
+<div class="inquiryBox">
+
+  <!-- clients -->
+  <div id="testimonial" class="clients">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-12">
+          <div class="title">
+            <!-- <h2>testimonial</h2> -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- client      -->
+  <div class="clients_red">
+    <h1 style="text-align: center; margin-bottom: 50px;">Happy Customers</h1>
+    <div class="container">
+      <div id="testimonial_slider" class="carousel slide" data-bs-ride="carousel" #carousel>
+        <!-- Indicators -->
+        <!-- Indicators -->
+        <ul class="carousel-indicators">
+          <li *ngFor="let member of teamMembers; let i = index" data-bs-target="#testimonial_slider"
+            [attr.data-bs-slide-to]="i" [class.active]="i === 0"></li>
+        </ul>
+        <!-- The slideshow -->
+        <div class="carousel-inner">
+          <div class="carousel-item" *ngFor="let member of teamMembers; let i = index" [class.active]="i === 0">
+            <div class="testomonial_section">
+              <div class="full testimonial_cont text_align_center cross_layout">
+                <div class="row">
+                  <div class="col-xl-3 col-lg-3 col-md-3 col-sm-3 pa_right">
+                    <div class="testomonial_img">
+                      <i><img [src]="member.image" alt="#" /></i>
+                    </div>
+                  </div>
+                  <div class="col-xl-9 col-lg-9 col-md-9 col-sm-9 pa_left">
+                    <div class="cross_inner">
+                      <h3>{{member.name}}<br><strong class="ornage_color">({{member.position}})</strong></h3>
+                      <p>
+                        <img src="/1.png" alt="#" />
+                        {{member.description}}
+                        <img src="/2.png" alt="#" />
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- end clients -->
+
+
+
+
+
+
+  <!-- email card end -->
+
+  <!-- OUR Clients start -->
+  <app-clients-carousel></app-clients-carousel>
+  <!-- OUR Clients end  -->
+
+
+  <!-- Contact page -->
+  <section class="obz-contact-wrapper" id="contact-us">
+    <div class="obz-contact-box">
+      <!-- Office Info & Map -->
+      <div class="obz-contact-info">
+        <h2>Visit Our Office</h2>
+        <p>📞 <strong>+0120-475577</strong></p>
+        <!-- <p>📞 <strong>+1204512833</strong></p> -->
+        <p>📧 info&#64;opasbizz.in</p>
+        <p>
+          Office No. F09, 1st Floor, Anjuman House,<br />
+          23, C Block, Sector 63,<br />
+          Noida, Uttar Pradesh, 201301
+        </p>
+        <iframe class="obz-map"
+          src="https://www.google.com/maps?q=28.616419549723012,77.38158578176393&z=15&output=embed" allowfullscreen
+          loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+
+      <!-- Contact Form -->
+      <div class="obz-contact-form">
+        <form (ngSubmit)="submitForm()" #f="ngForm">
+          <input type="text" name="name" [(ngModel)]="name" placeholder="Full Name*" required />
+          <input type="email" name="email" [(ngModel)]="email" placeholder="Email*" required />
+          <input type="text" name="product" [(ngModel)]="product" placeholder="Product Name*" required />
+
+          <div class="obz-phone-group">
+            <select name="countryCode" [(ngModel)]="countryCode" required>
+              <option value="+91">India (+91)</option>
+              <option value="+1">USA (+1)</option>
+              <option value="+44">UK (+44)</option>
+              <option value="+971">UAE (+971)</option>
+              <option value="+61">Australia (+61)</option>
+              <option value="+1">Canada (+1)</option>
+              <option value="+49">Germany (+49)</option>
+              <option value="+33">France (+33)</option>
+              <option value="+81">Japan (+81)</option>
+              <option value="+86">China (+86)</option>
+              <option value="+7">Russia (+7)</option>
+              <option value="+55">Brazil (+55)</option>
+              <option value="+27">South Africa (+27)</option>
+              <option value="+52">Mexico (+52)</option>
+              <option value="+39">Italy (+39)</option>
+              <option value="+34">Spain (+34)</option>
+              <option value="+31">Netherlands (+31)</option>
+              <option value="+65">Singapore (+65)</option>
+              <option value="+60">Malaysia (+60)</option>
+              <option value="+92">Pakistan (+92)</option>
+              <option value="+880">Bangladesh (+880)</option>
+              <option value="+966">Saudi Arabia (+966)</option>
+              <option value="+62">Indonesia (+62)</option>
+              <option value="+66">Thailand (+66)</option>
+              <option value="+20">Egypt (+20)</option>
+              <option value="+234">Nigeria (+234)</option>
+              <option value="+84">Vietnam (+84)</option>
+              <option value="+90">Turkey (+90)</option>
+              <option value="+82">South Korea (+82)</option>
+              <option value="+54">Argentina (+54)</option>
+
+            </select>
+            <input type="tel" name="mobile" [(ngModel)]="mobile" placeholder="Mobile Number*" required
+              pattern="[0-9]{10}" />
+          </div>
+
+          <textarea name="message" [(ngModel)]="message" rows="4" placeholder="Your Message (optional)"></textarea>
+          <button type="submit">SEND MESSAGE ➜</button>
+        </form>
+      </div>
+    </div>
+  </section>
+  <!-- contect page END -->
+
+  <!-- logo carousel -->
+
+  <div class="partners-section"> <!-- Add this wrapper -->
+    <div class="containerLogo">
+      <div class="row justify-content-center align-items-center">
+
+        <div class="col-lg-12 col-12">
+          <h4 class="partners-section-title bg-white shadow-lg">Collaboration Partners</h4>
+        </div>
+
+        <!-- Main container for logos with custom spacing -->
+
+
+        <div class="col-lg-2 col-md-4 col-6">
+          <img src="/images/company_partner9.png" class="partners-image img-fluid">
+        </div>
+
+        <div class="col-lg-2 col-md-4 col-6">
+          <img src="/images/company_partner2.png" class="partners-image img-fluid">
+        </div>
+
+        <div class="col-lg-2 col-md-4 col-6">
+          <img src="/images/company_partners3.png" class="partners-image img-fluid">
+        </div>
+
+        <div class="col-lg-2 col-md-4 col-6">
+          <img src="/images/company_partner4.png" class="partners-image img-fluid">
+        </div>
+
+
+
+
+
+      </div>
+    </div>
+  </div>
+  <!-- end logo carousel -->
+
+  <!-- Loading overlay - shown when isLoading is true -->
+  <div class="loading-overlay" *ngIf="isLoading">
+    <div class="loader-wrapper">
+      <app-loader></app-loader>
+    </div>
+  </div>
+</div>
